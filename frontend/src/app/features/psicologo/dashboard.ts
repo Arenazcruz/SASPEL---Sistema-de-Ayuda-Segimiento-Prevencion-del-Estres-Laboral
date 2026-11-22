@@ -1,3 +1,5 @@
+import { BarraCuenta } from '../../shared/panel/barra-cuenta';
+import { CabeceraPanel } from '../../shared/panel/cabecera-panel';
 import {IndicadoresComponent} from '../dashboards/indicadores';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -6,7 +8,7 @@ import { MisTrabajadoresViewModel } from './trabajadores.viewmodel';
 
 @Component({
   selector: 'app-psicologo-dashboard',
-  imports: [IndicadoresComponent, Brand, RouterLink],
+  imports: [BarraCuenta, CabeceraPanel, IndicadoresComponent, Brand, RouterLink],
   providers: [MisTrabajadoresViewModel],
   templateUrl: './dashboard.html',
   styleUrl: '../../shared/resultados/consulta.scss',

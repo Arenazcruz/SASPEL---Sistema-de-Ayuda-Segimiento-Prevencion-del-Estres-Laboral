@@ -152,3 +152,14 @@ nav a.active {
     padding: 24px 16px;
   }
 }
+
+.compact-logo { display: none; width: 76px; height: auto; }
+.collapsed .compact-logo { display: block; }
+@media (max-width: 900px) {
+  .compact-logo { display: block; }
+}
+@media (max-width: 480px) {
+  .topbar { flex-wrap: wrap; }
+  .identity { flex: 1 1 65px; }
+  .compact-logo { width: 54px; }
+}

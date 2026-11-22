@@ -1,36 +1,14 @@
-<header class="workspace-top wrap">
-  <app-brand />
-  <nav class="workspace-nav" aria-label="Cuenta">
-    <a routerLink="/dashboard/perfil">Mi perfil</a>
-    <a routerLink="/dashboard/notificaciones">Notificaciones</a>
-    <span class="identity"><strong>{{ vm.nombreCompleto() }}</strong>{{ vm.user()?.email }}</span>
-    <button class="button button-outline button-small" type="button" (click)="vm.logout()">Cerrar sesión</button>
-  </nav>
-</header>
+<app-barra-cuenta (cerrarSesion)="vm.logout()">
+  <app-brand marca />
+  <span class="identity"><strong>{{ vm.nombreCompleto() }}</strong>{{ vm.user()?.email }}</span>
+</app-barra-cuenta>
 <main class="wrap workspace-main">
-  <section class="role-banner">
-      <div class="hero-text"><p class="eyebrow">MI ESPACIO · NUEVO TRABAJADOR</p>
-        <h1>Bienvenido/a{{ vm.primerNombre() ? ', ' + vm.primerNombre() : '' }}</h1><p>Un primer paso para conocer y cuidar tu bienestar laboral.</p>
-      </div>
-      <div class="hero-photo"><img src="assets/bienestar/pausa.webp" alt="" /></div>
-    </section>
+  <app-cabecera-panel foto="pausa">
+    <p class="eyebrow">MI ESPACIO · NUEVO TRABAJADOR</p>
+    <h1>Bienvenido/a{{ vm.primerNombre() ? ', ' + vm.primerNombre() : '' }}</h1>
+    <p>Un primer paso para conocer y cuidar tu bienestar laboral.</p>
+  </app-cabecera-panel>
   <div class="dashboard-grid">
-    <section class="card welcome" aria-labelledby="welcome-title">
-      <p class="eyebrow">BIENVENIDA</p>
-      <h2 id="welcome-title">Tu bienestar tiene un espacio</h2>
-      <p>
-        SASPEL apoya el monitoreo, seguimiento y prevención del estrés laboral. Permite realizar
-        evaluaciones y conservar sus resultados para observar tu evolución y facilitar el
-        seguimiento profesional.
-      </p>
-      <p>
-        El acompañamiento puede incluir citas, recomendaciones y herramientas de apoyo, según las
-        funciones habilitadas en el sistema.
-      </p>
-      <p class="clinical-note">
-        SASPEL no sustituye un diagnóstico clínico ni un tratamiento profesional.
-      </p>
-    </section>
     <section
       class="card evaluation"
       aria-labelledby="evaluation-title"
@@ -112,6 +90,22 @@
           }
         }
       </div>
+    </section>
+    <section class="card welcome" aria-labelledby="welcome-title">
+      <p class="eyebrow">BIENVENIDA</p>
+      <h2 id="welcome-title">Tu bienestar tiene un espacio</h2>
+      <p>
+        SASPEL apoya el monitoreo, seguimiento y prevención del estrés laboral. Permite realizar
+        evaluaciones y conservar sus resultados para observar tu evolución y facilitar el
+        seguimiento profesional.
+      </p>
+      <p>
+        El acompañamiento puede incluir citas, recomendaciones y herramientas de apoyo, según las
+        funciones habilitadas en el sistema.
+      </p>
+      <p class="clinical-note">
+        SASPEL no sustituye un diagnóstico clínico ni un tratamiento profesional.
+      </p>
     </section>
     <section class="card process" aria-labelledby="process-title">
       <p class="eyebrow">CÓMO FUNCIONA</p>

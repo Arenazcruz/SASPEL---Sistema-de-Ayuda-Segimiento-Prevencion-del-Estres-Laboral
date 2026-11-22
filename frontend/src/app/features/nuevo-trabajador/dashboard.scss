@@ -7,9 +7,6 @@ p {
   line-height: 1.75;
   color: var(--muted);
 }
-.greeting > p:last-child {
-  margin-bottom: 0;
-}
 .dashboard-grid {
   display: grid;
   grid-template-columns: 1.2fr 1fr;

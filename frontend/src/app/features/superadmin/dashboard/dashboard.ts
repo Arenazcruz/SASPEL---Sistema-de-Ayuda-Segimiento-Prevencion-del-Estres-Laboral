@@ -1,3 +1,4 @@
+import { CabeceraPanel } from '../../../shared/panel/cabecera-panel';
 import {IndicadoresComponent} from '../../dashboards/indicadores';
 /**
  * Inicio de Superadmin: SuperadminDashboardViewModel carga estadísticas y recientes con
@@ -60,16 +61,15 @@ export class SuperadminDashboardViewModel {
 
 @Component({
   selector: 'app-superadmin-dashboard',
-  imports: [IndicadoresComponent, DatePipe, RouterLink, RoleBadge],
+  imports: [CabeceraPanel, IndicadoresComponent, DatePipe, RouterLink, RoleBadge],
   providers: [SuperadminDashboardViewModel],
   template: `
-    <section class="role-banner">
-      <div class="hero-text"><p class="eyebrow">ADMINISTRACIÓN / INICIO</p>
-        <h1>Administración de SASPEL</h1><p>Gestiona las personas y la estructura de la institución.</p>
-        <a class="button button-light" routerLink="personas/nuevo">Nuevo usuario</a>
-      </div>
-      <div class="hero-photo"><img src="assets/bienestar/equipo.webp" alt="" /></div>
-    </section>
+    <app-cabecera-panel foto="equipo">
+      <p class="eyebrow">ADMINISTRACIÓN / INICIO</p>
+      <h1>Administración de SASPEL</h1>
+      <p>Gestiona las personas y la estructura de la institución.</p>
+      <a class="button button-light" routerLink="personas/nuevo">Nuevo usuario</a>
+    </app-cabecera-panel>
     <app-indicadores />
     @if (vm.error()) {
       <div class="sa-error" role="alert">

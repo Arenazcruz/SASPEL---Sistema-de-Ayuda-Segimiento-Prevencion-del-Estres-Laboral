@@ -6,7 +6,7 @@
   @if (vm.loading()) { <p role="status">Cargando indicadores…</p> }
   @if (vm.error()) { <p role="alert">{{ vm.error() }}</p> }
   @if (vm.datos(); as data) {
-    <p class="timestamp">Actualizado: {{ data.actualizado | date:'short' }}</p>
+    <p class="timestamp">Actualizado: {{ data.actualizado | date:'dd/MM/yyyy HH:mm' }}</p>
     <div class="cards">
       @for (card of data.indicadores; track card.clave) {
         <article><span>{{ card.etiqueta }}</span><strong>{{ card.valor }}</strong></article>

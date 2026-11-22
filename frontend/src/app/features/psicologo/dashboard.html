@@ -1,44 +1,38 @@
-<header class="workspace-top wrap">
-  <app-brand />
-  <nav class="workspace-nav" aria-label="Cuenta">
-    <a routerLink="/dashboard/perfil">Mi perfil</a>
-    <a routerLink="/dashboard/notificaciones">Notificaciones</a>
-    <span class="identity">{{ vm.user()?.email }}</span>
-    <button class="button button-outline button-small" type="button" (click)="vm.logout()">Cerrar sesión</button>
-  </nav>
-</header>
+<app-barra-cuenta (cerrarSesion)="vm.logout()">
+  <app-brand marca />
+  <span class="identity">{{ vm.user()?.email }}</span>
+</app-barra-cuenta>
 <main class="wrap workspace-main" [attr.aria-busy]="vm.loading()">
-  <section class="role-banner">
-      <div class="hero-text"><p class="eyebrow">MI ESPACIO · PSICÓLOGO</p>
-        <h1>Bienvenido/a, {{ vm.nombre() }}</h1><p>Consulta tus asignaciones y organiza el acompañamiento de tus trabajadores.</p>
-      </div>
-      <div class="hero-photo"><img src="assets/bienestar/consulta.webp" alt="" /></div>
-    </section>
+  <app-cabecera-panel foto="consulta">
+    <p class="eyebrow">MI ESPACIO · PSICÓLOGO</p>
+    <h1>Bienvenido/a, {{ vm.nombre() }}</h1>
+    <p>Consulta tus asignaciones y organiza el acompañamiento de tus trabajadores.</p>
+  </app-cabecera-panel>
   <nav class="module-links" aria-label="Herramientas profesionales">
-    <a routerLink="/dashboard/psicologo/citas"><img src="assets/iconos/agenda.png" alt="" />Mi agenda y citas</a>
-        <a routerLink="/dashboard/reportes"><img src="assets/iconos/evolucion.png" alt="" />Reportes operativos</a>
+    <a routerLink="/dashboard/psicologo/citas"
+      ><img src="assets/iconos/agenda.png" alt="" />Mi agenda y citas</a
+    >
+    <a routerLink="/dashboard/reportes"
+      ><img src="assets/iconos/evolucion.png" alt="" />Reportes operativos</a
+    >
   </nav>
-  <section class="workspace-section">
-<section class="card" aria-labelledby="workers-title">
-        <h2 id="workers-title">Mis trabajadores</h2>
-        @if (vm.loading()) {
-          <p role="status">Consultando asignaciones…</p>
-        } @else if (vm.error()) {
-          <p class="error" role="alert">{{ vm.error() }}</p>
-          <button class="button button-outline" type="button" (click)="vm.load()">
-            Reintentar
-          </button>
-        } @else if (vm.datos(); as datos) {
-          <p>
-            <strong>{{ datos.cantidad }}</strong> asignaciones profesionales activas
-          </p>
-          @if (!datos.cantidad) {
-            <p>No tienes trabajadores asignados actualmente.</p>
-          }
-          <p>Consulta los resultados disponibles de tus trabajadores asignados.</p>
-          <a class="button" routerLink="/dashboard/psicologo/trabajadores">Mis trabajadores</a>
-        }
-      </section>
+  <section class="card workspace-section" aria-labelledby="workers-title">
+    <h2 id="workers-title">Mis trabajadores</h2>
+    @if (vm.loading()) {
+      <p role="status">Consultando asignaciones…</p>
+    } @else if (vm.error()) {
+      <p class="error" role="alert">{{ vm.error() }}</p>
+      <button class="button button-outline" type="button" (click)="vm.load()">Reintentar</button>
+    } @else if (vm.datos(); as datos) {
+      <p>
+        <strong>{{ datos.cantidad }}</strong> asignaciones profesionales activas
+      </p>
+      @if (!datos.cantidad) {
+        <p>No tienes trabajadores asignados actualmente.</p>
+      }
+      <p>Consulta los resultados disponibles de tus trabajadores asignados.</p>
+      <a class="button" routerLink="/dashboard/psicologo/trabajadores">Mis trabajadores</a>
+    }
   </section>
   <app-indicadores />
 </main>
