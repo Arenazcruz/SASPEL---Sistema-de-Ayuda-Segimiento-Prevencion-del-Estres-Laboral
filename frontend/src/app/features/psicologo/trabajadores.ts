@@ -13,9 +13,8 @@ import { MisTrabajadoresViewModel } from './trabajadores.viewmodel';
       <app-brand />
       <a class="button button-outline" routerLink="/dashboard/psicologo">Volver a mi panel</a>
     </header>
-    <main class="wrap content" [attr.aria-busy]="vm.loading()">
-      <p class="eyebrow">ASIGNACIONES PROFESIONALES ACTIVAS</p>
-      <h1>Mis trabajadores</h1>
+    <main class="wrap content module-page" [attr.aria-busy]="vm.loading()">
+      <div class="module-title"><img src="assets/iconos/personas.png" width="54" height="54" alt="" /><div><p class="eyebrow">ASIGNACIONES PROFESIONALES ACTIVAS</p><h1>Mis trabajadores</h1></div></div>
       @if (vm.loading()) {
         <p role="status">Cargando trabajadores…</p>
       } @else if (vm.error()) {
@@ -36,6 +35,7 @@ import { MisTrabajadoresViewModel } from './trabajadores.viewmodel';
                   Asignación: {{ trabajador.fecha_asignacion | date: 'dd/MM/yyyy' }} ·
                   {{ trabajador.estado }}
                 </p>
+                <div class="worker-actions">
                 <a
                   class="button button-outline"
                   [routerLink]="['/dashboard/psicologo/trabajadores', trabajador.id, 'resultados']"
@@ -47,6 +47,7 @@ import { MisTrabajadoresViewModel } from './trabajadores.viewmodel';
                 <a class="button button-outline" [routerLink]="['/dashboard/psicologo/trabajadores', trabajador.id, 'factores']">Ver factores</a>
                 <a class="button button-outline" [routerLink]="['/dashboard/psicologo/trabajadores', trabajador.id, 'instrumentos']">Asignar instrumentos</a>
                 <a class="button button-outline" [routerLink]="['/dashboard/psicologo/trabajadores', trabajador.id, 'evolucion']">Ver evolución</a>
+                </div>
               </article>
             }
           </div>

@@ -23,7 +23,8 @@ h1 {
   padding: 28px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: white;
+  background: var(--surface);
+  box-shadow: var(--shadow);
   overflow-wrap: anywhere;
 }
 .results {

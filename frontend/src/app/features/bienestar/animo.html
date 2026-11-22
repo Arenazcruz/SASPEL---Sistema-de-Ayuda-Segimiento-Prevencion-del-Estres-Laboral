@@ -1,5 +1,10 @@
-<main class="wrap content" [attr.aria-busy]="vm.busy()">
-<a [routerLink]="vm.trabajador()?'/dashboard/psicologo/trabajadores':'/dashboard/trabajador'">Volver</a><h1>Estado de ánimo</h1>
+<main class="wrap module-page" [attr.aria-busy]="vm.busy()">
+
+<app-encabezado-modulo icono="bienestar">
+  <a [routerLink]="vm.trabajador()?'/dashboard/psicologo/trabajadores':'/dashboard/trabajador'">Volver</a>
+  <h1>Estado de ánimo</h1>
+</app-encabezado-modulo>
+
 @if(vm.busy()){<p role="status">Procesando…</p>}
 @if(vm.error()){<p class="error" role="alert">{{vm.error()}}</p><button type="button" (click)="vm.load()" [disabled]="vm.busy()">Reintentar consulta</button>}
 @if(vm.mensaje()){<p role="status">{{vm.mensaje()}}</p>}
@@ -9,5 +14,5 @@
 <label>Estado de ánimo<input name="estado" [(ngModel)]="vm.estado" maxlength="100" required></label>
 <label>Intensidad (descríbela con tus palabras)<input name="intensidad" [(ngModel)]="vm.intensidad" maxlength="100" required></label>
 <label>Comentario (opcional)<textarea name="comentario" [(ngModel)]="vm.comentario" maxlength="3000"></textarea></label><button class="button" type="submit">Registrar estado</button></fieldset></form></section>}
-<section><h2>Historial cronológico</h2>@for(r of datos.registros;track r.id){<article class="card"><h3>{{r.fecha|date:'dd/MM/yyyy HH:mm'}} · {{r.estado}}</h3><p>Intensidad: {{r.intensidad}}</p>@if(r.comentario){<p>{{r.comentario}}</p>}</article>}@empty{<p>Sin registros de ánimo.</p>}</section>}
+<section><h2>Historial cronológico</h2>@for(r of datos.registros;track r.id){<article class="card"><h3>{{r.fecha|date:'dd/MM/yyyy HH:mm'}} · {{r.estado}}</h3><p>Intensidad: {{r.intensidad}}</p>@if(r.comentario){<p>{{r.comentario}}</p>}</article>}@empty{<p class="empty-state">Sin registros de ánimo.</p>}</section>}
 </main>

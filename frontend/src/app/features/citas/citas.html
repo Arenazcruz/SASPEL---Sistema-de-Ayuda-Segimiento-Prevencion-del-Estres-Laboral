@@ -1,5 +1,10 @@
-<main class="wrap content" [attr.aria-busy]="vm.busy()">
-<a [routerLink]="vm.panel()">Volver a mi panel</a><h1>Mis citas</h1>
+<main class="wrap module-page" [attr.aria-busy]="vm.busy()">
+
+<app-encabezado-modulo icono="agenda">
+  <a [routerLink]="vm.panel()">Volver a mi panel</a>
+  <h1>Mis citas</h1>
+</app-encabezado-modulo>
+
 <p>Los horarios se muestran en la zona horaria de tu dispositivo.</p>
 @if(vm.error()){<p class="error" role="alert">{{vm.error()}}</p><button type="button" (click)="vm.load()" [disabled]="vm.busy()">Actualizar</button>}
 @if(vm.mensaje()){<p role="status">{{vm.mensaje()}}</p>}
@@ -8,7 +13,7 @@
 <section class="card"><h2>{{vm.profesional()?'Mi disponibilidad semanal':'Solicitar cita'}}</h2>
 @if(!vm.profesional()){<p>Profesional: {{vm.psicologo()||'Asignación pendiente'}}</p>}
 <p>Disponibilidad semanal en hora de Bolivia:</p>
-@for(b of vm.bloques();track b.id){<p>{{vm.dias[b.dia_semana]}} {{b.hora_inicio}}–{{b.hora_fin}} @if(vm.profesional()){<button type="button" [disabled]="vm.busy()" (click)="vm.desactivar(b.id)">Desactivar horario</button>}</p>}@empty{<p>No hay horarios disponibles.</p>}
+@for(b of vm.bloques();track b.id){<p>{{vm.dias[b.dia_semana]}} {{b.hora_inicio}}–{{b.hora_fin}} @if(vm.profesional()){<button type="button" [disabled]="vm.busy()" (click)="vm.desactivar(b.id)">Desactivar horario</button>}</p>}@empty{<p class="empty-state">No hay horarios disponibles.</p>}
 @if(vm.profesional()){
 <form (ngSubmit)="vm.guardarBloque()"><fieldset [disabled]="vm.busy()"><legend>Agregar horario semanal (Bolivia)</legend>
 <label>Día<select name="dia" [(ngModel)]="vm.dia">@for(d of vm.dias;track d;let i=$index){<option [ngValue]="i">{{d}}</option>}</select></label>
@@ -33,8 +38,8 @@
 @if(vm.puedeCompletar(c)){<button type="button" [disabled]="vm.busy()" (click)="vm.accion(c,'completar')">Marcar como realizada</button>}
 @if(vm.profesional()&&c.estado==='COMPLETADA'){
 <section><h4>Notas profesionales privadas</h4><button type="button" [disabled]="vm.busy()" (click)="vm.cargarNotas(c.id)">Consultar notas</button>
-@if(vm.notas()[c.id];as notas){@for(n of notas;track n.id){<p>{{n.fecha|date:'dd/MM/yyyy HH:mm'}} · {{n.profesional}}</p><p>{{n.observacion}}</p>}@empty{<p>Sin notas registradas.</p>}}
+@if(vm.notas()[c.id];as notas){@for(n of notas;track n.id){<p>{{n.fecha|date:'dd/MM/yyyy HH:mm'}} · {{n.profesional}}</p><p>{{n.observacion}}</p>}@empty{<p class="empty-state">Sin notas registradas.</p>}}
 <form (ngSubmit)="vm.guardarNota(c.id)"><fieldset [disabled]="vm.busy()"><legend>Agregar observación</legend><label>Observación<textarea [name]="'nota-'+c.id" [(ngModel)]="vm.textos[c.id]" required maxlength="10000"></textarea></label><button type="submit">Guardar nota</button></fieldset></form></section>}
-</article>}@empty{<p>No tienes citas registradas.</p>}
+</article>}@empty{<p class="empty-state">No tienes citas registradas.</p>}
 </section>}
 </main>

@@ -84,7 +84,9 @@ import { PreguntaEvaluacion, ValorRespuesta } from './evaluacion.models';
     `
       fieldset {
         border: 1px solid var(--line);
-        border-radius: 10px;
+        border-radius: 12px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
         padding: 22px;
         margin: 0 0 24px;
         min-width: 0;
@@ -107,9 +109,18 @@ import { PreguntaEvaluacion, ValorRespuesta } from './evaluacion.models';
         display: flex;
         gap: 12px;
         align-items: center;
-        padding: 12px 8px;
+        padding: 10px 12px;
+        margin-top: 6px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
         cursor: pointer;
         overflow-wrap: anywhere;
+      }
+      .choice:has(input:checked) {
+        background: var(--mint);
+        border-color: var(--green);
+        color: var(--forest);
+        font-weight: 650;
       }
       input[type='radio'] {
         accent-color: var(--green);

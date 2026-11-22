@@ -1,6 +1,7 @@
 :host {
   display: block;
   min-height: 100vh;
+  background: linear-gradient(180deg, var(--mint), var(--paper) 340px);
 }
 .access-page {
   width: min(960px, calc(100% - 40px));
@@ -27,6 +28,8 @@ header button {
   background: white;
   border: 1px solid var(--line);
   border-radius: 16px;
+  border-top: 5px solid var(--orange);
+  box-shadow: var(--shadow);
 }
 .policies {
   max-width: 860px;
@@ -34,6 +37,8 @@ header button {
 h1 {
   font-size: clamp(26px, 4vw, 36px);
   line-height: 1.2;
+  font-family: Georgia, serif;
+  color: var(--forest);
   font-weight: 500;
 }
 p {
@@ -74,8 +79,9 @@ input:focus-visible {
 }
 article {
   margin: 28px 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
+  padding: 20px;
+  border-radius: 10px;
+  background: var(--mint);
 }
 article h2 {
   font-size: 24px;

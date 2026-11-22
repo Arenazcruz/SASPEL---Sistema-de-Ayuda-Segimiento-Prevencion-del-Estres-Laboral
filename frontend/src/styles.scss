@@ -1,5 +1,6 @@
 @use './app/features/superadmin/superadmin';
 @use './app/shared/paneles';
+@use './app/shared/resultados/gestion';
 /* Base visual compartida por las páginas de SASPEL. */
 :root {
   --ink: #163727;
