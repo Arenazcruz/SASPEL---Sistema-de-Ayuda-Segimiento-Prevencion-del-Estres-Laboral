@@ -105,7 +105,14 @@
   font-size: 15px;
   box-shadow: var(--shadow);
   &::after {
-    content: '→';
+    content: '';
+    display: inline-block;
+    width: .4em;
+    height: .4em;
+    flex-shrink: 0;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
     margin-left: auto;
   }
   &:hover {
