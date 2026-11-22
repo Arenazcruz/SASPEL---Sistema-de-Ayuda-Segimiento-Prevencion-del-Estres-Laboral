@@ -3,44 +3,6 @@
   flex-direction: column;
   min-height: 100dvh;
 }
-.dashboard-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding-block: 28px;
-  border-bottom: 1px solid var(--line);
-}
-.session {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-.identity {
-  display: grid;
-  gap: 5px;
-  text-align: right;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-.identity span {
-  color: var(--muted);
-  font-size: 12px;
-}
-.dashboard-main {
-  flex: 1;
-  padding-block: 44px;
-}
-.greeting {
-  margin-bottom: 30px;
-}
-h1 {
-  font-size: clamp(28px, 4vw, 42px);
-  line-height: 1.2;
-  letter-spacing: -1px;
-  margin-bottom: 12px;
-  overflow-wrap: anywhere;
-}
 p {
   line-height: 1.75;
   color: var(--muted);
@@ -70,7 +32,7 @@ h3 {
   overflow-wrap: anywhere;
 }
 .welcome {
-  background: #edf2e9;
+  background: var(--mint);
 }
 .clinical-note {
   font-size: 13px;
@@ -79,7 +41,8 @@ h3 {
   margin-bottom: 0;
 }
 .evaluation {
-  border-top: 4px solid var(--green);
+  border-top: 4px solid var(--orange);
+  box-shadow: var(--shadow);
 }
 .evaluation-message {
   color: var(--ink);
@@ -88,7 +51,7 @@ h3 {
 .status {
   display: inline-block;
   border-radius: 20px;
-  background: #f0f3ed;
+  background: var(--cream);
   color: var(--ink);
   padding: 6px 12px;
   font-size: 12px;
@@ -175,34 +138,13 @@ li p {
   ol {
     grid-template-columns: repeat(2, 1fr);
   }
-  .session {
-    gap: 14px;
-  }
 }
 @media (max-width: 600px) {
   .wrap {
     width: calc(100% - 32px);
   }
-  .dashboard-header {
-    align-items: start;
-    flex-direction: column;
-  }
-  .session {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .identity {
-    text-align: left;
-    min-width: 0;
-  }
-  .session button {
-    flex-shrink: 0;
-  }
   .card {
     padding: 22px;
-  }
-  .dashboard-main {
-    padding-block: 28px;
   }
   ol {
     grid-template-columns: 1fr;

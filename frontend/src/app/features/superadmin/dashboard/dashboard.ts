@@ -63,14 +63,14 @@ export class SuperadminDashboardViewModel {
   imports: [IndicadoresComponent, DatePipe, RouterLink, RoleBadge],
   providers: [SuperadminDashboardViewModel],
   template: `
-    <div class="sa-heading">
-      <div>
-        <p class="eyebrow">ADMINISTRACIÓN / INICIO</p>
-        <h1>Administración de SASPEL</h1><app-indicadores />
-        <p>Gestiona las personas y la estructura de la institución.</p>
+    <section class="role-banner">
+      <div class="hero-text"><p class="eyebrow">ADMINISTRACIÓN / INICIO</p>
+        <h1>Administración de SASPEL</h1><p>Gestiona las personas y la estructura de la institución.</p>
+        <a class="button button-light" routerLink="personas/nuevo">Nuevo usuario</a>
       </div>
-      <a class="button" routerLink="personas/nuevo">Nuevo usuario</a>
-    </div>
+      <div class="hero-photo"><img src="assets/bienestar/equipo.webp" alt="" /></div>
+    </section>
+    <app-indicadores />
     @if (vm.error()) {
       <div class="sa-error" role="alert">
         {{ vm.error() }} <button (click)="vm.load()">Reintentar</button>
@@ -80,6 +80,7 @@ export class SuperadminDashboardViewModel {
       <p role="status">Cargando estadísticas…</p>
     }
     @if (vm.summary(); as summary) {
+      <h2>Personas de la institución</h2>
       <div class="sa-stats">
         @for (card of vm.cards; track card[0]) {
           <article class="sa-panel">

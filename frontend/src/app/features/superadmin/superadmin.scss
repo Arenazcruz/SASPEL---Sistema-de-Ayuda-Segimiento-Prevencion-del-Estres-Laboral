@@ -37,7 +37,7 @@
   input:focus,
   select:focus,
   textarea:focus {
-    outline: 2px solid #8aaf91;
+    outline: 2px solid var(--green);
     outline-offset: 1px;
   }
   table {
@@ -49,15 +49,17 @@
   th {
     color: var(--muted);
     font-weight: 600;
-    background: #f4f7f1;
+    background: var(--mint);
     white-space: nowrap;
   }
   th,
   td {
     padding: 15px 12px;
-    border-bottom: 1px solid #e5ebe1;
+    border-bottom: 1px solid var(--line);
     vertical-align: top;
   }
+  tbody tr:hover { background: #f6faf3; }
+  td a { color: var(--forest); }
   td a:hover {
     text-decoration: underline;
   }
@@ -77,9 +79,10 @@
   }
   .sa-panel {
     background: white;
-    border: 1px solid #dce5d8;
-    border-radius: 10px;
-    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: clamp(16px, 2.2vw, 28px);
     margin-bottom: 24px;
   }
   .sa-table-wrap {
@@ -101,6 +104,8 @@
     font-size: 12px;
   }
   .sa-stats strong {
+    color: var(--forest);
+    font-variant-numeric: tabular-nums;
     display: block;
     font-size: 32px;
     margin-top: 16px;
@@ -141,7 +146,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    min-width: 160px;
+    min-width: 130px;
     font-size: 12px;
   }
   .sa-row-actions button,
@@ -192,11 +197,11 @@
   }
   .sa-success,
   .sa-info {
-    background: #eaf2e7;
+    background: var(--mint);
     color: #27543f;
   }
   .sa-warning {
-    background: #fff5df;
+    background: var(--cream);
     color: #775419;
   }
   .sa-field-error {
@@ -228,8 +233,8 @@
   }
   .sa-badge {
     display: inline-block;
-    border-radius: 5px;
-    padding: 5px 8px;
+    border-radius: 20px;
+    padding: 5px 10px;
     font-size: 11px;
     background: #e7f0e2;
     color: #2b523e;
@@ -240,7 +245,7 @@
     color: #626262;
   }
   .sa-badge[data-role='SUPERADMIN'] {
-    background: #173f35;
+    background: var(--forest);
     color: white;
   }
   .sa-badge[data-role='ADMIN'] {

@@ -8,28 +8,30 @@
   margin-bottom: 1.25rem;
 }
 .sa-categories button {
-  border: 1px solid #c8d9d3;
+  border: 1px solid var(--line);
   border-radius: 999px;
   padding: 0.65rem 1rem;
   background: white;
-  color: #215744;
+  color: var(--green);
   cursor: pointer;
 }
 .sa-categories button[aria-pressed='true'] {
-  background: #215744;
+  background: var(--green);
   color: white;
-  border-color: #215744;
+  border-color: var(--green);
 }
 .sa-user-dialog {
   width: min(960px, calc(100vw - 2rem));
   max-height: calc(100dvh - 2rem);
   box-sizing: border-box;
   padding: 1.5rem;
-  border: 1px solid #c8d9d3;
+  border: 1px solid var(--line);
   border-radius: 1rem;
-  background: #f5f8f6;
-  color: #203d34;
+  background: var(--paper);
+  color: var(--ink);
   overscroll-behavior: contain;
+  border-top: 4px solid var(--orange);
+  box-shadow: 0 18px 64px #102a2455;
 }
 .sa-user-dialog::backdrop {
   background: rgb(13 35 28 / 55%);
@@ -43,6 +45,10 @@
 }
 .sa-dialog-heading button {
   padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  color: var(--forest);
   cursor: pointer;
 }
 @media (max-width: 600px) {

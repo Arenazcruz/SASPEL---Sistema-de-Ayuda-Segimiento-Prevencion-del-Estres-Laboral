@@ -1,7 +1,7 @@
 :host {
   display: block;
   min-height: 100dvh;
-  background: #f4f7f3;
+  background: var(--paper);
 }
 .sa-shell {
   display: grid;
@@ -9,9 +9,9 @@
   min-height: 100dvh;
 }
 .sidebar {
-  background: #173f35;
+  background: var(--forest);
   color: #edf5ed;
-  padding: 30px 18px;
+  padding: 20px 16px;
   position: sticky;
   top: 0;
   height: 100dvh;
@@ -20,16 +20,16 @@
 .brand {
   display: block;
   color: var(--ink);
-  background: #fafbf6;
+  background: white;
   border-radius: 8px;
   padding: 12px;
-  margin-bottom: 28px;
+  margin-bottom: 20px;
 }
 .sidebar-caption,
 .sidebar-foot {
   font-size: 10px;
   letter-spacing: 1.3px;
-  color: #b6cfbf;
+  color: #d2e7d0;
   margin: 20px 10px;
 }
 nav a,
@@ -40,33 +40,37 @@ nav a,
   text-align: left;
   border: 0;
   border-radius: 7px;
-  padding: 12px;
-  margin: 3px 0;
+  padding: 10px 12px;
+  margin: 2px 0;
   color: inherit;
   background: transparent;
   font-size: 13px;
   cursor: pointer;
 }
 .group {
-  margin-top: 18px;
+  margin-top: 12px;
   font-weight: 700;
 }
 .submenu {
   padding-left: 10px;
+  margin-left: 7px;
+  border-left: 1px solid #4f815c;
 }
 nav a:hover,
 nav a.active {
-  background: #315d4b;
+  background: #23633e;
 }
 nav a.active {
-  box-shadow: inset 3px 0 #bee0ad;
+  color: var(--forest);
+  background: var(--cream);
+  box-shadow: inset 3px 0 var(--orange);
   font-weight: 650;
 }
 .workspace {
   min-width: 0;
 }
 .topbar {
-  min-height: 82px;
+  min-height: 66px;
   background: white;
   border-bottom: 1px solid var(--line);
   padding: 16px 30px;

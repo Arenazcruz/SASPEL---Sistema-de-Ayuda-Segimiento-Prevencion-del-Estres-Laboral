@@ -1,23 +1,19 @@
-<a class="button button-outline" routerLink="/dashboard/notificaciones">Notificaciones</a>
-<a class="button button-outline" routerLink="/dashboard/perfil">Mi perfil</a>
-<header class="dashboard-header wrap">
+<header class="workspace-top wrap">
   <app-brand />
-  <div class="session">
-    <div class="identity">
-      <strong>{{ vm.nombreCompleto() }}</strong
-      ><span>{{ vm.user()?.email }}</span>
-    </div>
-    <button class="button button-outline button-small" type="button" (click)="vm.logout()">
-      Cerrar sesión
-    </button>
-  </div>
+  <nav class="workspace-nav" aria-label="Cuenta">
+    <a routerLink="/dashboard/perfil">Mi perfil</a>
+    <a routerLink="/dashboard/notificaciones">Notificaciones</a>
+    <span class="identity"><strong>{{ vm.nombreCompleto() }}</strong>{{ vm.user()?.email }}</span>
+    <button class="button button-outline button-small" type="button" (click)="vm.logout()">Cerrar sesión</button>
+  </nav>
 </header>
-<main class="wrap dashboard-main">
-  <div class="greeting">
-    <p class="eyebrow">MI ESPACIO · NUEVO TRABAJADOR</p>
-    <h1>Bienvenido/a{{ vm.primerNombre() ? ', ' + vm.primerNombre() : '' }}</h1>
-    <p>Un primer paso para conocer y cuidar tu bienestar laboral.</p>
-  </div>
+<main class="wrap workspace-main">
+  <section class="role-banner">
+      <div class="hero-text"><p class="eyebrow">MI ESPACIO · NUEVO TRABAJADOR</p>
+        <h1>Bienvenido/a{{ vm.primerNombre() ? ', ' + vm.primerNombre() : '' }}</h1><p>Un primer paso para conocer y cuidar tu bienestar laboral.</p>
+      </div>
+      <div class="hero-photo"><img src="assets/bienestar/pausa.webp" alt="" /></div>
+    </section>
   <div class="dashboard-grid">
     <section class="card welcome" aria-labelledby="welcome-title">
       <p class="eyebrow">BIENVENIDA</p>
