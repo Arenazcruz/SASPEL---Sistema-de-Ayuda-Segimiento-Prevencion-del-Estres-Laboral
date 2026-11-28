@@ -1,23 +1,30 @@
-<a class="skip-link" href="#sa-main">Ir al contenido</a>
+<a class="skip-link" href="#sa-main" [attr.tabindex]="mobileOpen() ? -1 : null" [attr.aria-hidden]="mobileOpen() || null" (click)="$event.preventDefault(); mainContent.focus()">Ir al contenido</a>
 <div class="sa-shell" [class.collapsed]="collapsed()">
   @if (mobileOpen()) {
-    <button class="backdrop" aria-label="Cerrar menú" (click)="mobileOpen.set(false)"></button>
+    <button class="backdrop" type="button" tabindex="-1" aria-hidden="true" (click)="closeMenu()"></button>
   }
   <aside
     id="sa-sidebar"
     class="sidebar"
     [class.open]="mobileOpen()"
-    (keydown.escape)="mobileOpen.set(false)"
+    [attr.role]="mobileOpen() ? 'dialog' : null"
+    [attr.aria-modal]="mobileOpen() ? true : null"
+    aria-label="Navegación administrativa"
+    (keydown.escape)="closeMenu()"
+    (keydown)="keepMenuFocus($event)"
   >
-    <a [routerLink]="base" class="brand" (click)="mobileOpen.set(false)"><app-brand /></a>
-    <p class="sidebar-caption">{{context.global?'ADMINISTRACIÓN GLOBAL':'ADMINISTRACIÓN INSTITUCIONAL'}}</p>
+    <div class="sidebar-brand">
+      <a [routerLink]="base" class="brand" (click)="closeMenu('main')"><app-brand /></a>
+      <button #drawerClose class="drawer-close" type="button" aria-label="Cerrar menú" (click)="closeMenu()">×</button>
+    </div>
+    <p class="sidebar-caption">{{ context.global ? 'Administración global' : 'Administración institucional' }}</p>
     <nav [attr.aria-label]="context.global?'Menú Superadmin':'Menú Admin'">
       <a
         [routerLink]="base"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: true }"
         ariaCurrentWhenActive="page"
-        (click)="mobileOpen.set(false)"
+        (click)="closeMenu('main')"
         >Inicio</a
       >
       <button
@@ -26,7 +33,7 @@
         [attr.aria-expanded]="peopleOpen()"
         aria-controls="people-menu"
       >
-        Personas <span>{{ peopleOpen() ? '−' : '+' }}</span>
+        Personas <span aria-hidden="true">{{ peopleOpen() ? '−' : '+' }}</span>
       </button>
       @if (peopleOpen()) {
         <div id="people-menu" class="submenu">
@@ -36,7 +43,7 @@
               routerLinkActive="active"
               [routerLinkActiveOptions]="{ exact: true }"
               ariaCurrentWhenActive="page"
-              (click)="mobileOpen.set(false)"
+              (click)="closeMenu('main')"
               >{{ link[0] }}</a
             >
           }
@@ -48,22 +55,23 @@
         [attr.aria-expanded]="institutionOpen()"
         aria-controls="institution-menu"
       >
-        Institución <span>{{ institutionOpen() ? '−' : '+' }}</span>
+        Institución <span aria-hidden="true">{{ institutionOpen() ? '−' : '+' }}</span>
       </button>
       @if (institutionOpen()) {
-        <div id="institution-menu" class="submenu"><a [routerLink]="base + '/institucion/factores'" routerLinkActive="active">Factores psicosociales</a>
+        <div id="institution-menu" class="submenu">
+          <a [routerLink]="base + '/institucion/factores'" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMenu('main')">Factores psicosociales</a>
           <a
             [routerLink]="base + '/institucion/areas'"
             routerLinkActive="active"
             ariaCurrentWhenActive="page"
-            (click)="mobileOpen.set(false)"
+            (click)="closeMenu('main')"
             >Áreas</a
           >
           <a
             [routerLink]="base + '/institucion/cargos'"
             routerLinkActive="active"
             ariaCurrentWhenActive="page"
-            (click)="mobileOpen.set(false)"
+            (click)="closeMenu('main')"
             >Cargos</a
           >
         </div>
@@ -74,7 +82,7 @@
         [attr.aria-expanded]="evaluationsOpen()"
         aria-controls="evaluations-menu"
       >
-        Evaluaciones <span>{{ evaluationsOpen() ? '−' : '+' }}</span>
+        Evaluaciones <span aria-hidden="true">{{ evaluationsOpen() ? '−' : '+' }}</span>
       </button>
       @if (evaluationsOpen()) {
         <div id="evaluations-menu" class="submenu">
@@ -82,43 +90,44 @@
             [routerLink]="base + '/evaluaciones/instrumentos'"
             routerLinkActive="active"
             ariaCurrentWhenActive="page"
-            (click)="mobileOpen.set(false)"
+            (click)="closeMenu('main')"
             >Instrumentos</a
           >
           <a
             [routerLink]="base + '/evaluaciones/preguntas'"
             routerLinkActive="active"
             ariaCurrentWhenActive="page"
-            (click)="mobileOpen.set(false)"
+            (click)="closeMenu('main')"
             >Preguntas</a
           >
           <a
             [routerLink]="base + '/evaluaciones/escalas'"
             routerLinkActive="active"
             ariaCurrentWhenActive="page"
-            (click)="mobileOpen.set(false)"
+            (click)="closeMenu('main')"
             >Escalas de respuesta</a
           >
           <a
             [routerLink]="base + '/evaluaciones/rangos'"
             routerLinkActive="active"
             ariaCurrentWhenActive="page"
-            (click)="mobileOpen.set(false)"
+            (click)="closeMenu('main')"
             >Rangos de interpretación</a
           >
         </div>
       }
+      <div class="sidebar-utilities">
       <a routerLink="/dashboard/perfil">Mi perfil</a>
       @if(context.global){<a routerLink="/dashboard/administracion/politicas">Políticas y versiones</a>}
       <a routerLink="/dashboard/administracion/auditoria">Auditoría funcional</a>
       <a routerLink="/dashboard/reportes">Reportes operativos</a><a routerLink="/dashboard/notificaciones">Notificaciones</a>
+      </div>
     </nav>
-    <p class="sidebar-foot">SASPEL · CRECER IFD</p>
   </aside>
-  <div class="workspace">
+  <div class="workspace" [inert]="mobileOpen()">
     <header class="topbar">
       <button
-        class="desktop-toggle"
+        #desktopToggle class="desktop-toggle" type="button"
         (click)="collapsed.set(!collapsed())"
         [attr.aria-expanded]="!collapsed()"
         aria-controls="sa-sidebar"
@@ -126,8 +135,8 @@
         {{ collapsed() ? '☰ Mostrar menú' : '☰ Ocultar menú' }}
       </button>
       <button
-        class="mobile-toggle"
-        (click)="mobileOpen.set(!mobileOpen())"
+        #mobileToggle class="mobile-toggle" type="button"
+        (click)="openMenu()"
         [attr.aria-expanded]="mobileOpen()"
         aria-controls="sa-sidebar"
       >
@@ -140,6 +149,6 @@
       </div>
       <button (click)="auth.logout()">Cerrar sesión</button>
     </header>
-    <main id="sa-main" class="sa-content"><router-outlet /></main>
+    <main #mainContent tabindex="-1" id="sa-main" class="sa-content"><router-outlet /></main>
   </div>
 </div>

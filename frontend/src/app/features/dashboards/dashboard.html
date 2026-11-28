@@ -1,5 +1,5 @@
 <app-barra-cuenta (cerrarSesion)="vm.logout()">
-  <a marca routerLink="/" aria-label="SASPEL, inicio"><app-brand /></a>
+  <a marca routerLink="/"><app-brand /><span class="visually-hidden">, inicio</span></a>
   <span class="identity">{{ vm.user()?.email }}</span>
 </app-barra-cuenta>
 <main class="wrap workspace-main">
