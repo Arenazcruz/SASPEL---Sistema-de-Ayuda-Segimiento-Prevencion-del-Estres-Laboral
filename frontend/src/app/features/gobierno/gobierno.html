@@ -4,7 +4,7 @@
   <h1>{{vm.modo==='politicas'?'Políticas institucionales':'Auditoría funcional'}}</h1>
 </app-encabezado-modulo>
 
-@if(vm.busy()){<p role="status">Procesando…</p>}@if(vm.error()){<p class="error" role="alert">{{vm.error()}}</p><button [disabled]="vm.busy()" (click)="vm.load()">Actualizar</button>}@if(vm.mensaje()){<p role="status">{{vm.mensaje()}}</p>}
+@if(vm.busy()){<p role="status">Procesando…</p>}@if(vm.error()){<p class="error" role="alert">{{vm.error()}}</p><button [disabled]="vm.busy()" (click)="vm.load()">Actualizar</button>}@if(vm.mensaje()){<p class="notice-success" role="status">{{vm.mensaje()}}</p>}
 @if(vm.modo==='politicas'){
 <form (ngSubmit)="vm.publicar()"><fieldset [disabled]="vm.busy()"><legend>Publicar una nueva versión</legend>
 <label>Tipo<select name="tipo" [(ngModel)]="vm.form.tipo"><option>TERMINOS_USO</option><option>PRIVACIDAD_DATOS</option><option>CONSENTIMIENTO_EVALUACION</option></select></label>

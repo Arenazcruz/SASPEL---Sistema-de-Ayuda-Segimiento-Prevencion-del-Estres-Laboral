@@ -83,80 +83,32 @@ import { PreguntaEvaluacion, ValorRespuesta } from './evaluacion.models';
   styles: [
     `
       fieldset {
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        background: var(--surface);
-        box-shadow: var(--shadow);
-        padding: 22px;
-        margin: 0 0 24px;
-        min-width: 0;
+        min-width: 0; margin: 0 0 var(--space-5); padding: var(--space-3) var(--space-4) var(--space-4);
+        border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface);
       }
       legend {
-        padding-inline: 6px;
-        font-weight: 600;
-        line-height: 1.6;
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
+        padding-inline: var(--space-1); font-weight: 650; line-height: 1.5;
+        white-space: pre-wrap; overflow-wrap: anywhere;
       }
-      .required {
-        display: inline-block;
-        font-size: 11px;
-        font-weight: 400;
-        margin-left: 12px;
-        color: var(--muted);
-      }
+      .required { display: inline-block; margin-inline-start: var(--space-2); font-size: var(--type-caption); font-weight: 400; color: var(--muted); }
       .choice {
-        display: flex;
-        gap: 12px;
-        align-items: center;
-        padding: 10px 12px;
-        margin-top: 6px;
-        border: 1px solid var(--line);
-        border-radius: 7px;
-        cursor: pointer;
+        display: flex; align-items: center; gap: var(--space-3); min-height: var(--control-height);
+        padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); cursor: pointer;
         overflow-wrap: anywhere;
       }
-      .choice:has(input:checked) {
-        background: var(--mint);
-        border-color: var(--green);
-        color: var(--forest);
-        font-weight: 650;
-      }
-      input[type='radio'] {
-        accent-color: var(--green);
-        width: 18px;
-        height: 18px;
-        flex-shrink: 0;
-      }
-      textarea,
-      input[type='number'] {
-        width: 100%;
-        font: inherit;
-        color: var(--ink);
-        padding: 12px;
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        background: white;
-      }
-      textarea {
-        resize: vertical;
-      }
+      .choice:has(:enabled):hover { background: var(--surface-soft); }
+      .choice:has(input:checked) { background: var(--mint); color: var(--forest); font-weight: 650; box-shadow: inset 3px 0 var(--green); }
+      .choice:has(:focus-visible) { outline: 2px solid var(--focus); outline-offset: -2px; }
+      .choice:has(:disabled) { cursor: not-allowed; color: var(--disabled-text); }
+      input[type='radio'] { width: 1.125rem; height: 1.125rem; flex: none; margin: 0; }
+      textarea { resize: vertical; }
       .clear {
-        display: block;
-        margin-top: 12px;
-        background: none;
-        border: 0;
-        color: var(--green);
-        text-decoration: underline;
-        cursor: pointer;
+        min-height: 2rem; margin-top: var(--space-2); padding-inline: var(--space-1);
+        background: transparent; border: 0; color: var(--green); text-decoration: underline;
       }
-      .missing {
-        color: #963b2f;
-        font-size: 13px;
-      }
-      :disabled {
-        cursor: default;
-      }
+      .clear:enabled:hover { color: var(--action-hover); }
+      .clear:disabled { color: var(--disabled-text); }
+      .missing { margin: var(--space-3) 0 0; color: var(--danger); font-size: var(--type-label); }
     `,
   ],
 })

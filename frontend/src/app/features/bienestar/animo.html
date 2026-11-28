@@ -7,7 +7,7 @@
 
 @if(vm.busy()){<p role="status">Procesando…</p>}
 @if(vm.error()){<p class="error" role="alert">{{vm.error()}}</p><button type="button" (click)="vm.load()" [disabled]="vm.busy()">Reintentar consulta</button>}
-@if(vm.mensaje()){<p role="status">{{vm.mensaje()}}</p>}
+@if(vm.mensaje()){<p class="notice-success" role="status">{{vm.mensaje()}}</p>}
 @if(vm.datos();as datos){<h2>{{datos.trabajador}}</h2>
 @if(!vm.trabajador()){
 <section class="card"><h2>Registrar cómo me siento</h2><form (ngSubmit)="vm.guardar()"><fieldset [disabled]="vm.busy()"><legend>Registro personal</legend>

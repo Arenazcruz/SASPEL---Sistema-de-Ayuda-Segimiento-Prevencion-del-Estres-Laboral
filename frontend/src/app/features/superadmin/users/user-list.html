@@ -68,19 +68,19 @@
 }
 @if (vm.page(); as page) {
   <section class="sa-panel" [attr.aria-busy]="vm.loading()">
-    <div class="sa-table-wrap">
+    <div class="sa-table-wrap" role="region" tabindex="0" aria-label="Usuarios encontrados">
       <table>
         <thead>
           <tr>
-            <th>Código</th>
-            <th>Nombre</th>
-            <th>Correo</th>
-            <th>Rol</th>
-            <th>Área</th>
-            <th>Cargo</th>
-            <th>Estado</th>
-            <th>Último acceso</th>
-            <th>Acciones</th>
+            <th scope="col">Código</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Correo</th>
+            <th scope="col">Rol</th>
+            <th scope="col">Área</th>
+            <th scope="col">Cargo</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Último acceso</th>
+            <th scope="col">Acciones</th>
           </tr>
         </thead>
         <tbody>

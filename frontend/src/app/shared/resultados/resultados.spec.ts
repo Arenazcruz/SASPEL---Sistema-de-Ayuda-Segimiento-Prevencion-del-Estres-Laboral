@@ -187,7 +187,7 @@ describe('Resultados e historial T29', () => {
     const text = harness.routeNativeElement?.textContent;
     expect(text).toContain('Luis Pérez');
     expect(text).toContain('luis@saspel.com');
-    expect(text).toContain('1 asignaciones profesionales activas');
+    expect(text).toContain('1 asignación profesional activa');
     const link = harness.routeNativeElement?.querySelector('a[href="/dashboard/psicologo/trabajadores"]');
     expect(link?.getAttribute('href')).toBe(workersPath);
   });

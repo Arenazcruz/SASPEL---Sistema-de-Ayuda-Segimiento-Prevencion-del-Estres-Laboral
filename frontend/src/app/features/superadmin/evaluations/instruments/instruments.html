@@ -43,16 +43,16 @@
 }
 @if (vm.page(); as page) {
   <section class="sa-panel" [attr.aria-busy]="vm.loading()">
-    <div class="sa-table-wrap">
+    <div class="sa-table-wrap" role="region" tabindex="0" aria-label="Catálogo de instrumentos">
       <table>
         <thead>
           <tr>
-            <th>Código</th>
-            <th>Nombre</th>
-            <th>Versión</th>
-            <th>Inicial</th>
-            <th>Estado</th>
-            <th>Acciones</th>
+            <th scope="col">Código</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Versión</th>
+            <th scope="col">Inicial</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Acciones</th>
           </tr>
         </thead>
         <tbody>
@@ -237,7 +237,7 @@
                 : 'Guardar cambios'
           }}
         </button>
-        <button type="button" (click)="close()" [disabled]="vm.saving()">Cancelar</button>
+        <button class="button button-outline" type="button" (click)="close()" [disabled]="vm.saving()">Cancelar</button>
       </div>
     </form>
   }

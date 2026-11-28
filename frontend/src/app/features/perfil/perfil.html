@@ -4,7 +4,7 @@
   <h1>Mi perfil institucional</h1>
 </app-encabezado-modulo>
 
-@if(vm.busy()){<p role="status">Procesando…</p>}@if(vm.error()){<p class="error" role="alert">{{vm.error()}}</p><button [disabled]="vm.busy()" (click)="vm.load()">Reintentar</button>}@if(vm.mensaje()){<p role="status">{{vm.mensaje()}}</p>}
+@if(vm.busy()){<p role="status">Procesando…</p>}@if(vm.error()){<p class="error" role="alert">{{vm.error()}}</p><button [disabled]="vm.busy()" (click)="vm.load()">Reintentar</button>}@if(vm.mensaje()){<p class="notice-success" role="status">{{vm.mensaje()}}</p>}
 @if(vm.datos();as datos){<section class="card"><p>{{datos.email}} · {{datos.codigo_empleado}}</p><p>Área: {{datos.area||'Sin registrar'}} · Cargo: {{datos.cargo||'Sin registrar'}}</p></section>
 <form (ngSubmit)="vm.guardar()"><fieldset [disabled]="vm.busy()"><legend>Datos personales</legend>
 <label>Nombres<input name="nombre" [(ngModel)]="vm.form.first_name" maxlength="150" required></label>

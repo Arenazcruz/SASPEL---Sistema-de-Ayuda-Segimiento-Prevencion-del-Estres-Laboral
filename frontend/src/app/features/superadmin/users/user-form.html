@@ -46,30 +46,34 @@
             >Contraseña *<input
               [type]="vm.showPassword() ? 'text' : 'password'"
               formControlName="password"
+              [attr.aria-invalid]="vm.invalid('password')"
+              [attr.aria-describedby]="vm.invalid('password') ? 'new-password-error' : 'new-password-help'"
               autocomplete="new-password"
               maxlength="128"
             />
             @if (vm.invalid('password')) {
-              <small class="sa-field-error">Mínimo 8 caracteres, una letra y un número.</small>
+              <small id="new-password-error" class="sa-field-error">Mínimo 8 caracteres, una letra y un número.</small>
             }
           </label>
+          @let mismatch = vm.form.controls.password_confirmation.touched && vm.form.hasError('passwordsMatch');
+          @let confirmationInvalid = vm.invalid('password_confirmation');
           <label
             >Confirmar contraseña *<input
               [type]="vm.showPassword() ? 'text' : 'password'"
               formControlName="password_confirmation"
+              [attr.aria-invalid]="confirmationInvalid || mismatch"
+              [attr.aria-describedby]="confirmationInvalid || mismatch ? 'confirm-password-error' : null"
               autocomplete="new-password"
               maxlength="128"
             />
-            @if (
-              vm.form.controls.password_confirmation.touched && vm.form.hasError('passwordsMatch')
-            ) {
-              <small class="sa-field-error">Las contraseñas no coinciden.</small>
+            @if (confirmationInvalid || mismatch) {
+              <small id="confirm-password-error" class="sa-field-error">{{ confirmationInvalid ? vm.fieldError('password_confirmation') : 'Las contraseñas no coinciden.' }}</small>
             }
           </label>
-          <button class="sa-plain" type="button" (click)="vm.showPassword.set(!vm.showPassword())">
+          <button class="sa-plain" type="button" [attr.aria-pressed]="vm.showPassword()" (click)="vm.showPassword.set(!vm.showPassword())">
             {{ vm.showPassword() ? 'Ocultar contraseñas' : 'Mostrar contraseñas' }}
           </button>
-          <p class="sa-help">
+          <p id="new-password-help" class="sa-help">
             Mínimo 8 caracteres, una letra y un número. Evita claves comunes o similares a los datos
             personales.
           </p>

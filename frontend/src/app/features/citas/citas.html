@@ -7,7 +7,7 @@
 
 <p>Los horarios se muestran en la zona horaria de tu dispositivo.</p>
 @if(vm.error()){<p class="error" role="alert">{{vm.error()}}</p><button type="button" (click)="vm.load()" [disabled]="vm.busy()">Actualizar</button>}
-@if(vm.mensaje()){<p role="status">{{vm.mensaje()}}</p>}
+@if(vm.mensaje()){<p class="notice-success" role="status">{{vm.mensaje()}}</p>}
 @if(vm.busy()){<p role="status">Procesando…</p>}
 @if(vm.ready()){
 <section class="card"><h2>{{vm.profesional()?'Mi disponibilidad semanal':'Solicitar cita'}}</h2>

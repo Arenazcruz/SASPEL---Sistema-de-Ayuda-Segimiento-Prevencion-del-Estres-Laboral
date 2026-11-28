@@ -125,7 +125,7 @@ export class InstitutionViewModel {
   providers: [InstitutionViewModel],
   template: `
     <p class="eyebrow">ADMINISTRACIÓN / INSTITUCIÓN</p>
-    <h1>{{ vm.title }}</h1>
+    <h1 id="institution-list-title">{{ vm.title }}</h1>
     <p>Administra las opciones institucionales disponibles al registrar personas.</p>
     @if (vm.error()) {
       <p class="sa-error" role="alert">
@@ -161,14 +161,14 @@ export class InstitutionViewModel {
       <p role="status">Cargando registros…</p>
     }
     <section class="sa-panel">
-      <div class="sa-table-wrap">
+      <div class="sa-table-wrap" role="region" tabindex="0" aria-labelledby="institution-list-title">
         <table>
           <thead>
             <tr>
-              <th>Nombre</th>
-              <th>Descripción</th>
-              <th>Estado</th>
-              <th>Acciones</th>
+              <th scope="col">Nombre</th>
+              <th scope="col">Descripción</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
             </tr>
           </thead>
           <tbody>

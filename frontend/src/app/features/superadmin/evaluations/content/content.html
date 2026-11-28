@@ -1,7 +1,7 @@
 <div class="sa-heading">
   <div>
     <p class="eyebrow">ADMINISTRACIÓN / EVALUACIONES</p>
-    <h1>{{ vm.config().title }}</h1>
+    <h1 id="content-list-title">{{ vm.config().title }}</h1>
     <p>{{ vm.config().description }}</p>
   </div>
   <button
@@ -90,14 +90,14 @@
 }
 @if (vm.page(); as page) {
   <section class="sa-panel" [attr.aria-busy]="vm.loading()">
-    <div class="sa-table-wrap">
+    <div class="sa-table-wrap" role="region" tabindex="0" aria-labelledby="content-list-title">
       <table>
         <thead>
           <tr>
             @if (vm.kind() !== 'scales') {
-              <th>Orden</th>
+              <th scope="col">Orden</th>
             }
-            <th>
+            <th scope="col">
               {{
                 vm.kind() === 'questions'
                   ? 'Pregunta'
@@ -107,17 +107,17 @@
               }}
             </th>
             @if (vm.kind() === 'questions') {
-              <th>Tipo / escala</th>
-              <th>Propiedades</th>
+              <th scope="col">Tipo / escala</th>
+              <th scope="col">Propiedades</th>
             }
             @if (vm.kind() === 'options') {
-              <th>Valor</th>
+              <th scope="col">Valor</th>
             }
             @if (vm.kind() === 'ranges') {
-              <th>Mínimo / máximo</th>
+              <th scope="col">Mínimo / máximo</th>
             }
-            <th>Estado</th>
-            <th>Acciones</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Acciones</th>
           </tr>
         </thead>
         <tbody>
@@ -349,7 +349,7 @@
       <div class="sa-actions">
         <button class="button" type="submit" [disabled]="vm.saving()">
           {{ vm.saving() ? 'Guardando…' : 'Guardar' }}</button
-        ><button type="button" (click)="close()" [disabled]="vm.saving()">Cancelar</button>
+        ><button class="button button-outline" type="button" (click)="close()" [disabled]="vm.saving()">Cancelar</button>
       </div>
     </form>
   }

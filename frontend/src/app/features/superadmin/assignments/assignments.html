@@ -151,7 +151,7 @@
     >
     <button class="button button-outline button-small" [disabled]="vm.busy()">Buscar</button>
   </form>
-  <div class="sa-table-wrap">
+  <div class="sa-table-wrap" role="region" tabindex="0" aria-labelledby="assignments-title">
     <table>
       <thead>
         <tr>
@@ -267,7 +267,7 @@
         Buscar trabajador
       </button>
     </form>
-    <div class="sa-table-wrap">
+    <div class="sa-table-wrap" role="region" tabindex="0" aria-labelledby="unassigned-title">
       <table>
         <thead>
           <tr>
@@ -333,7 +333,7 @@
       Profesionales activos y habilitados para recibir trabajadores. La carga cuenta sus
       asignaciones activas.
     </p>
-    <div class="sa-table-wrap">
+    <div class="sa-table-wrap" role="region" tabindex="0" aria-labelledby="loads-title">
       <table>
         <thead>
           <tr>

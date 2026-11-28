@@ -16,29 +16,29 @@
   padding-top: 36px;
 }
 h1 {
-  font-size: clamp(28px, 4vw, 40px);
+  font: 500 var(--type-title)/1.15 var(--font-display);
+  color: var(--forest);
   overflow-wrap: anywhere;
 }
 .card {
-  padding: 28px;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
   background: var(--surface);
-  box-shadow: var(--shadow);
   overflow-wrap: anywhere;
 }
 .results {
   display: grid;
-  gap: 24px;
+  gap: var(--space-4);
 }
 p {
   line-height: 1.7;
 }
 .error {
   padding: 16px;
-  background: #fff2ed;
-  color: #963b2f;
-  border-left: 3px solid #963b2f;
+  background: var(--danger-bg);
+  color: var(--danger);
+  border-left: 3px solid var(--danger);
 }
 .button {
   max-width: 100%;

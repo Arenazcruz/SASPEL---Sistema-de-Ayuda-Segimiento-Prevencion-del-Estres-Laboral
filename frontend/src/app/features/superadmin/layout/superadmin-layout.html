@@ -15,7 +15,7 @@
   >
     <div class="sidebar-brand">
       <a [routerLink]="base" class="brand" (click)="closeMenu('main')"><app-brand /></a>
-      <button #drawerClose class="drawer-close" type="button" aria-label="Cerrar menú" (click)="closeMenu()">×</button>
+      <button #drawerClose class="drawer-close button button-outline" type="button" aria-label="Cerrar menú" (click)="closeMenu()">×</button>
     </div>
     <p class="sidebar-caption">{{ context.global ? 'Administración global' : 'Administración institucional' }}</p>
     <nav [attr.aria-label]="context.global?'Menú Superadmin':'Menú Admin'">
@@ -127,7 +127,7 @@
   <div class="workspace" [inert]="mobileOpen()">
     <header class="topbar">
       <button
-        #desktopToggle class="desktop-toggle" type="button"
+        #desktopToggle class="desktop-toggle button button-outline" type="button"
         (click)="collapsed.set(!collapsed())"
         [attr.aria-expanded]="!collapsed()"
         aria-controls="sa-sidebar"
@@ -135,7 +135,7 @@
         {{ collapsed() ? '☰ Mostrar menú' : '☰ Ocultar menú' }}
       </button>
       <button
-        #mobileToggle class="mobile-toggle" type="button"
+        #mobileToggle class="mobile-toggle button button-outline" type="button"
         (click)="openMenu()"
         [attr.aria-expanded]="mobileOpen()"
         aria-controls="sa-sidebar"
@@ -147,7 +147,7 @@
         <strong>{{ auth.user()?.first_name || (context.global ? 'Superadmin' : 'Administrador') }}</strong
         ><span>{{ auth.user()?.email }}</span>
       </div>
-      <button (click)="auth.logout()">Cerrar sesión</button>
+      <button class="button button-outline" (click)="auth.logout()">Cerrar sesión</button>
     </header>
     <main #mainContent tabindex="-1" id="sa-main" class="sa-content"><router-outlet /></main>
   </div>

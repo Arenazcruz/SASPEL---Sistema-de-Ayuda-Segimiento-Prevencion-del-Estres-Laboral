@@ -101,10 +101,10 @@ export class SuperadminDashboardViewModel {
             <table>
               <thead>
                 <tr>
-                  <th>Nombre</th>
-                  <th>Correo</th>
-                  <th>Rol</th>
-                  <th>Registro</th>
+                  <th scope="col">Nombre</th>
+                  <th scope="col">Correo</th>
+                  <th scope="col">Rol</th>
+                  <th scope="col">Registro</th>
                 </tr>
               </thead>
               <tbody>

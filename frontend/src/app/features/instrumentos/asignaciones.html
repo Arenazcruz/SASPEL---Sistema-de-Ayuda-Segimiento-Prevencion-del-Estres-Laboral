@@ -6,7 +6,7 @@
 </app-encabezado-modulo>
 
 @if(vm.busy()){<p role="status">Procesando…</p>}@if(vm.error()){<p class="error" role="alert">{{vm.error()}}</p><button (click)="vm.load()" [disabled]="vm.busy()">Reintentar</button>}
-@if(vm.mensaje()){<p role="status">{{vm.mensaje()}}</p>}
+@if(vm.mensaje()){<p class="notice-success" role="status">{{vm.mensaje()}}</p>}
 @if(vm.datos();as datos){
 @if(vm.trabajador){<form (ngSubmit)="vm.asignar()"><fieldset [disabled]="vm.busy()"><legend>Asignar instrumento</legend>
 <label>Instrumento<select name="instrumento" [(ngModel)]="vm.instrumento" required><option value="">Seleccionar</option>@for(i of datos.instrumentos;track i.id){<option [value]="i.id">{{i.nombre}} · {{i.version}}</option>}</select></label>

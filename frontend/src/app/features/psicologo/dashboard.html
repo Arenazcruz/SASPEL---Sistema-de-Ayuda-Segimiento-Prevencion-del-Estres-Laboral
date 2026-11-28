@@ -19,7 +19,7 @@
         <button class="button button-outline" type="button" (click)="vm.load()">Reintentar</button>
       } @else if (vm.datos(); as datos) {
         <p class="assignment-count">
-          <strong>{{ datos.cantidad }}</strong> asignaciones profesionales activas
+          <strong>{{ datos.cantidad }}</strong> {{ datos.cantidad === 1 ? 'asignación profesional activa' : 'asignaciones profesionales activas' }}
         </p>
         @if (!datos.cantidad) {
           <p class="notice notice-empty">No tienes trabajadores asignados actualmente.</p>

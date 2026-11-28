@@ -7,7 +7,7 @@
 
 @if(vm.busy()){<p role="status">Procesando…</p>}
 @if(vm.error()){<p class="error" role="alert">{{vm.error()}}</p><button type="button" (click)="vm.load()" [disabled]="vm.busy()">Actualizar historial y catálogo</button>}
-@if(vm.mensaje()){<p role="status">{{vm.mensaje()}}</p>}
+@if(vm.mensaje()){<p class="notice-success" role="status">{{vm.mensaje()}}</p>}
 @if(vm.datos();as datos){<h2>{{datos.trabajador}}</h2>
 @if(!vm.trabajador()){
 <section class="card"><h2>Registrar un factor de mi entorno laboral</h2>
