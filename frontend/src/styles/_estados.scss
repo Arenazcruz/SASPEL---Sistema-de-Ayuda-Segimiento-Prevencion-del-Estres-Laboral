@@ -1,0 +1,9 @@
+/* El texto comunica el estado también cuando la interfaz se lee sin color. */
+.notice {
+  margin-block: var(--space-3); padding: var(--space-3) var(--space-4);
+  border-inline-start: 3px solid currentColor; border-radius: var(--radius-control);
+  color: var(--notice-text, var(--info)); background: var(--notice-bg, var(--info-bg));
+  font-size: var(--type-label); line-height: 1.55;
+}
+.notice-danger { --notice-text: var(--danger); --notice-bg: var(--danger-bg); }
+.notice-empty { --notice-text: var(--muted); --notice-bg: var(--surface-soft); }

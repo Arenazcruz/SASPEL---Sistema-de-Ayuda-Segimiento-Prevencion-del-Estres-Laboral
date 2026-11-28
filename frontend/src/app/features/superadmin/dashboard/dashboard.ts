@@ -1,5 +1,5 @@
 import { CabeceraPanel } from '../../../shared/panel/cabecera-panel';
-import {IndicadoresComponent} from '../../dashboards/indicadores';
+import { IndicadoresComponent } from '../../dashboards/indicadores';
 /**
  * Inicio de Superadmin: SuperadminDashboardViewModel carga estadísticas y recientes con
  * SuperadminService y el componente los presenta. No calcula totales localmente; revisar cards
@@ -68,7 +68,7 @@ export class SuperadminDashboardViewModel {
       <p class="eyebrow">ADMINISTRACIÓN / INICIO</p>
       <h1>Administración de SASPEL</h1>
       <p>Gestiona las personas y la estructura de la institución.</p>
-      <a class="button button-light" routerLink="personas/nuevo">Nuevo usuario</a>
+      <a class="button" routerLink="personas/nuevo">Nuevo usuario</a>
     </app-cabecera-panel>
     <app-indicadores />
     @if (vm.error()) {
@@ -77,54 +77,58 @@ export class SuperadminDashboardViewModel {
       </div>
     }
     @if (vm.loading()) {
-      <p role="status">Cargando estadísticas…</p>
+      <p class="notice notice-loading" role="status">Cargando estadísticas…</p>
     }
     @if (vm.summary(); as summary) {
-      <h2>Personas de la institución</h2>
-      <div class="sa-stats">
-        @for (card of vm.cards; track card[0]) {
-          <article class="sa-panel">
-            <span>{{ card[1] }}</span
-            ><strong>{{ summary[card[0]] }}</strong>
-          </article>
-        }
+      <div class="people-summary">
+        <section aria-labelledby="people-title">
+          <h2 id="people-title">Personas de la institución</h2>
+          <dl class="people-totals">
+            @for (card of vm.cards; track card[0]) {
+              <div>
+                <dt>{{ card[1] }}</dt>
+                <dd>{{ summary[card[0]] }}</dd>
+              </div>
+            }
+          </dl>
+        </section>
+        <section class="recent-users" aria-labelledby="recent-title">
+          <div class="sa-heading">
+            <h2 id="recent-title">Usuarios registrados recientemente</h2>
+            <a routerLink="personas" class="text-link">Ver usuarios →</a>
+          </div>
+          <div class="sa-table-wrap" tabindex="0" role="region" aria-labelledby="recent-title">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Correo</th>
+                  <th>Rol</th>
+                  <th>Registro</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (user of summary.recent_users; track user.id) {
+                  <tr>
+                    <td>
+                      <a [routerLink]="['personas', user.id]">{{
+                        user.nombre_completo || user.email
+                      }}</a>
+                    </td>
+                    <td>{{ user.email }}</td>
+                    <td><app-role-badge [role]="user.role" /></td>
+                    <td>{{ user.fecha_registro | date: 'dd/MM/yyyy HH:mm' }}</td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td colspan="4">No hay usuarios registrados.</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
-      <section class="sa-panel">
-        <div class="sa-heading">
-          <h2>Usuarios registrados recientemente</h2>
-          <a routerLink="personas" class="text-link">Ver usuarios →</a>
-        </div>
-        <div class="sa-table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Nombre</th>
-                <th>Correo</th>
-                <th>Rol</th>
-                <th>Registro</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (user of summary.recent_users; track user.id) {
-                <tr>
-                  <td>
-                    <a [routerLink]="['personas', user.id]">{{
-                      user.nombre_completo || user.email
-                    }}</a>
-                  </td>
-                  <td>{{ user.email }}</td>
-                  <td><app-role-badge [role]="user.role" /></td>
-                  <td>{{ user.fecha_registro | date: 'dd/MM/yyyy HH:mm' }}</td>
-                </tr>
-              } @empty {
-                <tr>
-                  <td colspan="4">No hay usuarios registrados.</td>
-                </tr>
-              }
-            </tbody>
-          </table>
-        </div>
-      </section>
     }
   `,
 })

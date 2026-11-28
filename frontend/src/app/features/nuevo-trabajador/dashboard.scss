@@ -13,10 +13,10 @@ p {
   gap: 24px;
 }
 .card {
-  padding: 30px;
+  padding: var(--space-5);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  background: white;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
   min-width: 0;
 }
 h2 {
@@ -29,7 +29,8 @@ h3 {
   overflow-wrap: anywhere;
 }
 .welcome {
-  background: var(--mint);
+  border-color: transparent;
+  background: var(--surface-soft);
 }
 .clinical-note {
   font-size: 13px;
@@ -39,7 +40,7 @@ h3 {
 }
 .evaluation {
   border-top: 4px solid var(--orange);
-  box-shadow: var(--shadow);
+
 }
 .evaluation-message {
   color: var(--ink);
@@ -81,6 +82,7 @@ dd {
   font-size: 12px;
   margin: 8px 0 0;
 }
+.process { background: transparent; border: 0; padding-inline: 0; }
 .process,
 .privacy {
   grid-column: 1 / -1;

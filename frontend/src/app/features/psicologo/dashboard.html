@@ -4,35 +4,39 @@
 </app-barra-cuenta>
 <main class="wrap workspace-main" [attr.aria-busy]="vm.loading()">
   <app-cabecera-panel foto="consulta">
-    <p class="eyebrow">MI ESPACIO · PSICÓLOGO</p>
+    <p class="eyebrow">Atención profesional · Psicólogo</p>
     <h1>Bienvenido/a, {{ vm.nombre() }}</h1>
     <p>Consulta tus asignaciones y organiza el acompañamiento de tus trabajadores.</p>
+    <a class="button" routerLink="/dashboard/psicologo/citas">Mi agenda y citas</a>
   </app-cabecera-panel>
-  <nav class="module-links" aria-label="Herramientas profesionales">
-    <a routerLink="/dashboard/psicologo/citas"
-      ><img src="assets/iconos/agenda.png" alt="" />Mi agenda y citas</a
-    >
-    <a routerLink="/dashboard/reportes"
-      ><img src="assets/iconos/evolucion.png" alt="" />Reportes operativos</a
-    >
-  </nav>
-  <section class="card workspace-section" aria-labelledby="workers-title">
-    <h2 id="workers-title">Mis trabajadores</h2>
-    @if (vm.loading()) {
-      <p role="status">Consultando asignaciones…</p>
-    } @else if (vm.error()) {
-      <p class="error" role="alert">{{ vm.error() }}</p>
-      <button class="button button-outline" type="button" (click)="vm.load()">Reintentar</button>
-    } @else if (vm.datos(); as datos) {
-      <p>
-        <strong>{{ datos.cantidad }}</strong> asignaciones profesionales activas
-      </p>
-      @if (!datos.cantidad) {
-        <p>No tienes trabajadores asignados actualmente.</p>
+  <div class="workspace-columns">
+    <section class="workspace-section" aria-labelledby="workers-title">
+      <h2 id="workers-title">Mis trabajadores</h2>
+      @if (vm.loading()) {
+        <p class="notice notice-loading" role="status">Consultando asignaciones…</p>
+      } @else if (vm.error()) {
+        <p class="notice notice-danger" role="alert">{{ vm.error() }}</p>
+        <button class="button button-outline" type="button" (click)="vm.load()">Reintentar</button>
+      } @else if (vm.datos(); as datos) {
+        <p class="assignment-count">
+          <strong>{{ datos.cantidad }}</strong> asignaciones profesionales activas
+        </p>
+        @if (!datos.cantidad) {
+          <p class="notice notice-empty">No tienes trabajadores asignados actualmente.</p>
+        }
+        <p>Consulta los resultados disponibles de tus trabajadores asignados.</p>
       }
-      <p>Consulta los resultados disponibles de tus trabajadores asignados.</p>
-      <a class="button" routerLink="/dashboard/psicologo/trabajadores">Mis trabajadores</a>
-    }
-  </section>
-  <app-indicadores />
+      <nav class="module-links" aria-label="Herramientas profesionales">
+        @if (!vm.loading() && !vm.error() && vm.datos()) {
+          <a routerLink="/dashboard/psicologo/trabajadores"
+            ><img src="assets/iconos/personas.png" alt="" />Mis trabajadores</a
+          >
+        }
+        <a routerLink="/dashboard/reportes"
+          ><img src="assets/iconos/evolucion.png" alt="" />Reportes operativos</a
+        >
+      </nav>
+    </section>
+    <app-indicadores class="metrics-aside" />
+  </div>
 </main>

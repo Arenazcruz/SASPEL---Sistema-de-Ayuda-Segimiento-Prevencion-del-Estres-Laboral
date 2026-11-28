@@ -7,51 +7,53 @@
     <p class="eyebrow">{{ vm.panel()?.label }}</p>
     <h1>{{ vm.panel()?.title }}</h1>
     <p>Hola, {{ vm.displayName() }}. {{ vm.panel()?.description }}</p>
+    @if (vm.user()?.role === 'TRABAJADOR') {
+      <a class="button" routerLink="/dashboard/trabajador/instrumentos">Mis instrumentos</a>
+    }
   </app-cabecera-panel>
-  @if (vm.user()?.role === 'TRABAJADOR') {
-    <section class="workspace-section">
-      <h2>Mis herramientas</h2>
-      <div class="module-links">
-        <a routerLink="/dashboard/trabajador/instrumentos"
-          ><img src="assets/iconos/instrumento.png" alt="" />Mis instrumentos</a
-        >
-        <a routerLink="/dashboard/trabajador/resultados"
-          ><img src="assets/iconos/registro.png" alt="" />Mis resultados</a
-        >
-        <a routerLink="/dashboard/trabajador/evolucion"
-          ><img src="assets/iconos/evolucion.png" alt="" />Mi evolución del estrés</a
-        >
-        <a routerLink="/dashboard/trabajador/citas"
-          ><img src="assets/iconos/agenda.png" alt="" />Mis citas</a
-        >
-        <a routerLink="/dashboard/trabajador/animo"
-          ><img src="assets/iconos/bienestar.png" alt="" />Mi estado de ánimo</a
-        >
-        <a routerLink="/dashboard/trabajador/factores"
-          ><img src="assets/iconos/seguimiento.png" alt="" />Mis factores psicosociales</a
-        >
-        <a routerLink="/dashboard/trabajador/recomendaciones"
-          ><img src="assets/iconos/aviso.png" alt="" />Mis recomendaciones</a
-        >
-      </div>
-    </section>
-  }
-  @if (vm.user()?.role === 'ADMIN') {
-    <section class="workspace-section">
-      <h2>Mis herramientas</h2>
-      <div class="module-links">
-        <a routerLink="/dashboard/reportes"
-          ><img src="assets/iconos/evolucion.png" alt="" />Reportes operativos</a
-        >
-        <a routerLink="/dashboard/admin/catalogo-factores"
-          ><img src="assets/iconos/registro.png" alt="" />Configurar factores psicosociales</a
-        >
-        <a routerLink="/dashboard/administracion/auditoria"
-          ><img src="assets/iconos/seguimiento.png" alt="" />Auditoría administrativa</a
-        >
-      </div>
-    </section>
-  }
-  <app-indicadores />
+  <div class="workspace-columns">
+    @if (vm.user()?.role === 'TRABAJADOR') {
+      <section class="workspace-section">
+        <h2>Mis herramientas</h2>
+        <div class="module-links">
+          <a routerLink="/dashboard/trabajador/resultados"
+            ><img src="assets/iconos/registro.png" alt="" />Mis resultados</a
+          >
+          <a routerLink="/dashboard/trabajador/evolucion"
+            ><img src="assets/iconos/evolucion.png" alt="" />Mi evolución del estrés</a
+          >
+          <a routerLink="/dashboard/trabajador/citas"
+            ><img src="assets/iconos/agenda.png" alt="" />Mis citas</a
+          >
+          <a routerLink="/dashboard/trabajador/animo"
+            ><img src="assets/iconos/bienestar.png" alt="" />Mi estado de ánimo</a
+          >
+          <a routerLink="/dashboard/trabajador/factores"
+            ><img src="assets/iconos/seguimiento.png" alt="" />Mis factores psicosociales</a
+          >
+          <a routerLink="/dashboard/trabajador/recomendaciones"
+            ><img src="assets/iconos/aviso.png" alt="" />Mis recomendaciones</a
+          >
+        </div>
+      </section>
+    }
+    @if (vm.user()?.role === 'ADMIN') {
+      <section class="workspace-section">
+        <h2>Mis herramientas</h2>
+        <div class="module-links">
+          <a routerLink="/dashboard/reportes"
+            ><img src="assets/iconos/evolucion.png" alt="" />Reportes operativos</a
+          >
+          <a routerLink="/dashboard/admin/catalogo-factores"
+            ><img src="assets/iconos/registro.png" alt="" />Configurar factores psicosociales</a
+          >
+          <a routerLink="/dashboard/administracion/auditoria"
+            ><img src="assets/iconos/seguimiento.png" alt="" />Auditoría administrativa</a
+          >
+        </div>
+      </section>
+    }
+    <app-indicadores class="metrics-aside" />
+  </div>
 </main>
 <footer class="wrap workspace-footer">CRECER IFD · SASPEL</footer>
