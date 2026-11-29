@@ -12,4 +12,16 @@ import { DashboardViewModel } from './dashboard.viewmodel';
 })
 export class Dashboard {
   readonly vm = inject(DashboardViewModel);
+  readonly sections = [
+    { title: 'Evaluación y seguimiento', tasks: [
+      {label:'Mis resultados',path:'resultados',icon:'file-check'},
+      {label:'Mi evolución del estrés',path:'evolucion',icon:'chart-line'},
+      {label:'Mis citas',path:'citas',icon:'calendar'}
+    ]},
+    { title:'Mi bienestar diario', tasks:[
+      {label:'Mi estado de ánimo',path:'animo',icon:'heart'},
+      {label:'Mis factores psicosociales',path:'factores',icon:'sliders-h'},
+      {label:'Mis recomendaciones',path:'recomendaciones',icon:'comments'}
+    ]}
+  ];
 }
