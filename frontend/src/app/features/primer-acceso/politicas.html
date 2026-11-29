@@ -1,15 +1,9 @@
-<main class="access-page">
-  <header>
-    <app-brand /><button type="button" class="text-link" (click)="vm.auth.logout()">
-      Cerrar sesión
-    </button>
-  </header>
   <section class="access-card policies" aria-labelledby="policies-title">
-    <p class="eyebrow">PRIMER ACCESO · POLÍTICAS INSTITUCIONALES</p>
+    <p class="eyebrow">Privacidad y condiciones de uso</p>
     <h1 id="policies-title">Revisa y acepta las políticas</h1>
     <p>Lee cada documento vigente y marca su casilla de aceptación para continuar.</p>
     @if (vm.loading()) {
-      <p role="status">Cargando políticas…</p>
+      <app-carga>Cargando políticas…</app-carga>
     }
     @for (politica of vm.politicas(); track politica.id) {
       <article [attr.aria-labelledby]="'title-' + politica.id">
@@ -39,4 +33,3 @@
       {{ vm.saving() ? 'Guardando…' : 'Aceptar y continuar' }}
     </button>
   </section>
-</main>

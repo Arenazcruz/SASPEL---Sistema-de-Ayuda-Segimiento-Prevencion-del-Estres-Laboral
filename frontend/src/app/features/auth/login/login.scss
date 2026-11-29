@@ -7,7 +7,7 @@
   position: relative;
   overflow: hidden;
   background: linear-gradient(100deg, rgba(4, 54, 28, .94), rgba(4, 54, 28, .60)),
-    url('/assets/bienestar/acompanamiento.webp') 55% center / cover;
+    url('/assets/branding/institucion.webp') 55% center / cover;
   border-bottom: 5px solid var(--orange);
   color: #f6f5e9;
   padding: 55px 12%;
@@ -23,7 +23,7 @@
 .story-copy .eyebrow {
   color: var(--cream);
 }
-.story-copy h1 {
+.story-heading {
   font-size: clamp(36px, 3.7vw, 55px);
   line-height: 1.2;
   letter-spacing: -1.5px;
@@ -62,7 +62,7 @@
   margin: auto;
   padding: 50px 0;
 }
-.login-form-container h2 {
+.login-form-container h1 {
   font-size: 43px;
   line-height: 1.15;
   letter-spacing: -1.5px;
@@ -132,7 +132,7 @@
   .login-content {
     padding: 40px 9% 25px;
   }
-  .login-form-container h2 {
+  .login-form-container h1 {
     font-size: 36px;
   }
 }
@@ -155,7 +155,7 @@
   .login-form-container {
     padding: 35px 0;
   }
-  .login-form-container h2 {
+  .login-form-container h1 {
     font-size: 38px;
   }
 }

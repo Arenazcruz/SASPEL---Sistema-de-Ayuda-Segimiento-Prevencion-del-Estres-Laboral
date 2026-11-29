@@ -1,20 +1,20 @@
 <div class="page-body wrap workspace-main">
-  <app-cabecera-panel foto="pausa">
-    <p class="eyebrow">MI ESPACIO · NUEVO TRABAJADOR</p>
+  <header class="arrival-intro">
+    <p class="eyebrow">NUEVO TRABAJADOR</p>
     <h1>Bienvenido/a{{ vm.primerNombre() ? ', ' + vm.primerNombre() : '' }}</h1>
     <p>Un primer paso para conocer y cuidar tu bienestar laboral.</p>
-  </app-cabecera-panel>
+  </header>
   <div class="dashboard-grid">
     <section
       class="card evaluation"
       aria-labelledby="evaluation-title"
       [attr.aria-busy]="vm.loading()"
     >
-      <p class="eyebrow">TU PRIMER PASO</p>
+      <span class="evaluation-icon"><i class="pi pi-clipboard" aria-hidden="true"></i></span>
       <h2 id="evaluation-title">Mi evaluación inicial</h2>
       <div aria-live="polite">
         @if (vm.loading()) {
-          <p role="status">Consultando tu evaluación inicial…</p>
+          <app-carga>Consultando tu evaluación inicial…</app-carga>
         } @else if (vm.error()) {
           <p role="alert">{{ vm.error() }}</p>
           <button pButton class="button button-outline" type="button" (click)="vm.load()">
@@ -88,7 +88,7 @@
       </div>
     </section>
     <section class="card welcome" aria-labelledby="welcome-title">
-      <p class="eyebrow">BIENVENIDA</p>
+      <img class="arrival-photo" src="assets/bienestar/pausa.webp" alt="" />
       <h2 id="welcome-title">Tu bienestar tiene un espacio</h2>
       <p>
         SASPEL apoya el monitoreo, seguimiento y prevención del estrés laboral. Permite realizar
@@ -104,7 +104,6 @@
       </p>
     </section>
     <section class="card process" aria-labelledby="process-title">
-      <p class="eyebrow">CÓMO FUNCIONA</p>
       <h2 id="process-title">Conoce el proceso</h2>
       <ol>
         <li>
@@ -139,4 +138,3 @@
     </section>
   </div>
 </div>
-<footer class="wrap dashboard-footer">SASPEL · Bienestar laboral</footer>

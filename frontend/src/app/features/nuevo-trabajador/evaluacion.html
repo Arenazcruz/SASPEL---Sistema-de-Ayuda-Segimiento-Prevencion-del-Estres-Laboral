@@ -1,3 +1,4 @@
+<div class="page-body wrap" [attr.aria-busy]="vm.bloqueado()">
 <div class="evaluation-return">
   <button pButton
     class="button button-outline"
@@ -5,13 +6,12 @@
     [disabled]="vm.bloqueado()"
     (click)="vm.volver()"
   >
-    Volver al dashboard
+    <i class="pi pi-arrow-left" aria-hidden="true"></i>Volver al dashboard
   </button>
 </div>
-<div class="page-body wrap" [attr.aria-busy]="vm.bloqueado()">
   <p class="eyebrow">{{vm.inicial ? 'MI EVALUACIÓN INICIAL' : 'MI EVALUACIÓN ASIGNADA'}}</p>
   @if (vm.loading()) {
-    <p role="status">Cargando evaluación…</p>
+    <app-carga>Cargando evaluación…</app-carga>
   }
   @if (vm.error()) {
     <p class="error" role="alert">{{ vm.error() }}</p>
@@ -74,12 +74,8 @@
       }
       @if (detalle.aplicacion_id) {
         <section class="progress" aria-label="Progreso de respuestas">
-          <label for="evaluation-progress"
-            >{{ vm.respondidas() }} de {{ vm.total() }} preguntas respondidas</label
-          >
-          <progress id="evaluation-progress" max="100" [value]="vm.porcentaje()">
-            {{ vm.porcentaje() }}%
-          </progress>
+          <span id="progress-label">{{ vm.respondidas() }} de {{ vm.total() }} preguntas respondidas</span>
+          <p-progressbar [value]="vm.porcentaje()" [showValue]="false" aria-labelledby="progress-label" [attr.aria-level]="null" />
           <span>{{ vm.porcentaje() }} %</span>
           @if (vm.dirty()) {
             <small>Hay cambios sin guardar.</small>

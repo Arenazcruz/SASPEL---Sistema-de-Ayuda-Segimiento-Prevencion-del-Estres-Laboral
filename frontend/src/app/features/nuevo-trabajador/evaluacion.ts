@@ -1,3 +1,5 @@
+import { ProgressBar } from 'primeng/progressbar';
+import { Carga } from '../../shared/modulo/carga';
 import { ButtonDirective } from 'primeng/button';
 import { afterRenderEffect, Component, inject, viewChildren } from '@angular/core';
 import { DatePipe } from '@angular/common';
@@ -6,7 +8,7 @@ import { EvaluacionViewModel } from './evaluacion.viewmodel';
 
 @Component({
   selector: 'app-evaluacion-inicial',
-  imports: [ButtonDirective, EvaluacionPregunta, DatePipe],
+  imports: [ProgressBar, Carga, ButtonDirective, EvaluacionPregunta, DatePipe],
   providers: [EvaluacionViewModel],
   templateUrl: './evaluacion.html',
   styleUrl: './evaluacion.scss',

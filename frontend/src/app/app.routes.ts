@@ -26,6 +26,7 @@ export const routes: Routes = [
   },
   {
     path: 'primer-acceso',
+    loadComponent: () => import('./features/primer-acceso/acceso-layout').then(m => m.AccesoLayout),
     canActivate: [authGuard],
     canActivateChild: [primerAccesoGuard],
     children: [

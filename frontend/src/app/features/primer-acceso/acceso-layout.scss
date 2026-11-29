@@ -1,0 +1,26 @@
+:host { display:block; min-height:100dvh; background:var(--paper); }
+.access-bar { background:var(--surface); border-bottom:1px solid var(--line); }
+.access-bar > div, .access-frame { width:min(71rem, calc(100% - var(--gutter) * 2)); margin-inline:auto; }
+.access-bar > div { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:5rem; }
+.exit { display:inline-flex; align-items:center; gap:.6rem; min-height:var(--control-height); padding:.5rem .8rem; color:var(--forest); background:transparent; border:0; border-radius:var(--radius-control); font-weight:600; }
+.exit:hover { background:var(--mint); }
+.access-frame { display:grid; grid-template-columns:minmax(14rem, 1fr) minmax(0, 1.85fr); align-items:start; gap:clamp(1.5rem,5vw,5rem); padding-block:clamp(2rem,7vh,5rem); }
+aside { padding:1.5rem; background:var(--surface-warm); border-radius:var(--radius-photo); }
+.intro > i { display:grid; place-items:center; width:2.8rem; height:2.8rem; border-radius:50%; background:var(--cream); color:var(--forest); font-size:1.25rem; }
+h2 { margin:1.15rem 0 .5rem; font:500 1.75rem/1.2 var(--font-display); color:var(--forest); }
+p { margin:0; color:var(--muted); font-size:var(--type-label); line-height:1.65; }
+ol { display:grid; gap:1rem; list-style:none; margin:1.5rem 0 0; border-top:1px solid #d9d3bc; padding:1.2rem 0 0; }
+li { display:flex; align-items:center; gap:.65rem; font-size:var(--type-label); color:var(--muted); }
+li span { display:grid; place-items:center; width:1.75rem; height:1.75rem; flex:none; border:1px solid var(--control-border); border-radius:50%; }
+li[aria-current], li.done { color:var(--forest); }
+li[aria-current] { font-weight:700; }
+li[aria-current] span, li.done span { background:var(--forest); border-color:var(--forest); color:white; }
+.step-content { min-width:0; }
+@media(max-width:760px) {
+  .access-frame { grid-template-columns:1fr; gap:1.2rem; padding-block:1rem 2rem; }
+  aside { padding:1rem; }
+  .intro { display:none; }
+  ol { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.75rem; padding:0; border:0; margin:0; }
+  li { font-size:var(--type-caption); }
+}
+@media(max-width:480px) {.access-bar > div { min-height:4.3rem; } .exit { padding-inline:.3rem; }}

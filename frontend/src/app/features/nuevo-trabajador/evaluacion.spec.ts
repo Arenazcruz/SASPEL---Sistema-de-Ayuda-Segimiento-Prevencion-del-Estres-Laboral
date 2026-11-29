@@ -162,7 +162,7 @@ describe('Formulario dinámico de evaluación', () => {
     await fixture.whenStable();
     expect(fixture.componentInstance.vm.respondidas()).toBe(1);
     expect(element.textContent).toContain('1 de 4 preguntas respondidas');
-    expect(element.querySelector('progress')?.value).toBe(25);
+    expect(element.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow')).toBe('25');
   });
 
   it('guarda respuestas parciales sin exigir todas las obligatorias', async () => {
