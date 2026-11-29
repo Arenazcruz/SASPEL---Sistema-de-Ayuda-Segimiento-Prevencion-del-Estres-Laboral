@@ -288,54 +288,22 @@
   }
 }
 
-.sa-dialog {
-  --dialog-gutter: clamp(1rem, 3vw, 2rem);
-  width: min(55rem, calc(100% - 2rem));
-  max-height: calc(100dvh - 2rem);
-  overflow: auto;
-  padding: 0 var(--dialog-gutter) var(--space-5);
-  scroll-padding-top: 5rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-panel);
-  background: var(--surface);
-  color: var(--ink);
-  overscroll-behavior: contain;
-  box-shadow: var(--shadow-overlay);
-  &::backdrop {
-    background: var(--scrim);
-  }
-  .sa-panel {
-    border: 0;
-    border-radius: 0;
-    padding: 0;
-    margin-block: var(--space-5);
-  }
-  .sa-panel + .sa-panel {
-    padding-top: var(--space-5);
-    border-top: 1px solid var(--line);
-  }
-  .sa-actions:last-child {
-    margin-bottom: 0;
-  }
+.record-dialog {
+  .p-dialog-header {padding:1rem 1.5rem;border-bottom:1px solid var(--line);color:var(--forest);}
+  .p-dialog-content {padding:1.25rem 1.5rem;background:var(--surface);}
+  .sa-panel {border:0;border-radius:0;margin:0 0 var(--space-5);padding:0;}
+  .sa-panel+.sa-panel {padding-top:var(--space-5);border-top:1px solid var(--line);}
+  .sa-actions:last-child {margin-bottom:0;}
 }
-.sa-dialog-heading {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background: var(--surface);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  margin: 0 calc(0px - var(--dialog-gutter)) var(--space-4);
-  padding: var(--space-2) var(--dialog-gutter);
-  border-bottom: 1px solid var(--line);
-  :is(h2, strong) {
-    margin: 0;
-    font-size: var(--type-lead);
-    color: var(--forest);
-  }
-  button {
-    flex: none;
-  }
-}
+
+.management-heading {display:flex;align-items:center;gap:var(--space-4);padding:clamp(1rem,3vw,2.25rem);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-panel);}
+.management-heading>div:nth-child(2){flex:1;min-width:0;}
+.sa-content .management-heading h1 {font:650 clamp(1.8rem,3.3vw,3rem)/1.12 var(--font-ui);letter-spacing:-.045em;}
+.management-heading p:last-child{margin-bottom:0;}
+.management-mark {width:3.4rem;height:3.4rem;display:grid;place-items:center;flex:none;border-radius:1rem;background:var(--forest);color:var(--cream);}
+.management-mark i {font-size:1.5rem;}
+.management-shortcuts {display:flex;align-items:center;flex-wrap:wrap;gap:.25rem 1.25rem;margin:var(--space-3) 0 var(--space-6);}
+.management-shortcuts a {display:flex;align-items:center;gap:.5rem;min-height:2.75rem;color:var(--green);font-weight:600;font-size:var(--type-label);}
+.management-shortcuts a:hover{text-decoration:underline;}
+.sa-content .people-summary>section {background:var(--surface);border:1px solid var(--line);padding:var(--space-4);border-radius:var(--radius-panel);}
+@media(max-width:700px){.management-heading{align-items:start;flex-wrap:wrap;}.management-heading>.button{width:100%;}.management-mark{width:2.75rem;height:2.75rem;}.management-shortcuts{gap:0 1rem;}}

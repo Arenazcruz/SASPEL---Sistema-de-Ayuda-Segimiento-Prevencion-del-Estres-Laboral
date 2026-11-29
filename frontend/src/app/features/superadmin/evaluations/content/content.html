@@ -91,9 +91,7 @@
 @if (vm.page(); as page) {
   <section class="sa-panel" [attr.aria-busy]="vm.loading()">
     <div class="sa-table-wrap" role="region" tabindex="0" aria-labelledby="content-list-title">
-      <table>
-        <thead>
-          <tr>
+      <p-table [value]="page.results || []"><ng-template #header><tr>
             @if (vm.kind() !== 'scales') {
               <th scope="col">Orden</th>
             }
@@ -118,11 +116,8 @@
             }
             <th scope="col">Estado</th>
             <th scope="col">Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (item of page.results; track item.id) {
-            <tr>
+          </tr></ng-template>
+<ng-template #body let-item><tr>
               @if (vm.kind() !== 'scales') {
                 <td>{{ item.orden }}</td>
               }
@@ -186,44 +181,16 @@
                   </button>
                 </div>
               </td>
-            </tr>
-          } @empty {
-            <tr>
+            </tr></ng-template>
+<ng-template #emptymessage><tr>
               <td colspan="6">No se encontraron registros con estos filtros.</td>
-            </tr>
-          }
-        </tbody>
-      </table>
+            </tr></ng-template></p-table>
     </div>
-    <nav class="sa-pagination" aria-label="Paginación del catálogo">
-      <span>{{ page.count }} registros · Página {{ page.page }}</span>
-      <button (click)="vm.goTo(page.page - 1)" [disabled]="page.page <= 1 || vm.busy()">
-        Anterior
-      </button>
-      <button
-        (click)="vm.goTo(page.page + 1)"
-        [disabled]="page.page * page.page_size >= page.count || vm.busy()"
-      >
-        Siguiente
-      </button>
-    </nav>
+    <app-paginacion noun="registros" [page]="page.page" [size]="page.page_size" [total]="page.count" [busy]="vm.busy()" (changePage)="vm.goTo($event)"/>
   </section>
 }
-<dialog
-  #contentDialog
-  class="instrument-dialog sa-dialog"
-  aria-labelledby="content-title"
-  (cancel)="close($event)"
->
-  <div class="sa-dialog-heading">
-    <h2 id="content-title">
-      {{ vm.mode() === 'create' ? 'Crear' : vm.mode() === 'edit' ? 'Editar' : 'Detalle de' }}
-      {{ vm.config().singular }}
-    </h2>
-    <button type="button" (click)="close()" [disabled]="vm.saving()" aria-label="Cerrar modal">
-      Cerrar ✕
-    </button>
-  </div>
+<app-dialogo-registro [open]="!!vm.mode()" [busy]="vm.saving()" [title]="(vm.mode()==='create'?'Crear':vm.mode()==='edit'?'Editar':'Detalle de')+' '+vm.config().singular" (dismissed)="close()">
+
   @if (vm.modalError()) {
     <div class="sa-error" role="alert">{{ vm.modalError() }}</div>
   }
@@ -353,4 +320,4 @@
       </div>
     </form>
   }
-</dialog>
+</app-dialogo-registro>

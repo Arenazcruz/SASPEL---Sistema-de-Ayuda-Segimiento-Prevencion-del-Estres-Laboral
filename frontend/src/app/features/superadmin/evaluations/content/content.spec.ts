@@ -88,13 +88,6 @@ describe('Contenido de instrumentos T25', () => {
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(InstrumentContent);
     fixture.detectChanges();
-    const dialog = fixture.nativeElement.querySelector('dialog') as HTMLDialogElement;
-    dialog.showModal = vi.fn(function (this: HTMLDialogElement) {
-      this.open = true;
-    });
-    dialog.close = vi.fn(function (this: HTMLDialogElement) {
-      this.open = false;
-    });
     return fixture.componentInstance.vm;
   }
   function catalogs(kind: ContentKind, scales = [scale]) {
@@ -168,8 +161,8 @@ describe('Contenido de instrumentos T25', () => {
     load(questionsPath, []);
     button('Crear pregunta').click();
     await fixture.whenStable();
-    expect(fixture.nativeElement.querySelector('dialog').open).toBe(true);
-    const text: HTMLTextAreaElement = fixture.nativeElement.querySelector('dialog textarea');
+    expect(fixture.nativeElement.querySelector('[role="dialog"]')).not.toBeNull();
+    const text: HTMLTextAreaElement = fixture.nativeElement.querySelector('[role="dialog"] textarea');
     text.value = ' Nueva pregunta ';
     text.dispatchEvent(new Event('input'));
     vm.form.patchValue({
@@ -179,7 +172,7 @@ describe('Contenido de instrumentos T25', () => {
       invertida: true,
     });
     fixture.nativeElement
-      .querySelector('dialog form')
+      .querySelector('[role="dialog"] form')
       .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     vm.save();
     const req = http.expectOne(questionsPath);
@@ -200,7 +193,7 @@ describe('Contenido de instrumentos T25', () => {
     load(questionsPath, [question]);
     await fixture.whenStable();
     expect(vm.mode()).toBeNull();
-    expect(fixture.nativeElement.querySelector('dialog').open).toBe(false);
+    expect(fixture.nativeElement.querySelector('[role="dialog"]')).toBeNull();
   });
 
   it('valida escala requerida, orden entero y texto antes de enviar preguntas', () => {
@@ -278,7 +271,7 @@ describe('Contenido de instrumentos T25', () => {
     button('Ver').click();
     http.expectOne(`${base}scales/${scale.id}/`).flush(scale);
     await fixture.whenStable();
-    expect(fixture.nativeElement.querySelector('dialog').textContent).toContain(
+    expect(fixture.nativeElement.querySelector('[role="dialog"]').textContent).toContain(
       'Descripción de prueba',
     );
     button('Editar escala').click();
@@ -421,7 +414,7 @@ describe('Contenido de instrumentos T25', () => {
     await fixture.whenStable();
     expect(vm.mode()).toBe('create');
     expect(vm.saving()).toBe(false);
-    expect(fixture.nativeElement.querySelector('dialog').textContent).toContain(
+    expect(fixture.nativeElement.querySelector('[role="dialog"]').textContent).toContain(
       'Ya existe una escala',
     );
     vm.form.patchValue({ nombre: 'Otra' });
@@ -439,8 +432,8 @@ describe('Contenido de instrumentos T25', () => {
     expect(vm.selected()).toBeNull();
     await fixture.whenStable();
     fixture.nativeElement
-      .querySelector('dialog')
-      .dispatchEvent(new Event('cancel', { cancelable: true }));
+      .querySelector('[role="dialog"]')
+      .querySelector('button[aria-label="Cerrar modal"]').click();
     expect(vm.mode()).toBeNull();
   });
 

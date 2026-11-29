@@ -1,3 +1,4 @@
+import { TableModule } from 'primeng/table';
 import { InputText } from 'primeng/inputtext';
 import { Textarea } from 'primeng/textarea';
 import { ButtonDirective } from 'primeng/button';
@@ -124,7 +125,7 @@ export class InstitutionViewModel {
 
 @Component({
   selector: 'app-institution',
-  imports: [InputText, Textarea, ButtonDirective, ReactiveFormsModule, RouterLink],
+  imports: [TableModule, InputText, Textarea, ButtonDirective, ReactiveFormsModule, RouterLink],
   providers: [InstitutionViewModel],
   template: `
     <p class="eyebrow">ADMINISTRACIÓN / INSTITUCIÓN</p>
@@ -165,18 +166,13 @@ export class InstitutionViewModel {
     }
     <section class="sa-panel">
       <div class="sa-table-wrap" role="region" tabindex="0" aria-labelledby="institution-list-title">
-        <table>
-          <thead>
-            <tr>
+        <p-table [value]="vm.items() || []"><ng-template #header><tr>
               <th scope="col">Nombre</th>
               <th scope="col">Descripción</th>
               <th scope="col">Estado</th>
               <th scope="col">Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (item of vm.items(); track item.id) {
-              <tr>
+            </tr></ng-template>
+<ng-template #body let-item><tr>
                 <td>{{ item.nombre }}</td>
                 <td>{{ item.descripcion || '—' }}</td>
                 <td>
@@ -195,14 +191,10 @@ export class InstitutionViewModel {
                     </button>
                   </div>
                 </td>
-              </tr>
-            } @empty {
-              <tr>
+              </tr></ng-template>
+<ng-template #emptymessage><tr>
                 <td colspan="4">Todavía no hay registros.</td>
-              </tr>
-            }
-          </tbody>
-        </table>
+              </tr></ng-template></p-table>
       </div>
     </section>
   `,

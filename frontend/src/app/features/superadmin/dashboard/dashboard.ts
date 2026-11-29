@@ -1,4 +1,5 @@
-import { CabeceraPanel } from '../../../shared/panel/cabecera-panel';
+import { Carga } from '../../../shared/modulo/carga';
+import { TableModule } from 'primeng/table';
 import { IndicadoresComponent } from '../../dashboards/indicadores';
 /**
  * Inicio de Superadmin: SuperadminDashboardViewModel carga estadísticas y recientes con
@@ -61,15 +62,21 @@ export class SuperadminDashboardViewModel {
 
 @Component({
   selector: 'app-superadmin-dashboard',
-  imports: [CabeceraPanel, IndicadoresComponent, DatePipe, RouterLink, RoleBadge],
+  imports: [Carga, TableModule, IndicadoresComponent, DatePipe, RouterLink, RoleBadge],
   providers: [SuperadminDashboardViewModel],
   template: `
-    <app-cabecera-panel foto="equipo">
-      <p class="eyebrow">ADMINISTRACIÓN / INICIO</p>
-      <h1>Administración de SASPEL</h1>
-      <p>Gestiona las personas y la estructura de la institución.</p>
-      <a class="button" routerLink="personas/nuevo">Nuevo usuario</a>
-    </app-cabecera-panel>
+    <section class="management-heading">
+      <div class="management-mark"><i [class]="context.global?'pi pi-shield':'pi pi-building'" aria-hidden="true"></i></div>
+      <div><p class="eyebrow">CRECER IFD</p><h1>{{context.global?'Control del sistema':'Administración institucional'}}</h1>
+      <p>{{context.global?'Supervisa los accesos, las políticas y la actividad de SASPEL.':'Gestiona el personal, los vínculos profesionales y los recursos de la institución.'}}</p></div>
+      <a class="button" routerLink="personas/nuevo"><i class="pi pi-user-plus" aria-hidden="true"></i>Nuevo usuario</a>
+    </section>
+    <nav class="management-shortcuts" aria-label="Tareas de gestión">
+      <a routerLink="personas/asignaciones-profesionales"><i class="pi pi-users" aria-hidden="true"></i>Revisar asignaciones</a>
+      <a routerLink="evaluaciones/instrumentos"><i class="pi pi-clipboard" aria-hidden="true"></i>Gestionar instrumentos</a>
+      @if(context.global){<a routerLink="/dashboard/administracion/politicas"><i class="pi pi-file-edit" aria-hidden="true"></i>Revisar políticas</a>}
+      @else{<a routerLink="/dashboard/reportes"><i class="pi pi-chart-bar" aria-hidden="true"></i>Consultar reportes</a>}
+    </nav>
     <app-indicadores />
     @if (vm.error()) {
       <div class="sa-error" role="alert">
@@ -77,7 +84,7 @@ export class SuperadminDashboardViewModel {
       </div>
     }
     @if (vm.loading()) {
-      <p class="notice notice-loading" role="status">Cargando estadísticas…</p>
+      <app-carga>Cargando estadísticas…</app-carga>
     }
     @if (vm.summary(); as summary) {
       <div class="people-summary">
@@ -98,18 +105,13 @@ export class SuperadminDashboardViewModel {
             <a routerLink="personas" class="text-link">Ver usuarios →</a>
           </div>
           <div class="sa-table-wrap" tabindex="0" role="region" aria-labelledby="recent-title">
-            <table>
-              <thead>
-                <tr>
+            <p-table [value]="summary.recent_users || []"><ng-template #header><tr>
                   <th scope="col">Nombre</th>
                   <th scope="col">Correo</th>
                   <th scope="col">Rol</th>
                   <th scope="col">Registro</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (user of summary.recent_users; track user.id) {
-                  <tr>
+                </tr></ng-template>
+<ng-template #body let-user><tr>
                     <td>
                       <a [routerLink]="['personas', user.id]">{{
                         user.nombre_completo || user.email
@@ -118,14 +120,10 @@ export class SuperadminDashboardViewModel {
                     <td>{{ user.email }}</td>
                     <td><app-role-badge [role]="user.role" /></td>
                     <td>{{ user.fecha_registro | date: 'dd/MM/yyyy HH:mm' }}</td>
-                  </tr>
-                } @empty {
-                  <tr>
+                  </tr></ng-template>
+<ng-template #emptymessage><tr>
                     <td colspan="4">No hay usuarios registrados.</td>
-                  </tr>
-                }
-              </tbody>
-            </table>
+                  </tr></ng-template></p-table>
           </div>
         </section>
       </div>
@@ -136,5 +134,6 @@ export class SuperadminDashboardViewModel {
  * Presenta las tarjetas y recientes del ViewModel y enlaces a personas.
  */
 export class SuperadminDashboard {
+  readonly context=inject(ADMINISTRATION_CONTEXT);
   readonly vm = inject(SuperadminDashboardViewModel);
 }

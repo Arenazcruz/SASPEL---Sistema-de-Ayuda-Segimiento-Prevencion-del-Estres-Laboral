@@ -1,3 +1,5 @@
+import { Paginacion } from '../../../shared/modulo/paginacion';
+import { TableModule } from 'primeng/table';
 import { InputText } from 'primeng/inputtext';
 import { Textarea } from 'primeng/textarea';
 import { ButtonDirective } from 'primeng/button';
@@ -10,7 +12,7 @@ import { AssignmentsViewModel } from './assignments.viewmodel';
 
 @Component({
   selector: 'app-professional-assignments',
-  imports: [InputText, Textarea, ButtonDirective, DatePipe, ReactiveFormsModule],
+  imports: [Paginacion, TableModule, InputText, Textarea, ButtonDirective, DatePipe, ReactiveFormsModule],
   providers: [AssignmentsViewModel],
   templateUrl: './assignments.html',
   styleUrl: './assignments.scss',

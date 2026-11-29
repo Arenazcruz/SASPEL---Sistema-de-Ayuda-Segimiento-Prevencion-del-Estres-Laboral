@@ -41,13 +41,6 @@ describe('Instrumentos T25-A', () => {
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(Instruments);
     fixture.detectChanges();
-    // jsdom no presenta ventanas: simula solo el ciclo nativo de apertura/cierre.
-    dialog().showModal = vi.fn(function (this: HTMLDialogElement) {
-      this.open = true;
-    });
-    dialog().close = vi.fn(function (this: HTMLDialogElement) {
-      this.open = false;
-    });
   });
   afterEach(() => {
     http.verify();
@@ -65,8 +58,8 @@ describe('Instrumentos T25-A', () => {
       fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>,
     ).find((button) => button.textContent?.trim() === text)!;
   }
-  function dialog(): HTMLDialogElement {
-    return fixture.nativeElement.querySelector('dialog');
+  function dialog(): HTMLElement {
+    return fixture.nativeElement.querySelector('[role="dialog"]');
   }
   function input(name: string, value: string) {
     const el = fixture.nativeElement.querySelector(
@@ -115,7 +108,7 @@ describe('Instrumentos T25-A', () => {
     trigger.focus();
     trigger.click();
     await fixture.whenStable();
-    expect(dialog().open).toBe(true);
+    expect(dialog()).not.toBeNull();
     input('codigo', '  TEST-B ');
     input('nombre', 'Nuevo instrumento de prueba');
     submit();
@@ -131,7 +124,7 @@ describe('Instrumentos T25-A', () => {
     request.flush(item);
     load();
     await fixture.whenStable();
-    expect(dialog().open).toBe(false);
+    expect(dialog()).toBeNull();
     expect(document.activeElement).toBe(trigger);
     expect(fixture.nativeElement.textContent).toContain('Instrumento guardado.');
   });
@@ -170,7 +163,7 @@ describe('Instrumentos T25-A', () => {
         { status: 400, statusText: 'Bad Request' },
       );
     await fixture.whenStable();
-    expect(dialog().open).toBe(true);
+    expect(dialog()).not.toBeNull();
     expect(dialog().querySelector('#version-error')?.textContent).toContain('Ya existe');
     expect(fixture.componentInstance.vm.saving()).toBe(false);
     input('version', '2.0');
@@ -181,7 +174,7 @@ describe('Instrumentos T25-A', () => {
     button('Ver').click();
     http.expectOne(base + '00000000-0000-0000-0000-000000000003/').flush(item);
     await fixture.whenStable();
-    expect(dialog().open).toBe(true);
+    expect(dialog()).not.toBeNull();
     expect(dialog().textContent).toContain('Primera línea');
     expect(dialog().textContent).toContain('Descripción');
     button('Editar instrumento').click();
@@ -197,7 +190,7 @@ describe('Instrumentos T25-A', () => {
     request.flush({ ...item, nombre: 'Nombre editado' });
     load();
     await fixture.whenStable();
-    expect(dialog().open).toBe(false);
+    expect(dialog()).toBeNull();
   });
   it('activa y desactiva mediante acciones sin DELETE, conservando filtros', () => {
     load();
@@ -247,10 +240,10 @@ describe('Instrumentos T25-A', () => {
     vm.open('edit', item);
     const detail = http.expectOne(base + '00000000-0000-0000-0000-000000000003/');
     await fixture.whenStable();
-    dialog().dispatchEvent(new Event('cancel', { cancelable: true }));
+    dialog().querySelector<HTMLButtonElement>('button[aria-label="Cerrar modal"]')!.click();
     expect(detail.cancelled).toBe(true);
     await fixture.whenStable();
-    expect(dialog().open).toBe(false);
+    expect(dialog()).toBeNull();
     vm.search();
     const old = http.expectOne((r) => r.url === base);
     vm.search();

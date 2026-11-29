@@ -44,20 +44,15 @@
 @if (vm.page(); as page) {
   <section class="sa-panel" [attr.aria-busy]="vm.loading()">
     <div class="sa-table-wrap" role="region" tabindex="0" aria-label="Catálogo de instrumentos">
-      <table>
-        <thead>
-          <tr>
+      <p-table [value]="page.results || []"><ng-template #header><tr>
             <th scope="col">Código</th>
             <th scope="col">Nombre</th>
             <th scope="col">Versión</th>
             <th scope="col">Inicial</th>
             <th scope="col">Estado</th>
             <th scope="col">Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (item of page.results; track item.id) {
-            <tr>
+          </tr></ng-template>
+<ng-template #body let-item><tr>
               <td>{{ item.codigo }}</td>
               <td>{{ item.nombre }}</td>
               <td>{{ item.version }}</td>
@@ -80,49 +75,16 @@
                   </button>
                 </div>
               </td>
-            </tr>
-          } @empty {
-            <tr>
+            </tr></ng-template>
+<ng-template #emptymessage><tr>
               <td colspan="6">No se encontraron instrumentos con estos filtros.</td>
-            </tr>
-          }
-        </tbody>
-      </table>
+            </tr></ng-template></p-table>
     </div>
-    <nav class="sa-pagination" aria-label="Paginación de instrumentos">
-      <span>{{ page.count }} instrumentos · Página {{ page.page }}</span>
-      <button (click)="vm.goTo(page.page - 1)" [disabled]="page.page <= 1 || vm.loading()">
-        Anterior
-      </button>
-      <button
-        (click)="vm.goTo(page.page + 1)"
-        [disabled]="page.page * page.page_size >= page.count || vm.loading()"
-      >
-        Siguiente
-      </button>
-    </nav>
+    <app-paginacion noun="instrumentos" [page]="page.page" [size]="page.page_size" [total]="page.count" [busy]="vm.loading()" (changePage)="vm.goTo($event)"/>
   </section>
 }
-<dialog
-  #instrumentDialog
-  class="instrument-dialog sa-dialog"
-  aria-labelledby="instrument-dialog-title"
-  (cancel)="close($event)"
->
-  <div class="sa-dialog-heading">
-    <h2 id="instrument-dialog-title">
-      {{
-        vm.mode() === 'create'
-          ? 'Nuevo instrumento'
-          : vm.mode() === 'edit'
-            ? 'Editar instrumento'
-            : 'Detalle del instrumento'
-      }}
-    </h2>
-    <button type="button" (click)="close()" [disabled]="vm.saving()" aria-label="Cerrar modal">
-      Cerrar ✕
-    </button>
-  </div>
+<app-dialogo-registro [open]="!!vm.mode()" [busy]="vm.saving()" [title]="vm.mode()==='create'?'Nuevo instrumento':vm.mode()==='edit'?'Editar instrumento':'Detalle del instrumento'" (dismissed)="close()">
+
   @if (vm.modalError()) {
     <div class="sa-error" role="alert">{{ vm.modalError() }}</div>
   }
@@ -241,4 +203,4 @@
       </div>
     </form>
   }
-</dialog>
+</app-dialogo-registro>
