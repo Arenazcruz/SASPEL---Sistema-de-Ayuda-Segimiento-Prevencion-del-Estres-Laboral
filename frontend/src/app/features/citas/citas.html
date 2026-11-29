@@ -2,7 +2,7 @@
 
 <app-encabezado-modulo icono="agenda">
   <a [routerLink]="vm.panel()">Volver a mi panel</a>
-  <h1>Mis citas</h1>
+  <h1>{{vm.profesional()?'Agenda de citas':'Mis citas'}}</h1>
 </app-encabezado-modulo>
 
 <p>Los horarios se muestran en la zona horaria de tu dispositivo.</p>
@@ -25,7 +25,7 @@
 <label>Prioridad<select name="prioridad" [(ngModel)]="vm.prioridad"><option>BAJA</option><option>MEDIA</option><option>ALTA</option></select></label><button pButton type="submit" class="button">Solicitar cita</button></fieldset></form>}
 </section>
 <section><h2>Historial de citas</h2>
-@for(c of vm.citas();track c.id){<article><h3>{{vm.profesional()?c.trabajador:c.psicologo}}</h3><p>{{c.fecha_inicio|date:'dd/MM/yyyy HH:mm'}}–{{c.fecha_fin|date:'HH:mm'}} · {{c.estado}}</p><p>{{c.motivo}}</p>@if(c.motivo_cierre){<p>Motivo de cierre: {{c.motivo_cierre}}</p>}
+@for(c of vm.citas();track c.id){<article class="appointment-entry"><h3>{{vm.profesional()?c.trabajador:c.psicologo}}</h3><p><i class="pi pi-clock" aria-hidden="true"></i> {{c.fecha_inicio|date:'dd/MM/yyyy HH:mm'}}–{{c.fecha_fin|date:'HH:mm'}} · <p-tag [value]="c.estado" severity="secondary"/></p><p>{{c.motivo}}</p>@if(c.motivo_cierre){<p>Motivo de cierre: {{c.motivo_cierre}}</p>}
 @if(c.estado==='SOLICITADA'||c.estado==='CONFIRMADA'){
 <label>Motivo para cancelar o rechazar<input pInputText [name]="'cierre-'+c.id" [(ngModel)]="vm.cierres[c.id]" maxlength="2000" [disabled]="vm.busy()"></label><div class="acciones">
 @if(vm.profesional()&&c.estado==='SOLICITADA'){<button pButton class="button" type="button" [disabled]="vm.busy()" (click)="vm.accion(c,'confirmar')">Aceptar</button><button type="button" [disabled]="vm.busy()" (click)="vm.accion(c,'rechazar')">Rechazar</button>}

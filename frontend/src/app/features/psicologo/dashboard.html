@@ -1,38 +1,19 @@
-<div class="page-body wrap workspace-main" [attr.aria-busy]="vm.loading()">
-  <app-cabecera-panel foto="consulta">
-    <p class="eyebrow">Atención profesional · Psicólogo</p>
-    <h1>Bienvenido/a, {{ vm.nombre() }}</h1>
-    <p>Consulta tus asignaciones y organiza el acompañamiento de tus trabajadores.</p>
-    <a class="button" routerLink="/dashboard/psicologo/citas">Mi agenda y citas</a>
-  </app-cabecera-panel>
-  <div class="workspace-columns">
-    <section class="workspace-section" aria-labelledby="workers-title">
-      <h2 id="workers-title">Mis trabajadores</h2>
-      @if (vm.loading()) {
-        <p class="notice notice-loading" role="status">Consultando asignaciones…</p>
-      } @else if (vm.error()) {
-        <p class="notice notice-danger" role="alert">{{ vm.error() }}</p>
-        <button pButton class="button button-outline" type="button" (click)="vm.load()">Reintentar</button>
-      } @else if (vm.datos(); as datos) {
-        <p class="assignment-count">
-          <strong>{{ datos.cantidad }}</strong> {{ datos.cantidad === 1 ? 'asignación profesional activa' : 'asignaciones profesionales activas' }}
-        </p>
-        @if (!datos.cantidad) {
-          <p class="notice notice-empty">No tienes trabajadores asignados actualmente.</p>
-        }
-        <p>Consulta los resultados disponibles de tus trabajadores asignados.</p>
+<div class="workspace-main professional" [attr.aria-busy]="vm.loading()">
+  <div class="practice-heading"><div><p class="eyebrow">Atención profesional</p><h1>Panel del psicólogo</h1><p>Bienvenido/a, {{vm.nombre()}}.</p></div><a class="button" routerLink="/dashboard/psicologo/citas"><i class="pi pi-calendar" aria-hidden="true"></i>Mi agenda y citas</a></div>
+  <section class="caseload" aria-labelledby="workers-title">
+    <div class="caseload-intro"><i class="pi pi-users" aria-hidden="true"></i><h2 id="workers-title">Mis trabajadores</h2>
+      @if(vm.datos();as datos){<p class="caseload-number"><strong>{{datos.cantidad}}</strong> {{datos.cantidad===1?'asignación profesional activa':'asignaciones profesionales activas'}}</p>}
+      <a routerLink="/dashboard/psicologo/trabajadores">Mis trabajadores <i class="pi pi-angle-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="caseload-list">
+      @if(vm.loading()){<app-carga>Consultando asignaciones…</app-carga>}
+      @else if(vm.error()){<p role="alert" class="notice notice-danger">{{vm.error()}}</p><button pButton class="button button-outline" (click)="vm.load()">Reintentar</button>}
+      @else if(vm.datos();as datos){
+        @for(person of datos.trabajadores.slice(0,3);track person.id){
+          <a [routerLink]="['/dashboard/psicologo/trabajadores',person.id,'seguimiento']" [attr.aria-label]="'Abrir seguimiento de '+person.nombre_completo"><span class="person-glyph"><i class="pi pi-user" aria-hidden="true"></i></span><span><strong>{{person.nombre_completo}}</strong><small>{{person.area||'Sin área registrada'}} · {{person.cargo||'Sin cargo registrado'}}</small></span><i class="pi pi-angle-right" aria-hidden="true"></i></a>
+        }@empty{<p class="notice notice-empty" role="status">No tienes trabajadores asignados actualmente.</p>}
       }
-      <nav class="module-links" aria-label="Herramientas profesionales">
-        @if (!vm.loading() && !vm.error() && vm.datos()) {
-          <a routerLink="/dashboard/psicologo/trabajadores"
-            ><img src="assets/iconos/personas.png" alt="" />Mis trabajadores</a
-          >
-        }
-        <a routerLink="/dashboard/reportes"
-          ><img src="assets/iconos/evolucion.png" alt="" />Reportes operativos</a
-        >
-      </nav>
-    </section>
-    <app-indicadores class="metrics-aside" />
-  </div>
+    </div>
+  </section>
+  <div class="professional-footer"><app-indicadores/><a class="button button-outline" routerLink="/dashboard/reportes"><i class="pi pi-chart-bar" aria-hidden="true"></i>Reportes operativos</a></div>
 </div>

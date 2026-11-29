@@ -14,10 +14,11 @@ import progressbar from '@primeuix/themes/aura/progressbar';
 import select from '@primeuix/themes/aura/select';
 import skeleton from '@primeuix/themes/aura/skeleton';
 import textarea from '@primeuix/themes/aura/textarea';
+import tag from '@primeuix/themes/aura/tag';
 import tooltip from '@primeuix/themes/aura/tooltip';
 
 export const SaspelTheme = definePreset(AuraBase, {
-  components: {button, checkbox, datatable, datepicker, dialog, inputtext, menu, message, paginator, progressbar, select, skeleton, textarea, tooltip},
+  components: {button, checkbox, datatable, datepicker, dialog, inputtext, menu, message, paginator, progressbar, select, skeleton, textarea, tag, tooltip},
   semantic: {
     primary: {50:'#edf7ef',100:'#d8efde',200:'#b3dfc0',300:'#80c796',400:'#49a768',500:'#007534',600:'#00662f',700:'#00562a',800:'#124529',900:'#113824',950:'#082416'},
     focusRing:{width:'3px',style:'solid',color:'#00642f',offset:'2px'},

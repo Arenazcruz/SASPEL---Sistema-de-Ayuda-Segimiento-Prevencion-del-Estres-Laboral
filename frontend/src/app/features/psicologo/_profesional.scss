@@ -1,0 +1,25 @@
+.practice-heading {display:flex;justify-content:space-between;align-items:end;gap:var(--space-4);margin-bottom:var(--space-5);}
+.practice-heading h1 {margin:0;font:650 clamp(2rem,3.5vw,3.5rem)/1.08 var(--font-ui);letter-spacing:-.055em;color:var(--forest);}
+.practice-heading p:last-child {margin:.65rem 0 0;color:var(--muted);}
+.caseload {display:grid;grid-template-columns:minmax(14rem,.8fr) minmax(0,1.5fr);background:var(--surface);border:1px solid var(--line);border-radius:.85rem;overflow:hidden;margin-bottom:var(--space-6);}
+.caseload-intro {background:var(--forest);color:white;padding:var(--space-5);}
+.caseload-intro>i {color:var(--cream);font-size:1.45rem;}
+.caseload h2 {margin:.75rem 0 .5rem;font-size:var(--type-lead);}
+.caseload-number {display:flex;align-items:baseline;gap:.5rem;font-size:var(--type-label);}
+.caseload-number strong {font-size:2.4rem;line-height:1;}
+.caseload-intro>a {display:inline-flex;align-items:center;gap:.7rem;min-height:2.75rem;text-decoration:underline;}
+.caseload-list {align-self:center;min-width:0;padding:var(--space-4) var(--space-5);}
+.caseload-list>a {display:flex;gap:.9rem;align-items:center;padding:.9rem .25rem;color:var(--forest);border-bottom:1px solid var(--line);}
+.caseload-list>a:last-child{border:0;}
+.caseload-list>a:hover{background:var(--surface-soft);}
+.caseload-list small,.caseload-list strong {display:block;overflow-wrap:anywhere;}
+.caseload-list small {color:var(--muted);margin-top:.3rem;}
+.caseload-list>a>i {margin-inline-start:auto;}
+.person-glyph {display:grid;place-items:center;width:2.35rem;height:2.35rem;flex:none;border-radius:50%;background:var(--mint);color:var(--forest);}
+.professional-footer {background:var(--surface);border:1px solid var(--line);border-radius:.85rem;padding:var(--space-5);}
+.worker-directory article {padding:var(--space-5);}
+.worker-directory .person-heading {display:flex;align-items:center;gap:.8rem;}
+.worker-directory .person-heading h2,.worker-directory .person-heading p {margin:0;}
+.worker-directory .person-meta {display:flex;flex-wrap:wrap;gap:.6rem 1.7rem;margin-block:1rem;color:var(--muted);font-size:var(--type-label);}
+.worker-directory .worker-actions a {min-height:2.6rem;}
+@media(max-width:700px){.practice-heading{align-items:start;flex-direction:column;}.caseload{grid-template-columns:minmax(0,1fr);}.caseload-list{padding:var(--space-3) var(--space-4);}.professional-footer{padding:var(--space-4);}}

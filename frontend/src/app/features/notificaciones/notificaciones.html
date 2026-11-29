@@ -9,11 +9,11 @@
 @if(vm.loading()){<p role="status">Consultando…</p>}
 @if(vm.error()){<p role="alert">{{vm.error()}}</p>}
 @if(vm.datos();as rows){@for(row of rows;track row.id){<article class="card"><h2>{{row.titulo}}</h2><p>{{row.creado_en|date:'dd/MM/yyyy HH:mm'}}</p>
-@if(row.leida_en){<p>Leída</p>}@else{<button pButton class="button" [disabled]="vm.busy()" (click)="vm.leer(row)">Marcar como leída</button>}
+@if(row.leida_en){<p-tag value="Leída" severity="secondary"/>}@else{<button pButton class="button" [disabled]="vm.busy()" (click)="vm.leer(row)">Marcar como leída</button>}
 </article>}@empty{<p class="empty-state">No hay notificaciones para este filtro.</p>}}
 @if(vm.auth.user()?.role==='PSICOLOGO'){<section><h2>Alertas de trabajadores asignados</h2><button pButton class="button" (click)="vm.loadAlertas()">Actualizar alertas</button>
 @if(vm.alertError()){<p role="alert">{{vm.alertError()}}</p>}
-@if(vm.alertas();as rows){@for(row of rows;track row.id){<article class="card"><h3>{{row.trabajador}}</h3><p>{{row.regla}} · Atención {{row.nivel}} · {{row.estado}}</p><p>{{row.fecha|date:'dd/MM/yyyy HH:mm'}}</p><a [routerLink]="['/dashboard/psicologo/resultados',row.resultado_id]">Consultar resultado de origen</a>
+@if(vm.alertas();as rows){@for(row of rows;track row.id){<article class="card"><h3>{{row.trabajador}}</h3><p>{{row.regla}} · Atención {{row.nivel}} · <p-tag [value]="row.estado" severity="info"/></p><p>{{row.fecha|date:'dd/MM/yyyy HH:mm'}}</p><a [routerLink]="['/dashboard/psicologo/resultados',row.resultado_id]">Consultar resultado de origen</a>
 @for(action of row.acciones;track action.id){<p>{{action.creado_en|date:'dd/MM/yyyy HH:mm'}} · {{action.estado}}: {{action.observacion}}</p>}
 @if(row.estado!=='CERRADA'){<label>Acción realizada<textarea pTextarea #nota maxlength="5000"></textarea></label><button pButton class="button" [disabled]="vm.busy()" (click)="vm.actuar(row,'EN_ATENCION',nota.value)">Registrar atención</button><button pButton class="button button-outline" [disabled]="vm.busy()" (click)="vm.actuar(row,'CERRADA',nota.value)">Cerrar alerta</button>}</article>}@empty{<p class="empty-state">No hay alertas autorizadas.</p>}}</section>}
 </div>

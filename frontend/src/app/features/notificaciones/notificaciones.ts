@@ -1,3 +1,4 @@
+import { Tag } from 'primeng/tag';
 import { Textarea } from 'primeng/textarea';
 import { ButtonDirective } from 'primeng/button';
 import { EncabezadoModulo } from '../../shared/modulo/encabezado';
@@ -8,7 +9,7 @@ import {RouterLink} from '@angular/router';
 import {NotificacionesViewModel} from './notificaciones.viewmodel';
 @Component({
   selector: 'app-notificaciones',
-  imports: [Textarea, ButtonDirective, EncabezadoModulo, DatePipe, FormsModule, RouterLink],
+  imports: [Tag, Textarea, ButtonDirective, EncabezadoModulo, DatePipe, FormsModule, RouterLink],
   providers: [NotificacionesViewModel],
   templateUrl: './notificaciones.html',
 })

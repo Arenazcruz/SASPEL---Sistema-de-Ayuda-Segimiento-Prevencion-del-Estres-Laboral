@@ -9,8 +9,8 @@ import { MisTrabajadoresViewModel } from './trabajadores.viewmodel';
   imports: [ButtonDirective, DatePipe, RouterLink],
   providers: [MisTrabajadoresViewModel],
   template: `
-    <div class="page-body wrap content module-page" [attr.aria-busy]="vm.loading()">
-      <div class="module-title"><img src="assets/iconos/personas.png" width="54" height="54" alt="" /><div><p class="eyebrow">ASIGNACIONES PROFESIONALES ACTIVAS</p><h1>Mis trabajadores</h1></div></div>
+    <div class="page-body content module-page worker-directory" [attr.aria-busy]="vm.loading()">
+      <div class="module-title"><span class="module-symbol"><i class="pi pi-users" aria-hidden="true"></i></span><div><p class="eyebrow">ASIGNACIONES PROFESIONALES ACTIVAS</p><h1>Mis trabajadores</h1></div></div>
       @if (vm.loading()) {
         <p role="status">Cargando trabajadores…</p>
       } @else if (vm.error()) {
@@ -23,15 +23,14 @@ import { MisTrabajadoresViewModel } from './trabajadores.viewmodel';
           <div class="results">
             @for (trabajador of datos.trabajadores; track trabajador.id) {
               <article class="card">
-                <h2>{{ trabajador.nombre_completo }}</h2>
-                <p>{{ trabajador.email }}</p>
+                <div class="person-heading"><span class="person-glyph"><i class="pi pi-user" aria-hidden="true"></i></span><div><h2>{{ trabajador.nombre_completo }}</h2><p>{{ trabajador.email }}</p></div></div><div class="person-meta">
                 <p>Área: {{ trabajador.area || 'Sin área registrada' }}</p>
                 <p>Cargo: {{ trabajador.cargo || 'Sin cargo registrado' }}</p>
                 <p>
                   Asignación: {{ trabajador.fecha_asignacion | date: 'dd/MM/yyyy' }} ·
                   {{ trabajador.estado }}
                 </p>
-                <div class="worker-actions">
+                </div><div class="worker-actions">
                 <a
                   class="button button-outline"
                   [routerLink]="['/dashboard/psicologo/trabajadores', trabajador.id, 'resultados']"
