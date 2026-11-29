@@ -1,3 +1,6 @@
+import { InputText } from 'primeng/inputtext';
+import { Textarea } from 'primeng/textarea';
+import { ButtonDirective } from 'primeng/button';
 import { EncabezadoModulo } from '../../shared/modulo/encabezado';
 import {Component,inject} from '@angular/core';
 import {DatePipe} from '@angular/common';
@@ -6,7 +9,7 @@ import {RouterLink} from '@angular/router';
 import {CitasViewModel} from './citas.viewmodel';
 @Component({
   selector: 'app-citas',
-  imports: [EncabezadoModulo, FormsModule, RouterLink, DatePipe],
+  imports: [InputText, Textarea, ButtonDirective, EncabezadoModulo, FormsModule, RouterLink, DatePipe],
   providers: [CitasViewModel],
   templateUrl: './citas.html',
 })

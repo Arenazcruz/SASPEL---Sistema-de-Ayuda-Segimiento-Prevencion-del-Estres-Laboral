@@ -4,7 +4,7 @@
     <h1 id="content-list-title">{{ vm.config().title }}</h1>
     <p>{{ vm.config().description }}</p>
   </div>
-  <button
+  <button pButton
     class="button"
     type="button"
     (click)="vm.open('create')"
@@ -63,7 +63,7 @@
     (ngSubmit)="vm.search()"
   >
     <label
-      >Buscar<input formControlName="search" maxlength="200" placeholder="Buscar en este catálogo"
+      >Buscar<input pInputText formControlName="search" maxlength="200" placeholder="Buscar en este catálogo"
     /></label>
     <label
       >Estado<select formControlName="activo">
@@ -72,7 +72,7 @@
         <option value="false">Inactivo</option>
       </select></label
     >
-    <button class="button button-small" type="submit" [disabled]="vm.loading() || vm.busy()">
+    <button pButton class="button button-small" type="submit" [disabled]="vm.loading() || vm.busy()">
       Buscar
     </button>
   </form>
@@ -260,7 +260,7 @@
           </div>
         </dl>
       </section>
-      <button class="button" (click)="vm.open('edit', item)">
+      <button pButton class="button" (click)="vm.open('edit', item)">
         Editar {{ vm.config().singular }}
       </button>
       @if (vm.kind() === 'scales') {
@@ -280,7 +280,7 @@
                 {{ field.label }}{{ field.required || field.type === 'scale' ? ' *' : '' }}
                 @switch (field.type) {
                   @case ('textarea') {
-                    <textarea
+                    <textarea pTextarea
                       [formControlName]="field.name"
                       rows="3"
                       [attr.aria-invalid]="!!vm.fieldError(field.name)"
@@ -310,7 +310,7 @@
                     <input type="checkbox" [formControlName]="field.name" />
                   }
                   @case ('number') {
-                    <input
+                    <input pInputText
                       type="number"
                       step="1"
                       [formControlName]="field.name"
@@ -320,7 +320,7 @@
                     />
                   }
                   @default {
-                    <input
+                    <input pInputText
                       [formControlName]="field.name"
                       [attr.maxlength]="field.maxLength"
                       [attr.aria-invalid]="!!vm.fieldError(field.name)"
@@ -347,9 +347,9 @@
         }
       </fieldset>
       <div class="sa-actions">
-        <button class="button" type="submit" [disabled]="vm.saving()">
+        <button pButton class="button" type="submit" [disabled]="vm.saving()">
           {{ vm.saving() ? 'Guardando…' : 'Guardar' }}</button
-        ><button class="button button-outline" type="button" (click)="close()" [disabled]="vm.saving()">Cancelar</button>
+        ><button pButton class="button button-outline" type="button" (click)="close()" [disabled]="vm.saving()">Cancelar</button>
       </div>
     </form>
   }

@@ -4,7 +4,7 @@
     <p role="status">Cargando resultados…</p>
   } @else if (vm.error()) {
     <p class="error" role="alert">{{ vm.error() }}</p>
-    <button class="button button-outline" type="button" (click)="vm.load()">Reintentar</button>
+    <button pButton class="button button-outline" type="button" (click)="vm.load()">Reintentar</button>
   } @else if (vm.resultado(); as resultado) {
     <article class="card"><app-resultado-resumen [resultado]="resultado" /></article>
   } @else if (!vm.resultados().length) {

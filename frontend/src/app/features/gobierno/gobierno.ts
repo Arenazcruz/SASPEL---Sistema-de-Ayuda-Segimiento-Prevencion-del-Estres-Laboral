@@ -1,3 +1,5 @@
+import { InputText } from 'primeng/inputtext';
+import { Textarea } from 'primeng/textarea';
 import { EncabezadoModulo } from '../../shared/modulo/encabezado';
 import {Component,inject} from '@angular/core';
 import {DatePipe} from '@angular/common';
@@ -7,7 +9,7 @@ import {GobiernoViewModel} from './gobierno.viewmodel';
 import {AuthService} from '../../core/auth/auth.service';
 @Component({
   selector: 'app-gobierno',
-  imports: [EncabezadoModulo, DatePipe, FormsModule, RouterLink],
+  imports: [InputText, Textarea, EncabezadoModulo, DatePipe, FormsModule, RouterLink],
   providers: [GobiernoViewModel],
   templateUrl: './gobierno.html',
 })

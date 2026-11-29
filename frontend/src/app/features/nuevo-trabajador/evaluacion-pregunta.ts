@@ -1,8 +1,11 @@
+import { InputText } from 'primeng/inputtext';
+import { Textarea } from 'primeng/textarea';
 import { Component, ElementRef, inject, input, output } from '@angular/core';
 import { PreguntaEvaluacion, ValorRespuesta } from './evaluacion.models';
 
 /** Presentación de una pregunta sin dependencias de rol, sesión ni servicios. */
 @Component({
+  imports:[InputText, Textarea],
   selector: 'app-evaluacion-pregunta',
   template: `
     <fieldset
@@ -30,7 +33,7 @@ import { PreguntaEvaluacion, ValorRespuesta } from './evaluacion.models';
           }
         }
         @case ('TEXTO') {
-          <textarea
+          <textarea pTextarea
             rows="4"
             maxlength="20000"
             [attr.aria-label]="pregunta().texto"
@@ -39,7 +42,7 @@ import { PreguntaEvaluacion, ValorRespuesta } from './evaluacion.models';
           ></textarea>
         }
         @case ('NUMERO') {
-          <input
+          <input pInputText
             type="number"
             step="0.0001"
             min="-99999999.9999"

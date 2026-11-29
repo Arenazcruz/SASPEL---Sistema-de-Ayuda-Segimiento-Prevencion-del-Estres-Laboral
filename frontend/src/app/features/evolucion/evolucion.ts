@@ -1,3 +1,4 @@
+import { InputText } from 'primeng/inputtext';
 import { EncabezadoModulo } from '../../shared/modulo/encabezado';
 import {Component,inject} from '@angular/core';
 import {DatePipe} from '@angular/common';
@@ -6,7 +7,7 @@ import {RouterLink} from '@angular/router';
 import {EvolucionViewModel} from './evolucion.viewmodel';
 @Component({
   selector: 'app-evolucion',
-  imports: [EncabezadoModulo, DatePipe, FormsModule, RouterLink],
+  imports: [InputText, EncabezadoModulo, DatePipe, FormsModule, RouterLink],
   providers: [EvolucionViewModel],
   templateUrl: './evolucion.html',
 })

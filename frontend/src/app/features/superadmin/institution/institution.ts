@@ -1,3 +1,6 @@
+import { InputText } from 'primeng/inputtext';
+import { Textarea } from 'primeng/textarea';
+import { ButtonDirective } from 'primeng/button';
 /**
  * Pantalla compartida de áreas y cargos. InstitutionViewModel lee kind de la ruta, carga el
  * catálogo y gestiona alta, edición y activación con SuperadminService. Desactivar conserva
@@ -121,7 +124,7 @@ export class InstitutionViewModel {
 
 @Component({
   selector: 'app-institution',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [InputText, Textarea, ButtonDirective, ReactiveFormsModule, RouterLink],
   providers: [InstitutionViewModel],
   template: `
     <p class="eyebrow">ADMINISTRACIÓN / INSTITUCIÓN</p>
@@ -139,19 +142,19 @@ export class InstitutionViewModel {
       <h2>{{ vm.editing() ? 'Editar registro' : 'Nuevo registro' }}</h2>
       <div class="sa-form-grid">
         <label
-          >Nombre *<input formControlName="nombre" maxlength="150" />
+          >Nombre *<input pInputText formControlName="nombre" maxlength="150" />
           @if (vm.form.controls.nombre.touched && vm.form.controls.nombre.invalid) {
             <small class="sa-field-error">El nombre es obligatorio.</small>
           }
         </label>
         <label
-          >Descripción<textarea formControlName="descripcion" rows="2" maxlength="5000"></textarea>
+          >Descripción<textarea pTextarea formControlName="descripcion" rows="2" maxlength="5000"></textarea>
         </label>
       </div>
       <div class="sa-actions">
-        <button class="button button-small" [disabled]="vm.busy()">Guardar</button>
+        <button pButton class="button button-small" [disabled]="vm.busy()">Guardar</button>
         @if (vm.editing()) {
-          <button class="button button-outline button-small" type="button" (click)="vm.cancel()">
+          <button pButton class="button button-outline button-small" type="button" (click)="vm.cancel()">
             Cancelar edición
           </button>
         }

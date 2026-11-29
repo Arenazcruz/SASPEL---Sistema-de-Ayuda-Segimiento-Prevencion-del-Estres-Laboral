@@ -7,7 +7,7 @@
       acompañamiento.
     </p>
   </div>
-  <button
+  <button pButton
     class="button button-outline button-small"
     (click)="vm.reload()"
     [disabled]="vm.busy() || vm.loading()"
@@ -81,7 +81,7 @@
       @if (selection.kind !== 'assign') {
         <label
           >Motivo {{ selection.kind === 'finish' ? 'de finalización' : 'de reasignación' }} *
-          <textarea
+          <textarea pTextarea
             formControlName="motivo_fin"
             rows="3"
             maxlength="2000"
@@ -101,7 +101,7 @@
         </p>
       }
       <div class="sa-actions">
-        <button
+        <button pButton
           class="button button-small"
           type="submit"
           [disabled]="selection.kind !== 'finish' && !vm.availablePsychologists().length"
@@ -136,7 +136,7 @@
   }
   <form class="assignment-filters" [formGroup]="vm.filters" (ngSubmit)="vm.search()">
     <label
-      >Buscar persona<input
+      >Buscar persona<input pInputText
         formControlName="search"
         placeholder="Nombre, correo o código"
         maxlength="200"
@@ -149,7 +149,7 @@
         <option value="REASIGNADA">Reasignadas</option>
       </select></label
     >
-    <button class="button button-outline button-small" [disabled]="vm.busy()">Buscar</button>
+    <button pButton class="button button-outline button-small" [disabled]="vm.busy()">Buscar</button>
   </form>
   <div class="sa-table-wrap" role="region" tabindex="0" aria-labelledby="assignments-title">
     <table>
@@ -258,12 +258,12 @@
     </p>
     <form class="worker-search" [formGroup]="vm.workerFilters" (ngSubmit)="vm.searchWorkers()">
       <label
-        >Buscar trabajador<input
+        >Buscar trabajador<input pInputText
           formControlName="search"
           placeholder="Nombre, correo o código"
           maxlength="200"
       /></label>
-      <button class="button button-outline button-small" [disabled]="vm.busy()">
+      <button pButton class="button button-outline button-small" [disabled]="vm.busy()">
         Buscar trabajador
       </button>
     </form>

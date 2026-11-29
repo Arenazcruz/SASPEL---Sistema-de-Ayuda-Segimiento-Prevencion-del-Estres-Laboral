@@ -1,5 +1,5 @@
 <div class="evaluation-return">
-  <button
+  <button pButton
     class="button button-outline"
     type="button"
     [disabled]="vm.bloqueado()"
@@ -17,7 +17,7 @@
     <p class="error" role="alert">{{ vm.error() }}</p>
   }
   @if (vm.sesionInvalida()) {
-    <button class="button" type="button" (click)="vm.iniciarSesion()">Ir a iniciar sesión</button>
+    <button pButton class="button" type="button" (click)="vm.iniciarSesion()">Ir a iniciar sesión</button>
   }
   <p role="status" aria-live="polite">{{ vm.procesando() }}</p>
   @if (vm.resultado(); as resultado) {
@@ -40,7 +40,7 @@
       }
       <p class="note">Este resultado es orientativo. SASPEL no sustituye un diagnóstico clínico.</p>
       <p role="status">{{ vm.seguimiento() }}</p>
-      <button
+      <button pButton
         class="button"
         type="button"
         [disabled]="vm.bloqueado() || vm.sesionInvalida()"
@@ -51,7 +51,7 @@
     </section>
   } @else {
     @if (!vm.loading() && !vm.detalle() && !vm.sesionInvalida()) {
-      <button class="button" type="button" (click)="vm.load()">Reintentar</button>
+      <button pButton class="button" type="button" (click)="vm.load()">Reintentar</button>
     }
     @if (vm.detalle(); as detalle) {
       <h1>{{ detalle.nombre }}</h1>
@@ -66,7 +66,7 @@
       } @else if (!vm.configurada()) {
         <p role="status">{{vm.inicial ? 'La evaluación inicial todavía está siendo configurada.' : 'La evaluación todavía está siendo configurada.'}}</p>
       } @else if (vm.puedeIniciar()) {
-        <button class="button" type="button" [disabled]="vm.bloqueado()" (click)="vm.iniciar()">
+        <button pButton class="button" type="button" [disabled]="vm.bloqueado()" (click)="vm.iniciar()">
           {{ vm.operacion() === 'iniciando' ? 'Iniciando…' : 'Comenzar evaluación' }}
         </button>
       } @else if (!vm.editable()) {
@@ -98,7 +98,7 @@
           <p role="status" aria-live="polite">{{ vm.mensaje() }}</p>
           @if (vm.editable()) {
             <div class="actions">
-              <button
+              <button pButton
                 class="button button-outline"
                 type="button"
                 [disabled]="vm.bloqueado()"
@@ -106,7 +106,7 @@
               >
                 {{ vm.operacion() === 'guardando' ? 'Guardando…' : 'Guardar progreso' }}
               </button>
-              <button class="button" type="submit" [disabled]="vm.bloqueado()">
+              <button pButton class="button" type="submit" [disabled]="vm.bloqueado()">
                 {{ vm.operacion() === 'finalizando' ? 'Finalizando…' : 'Finalizar evaluación' }}
               </button>
             </div>

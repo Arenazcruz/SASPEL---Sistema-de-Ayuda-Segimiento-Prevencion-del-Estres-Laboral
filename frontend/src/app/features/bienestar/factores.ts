@@ -1,3 +1,6 @@
+import { InputText } from 'primeng/inputtext';
+import { Textarea } from 'primeng/textarea';
+import { ButtonDirective } from 'primeng/button';
 import { EncabezadoModulo } from '../../shared/modulo/encabezado';
 import {Component,inject} from '@angular/core';
 import {DatePipe} from '@angular/common';
@@ -6,7 +9,7 @@ import {RouterLink} from '@angular/router';
 import {FactoresViewModel} from './factores.viewmodel';
 @Component({
   selector: 'app-factores',
-  imports: [EncabezadoModulo, DatePipe, FormsModule, RouterLink],
+  imports: [InputText, Textarea, ButtonDirective, EncabezadoModulo, DatePipe, FormsModule, RouterLink],
   providers: [FactoresViewModel],
   templateUrl: './factores.html',
 })

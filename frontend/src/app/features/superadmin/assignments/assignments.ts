@@ -1,3 +1,6 @@
+import { InputText } from 'primeng/inputtext';
+import { Textarea } from 'primeng/textarea';
+import { ButtonDirective } from 'primeng/button';
 /** Vista de T23; la coordinación y HTTP residen en ViewModel y servicio. */
 import { DatePipe } from '@angular/common';
 import { afterNextRender, Component, ElementRef, inject, Injector } from '@angular/core';
@@ -7,7 +10,7 @@ import { AssignmentsViewModel } from './assignments.viewmodel';
 
 @Component({
   selector: 'app-professional-assignments',
-  imports: [DatePipe, ReactiveFormsModule],
+  imports: [InputText, Textarea, ButtonDirective, DatePipe, ReactiveFormsModule],
   providers: [AssignmentsViewModel],
   templateUrl: './assignments.html',
   styleUrl: './assignments.scss',

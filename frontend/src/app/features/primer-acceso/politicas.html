@@ -35,7 +35,7 @@
         </button>
       </div>
     }
-    <button class="button" type="button" (click)="vm.submit()" [disabled]="!vm.canAccept()">
+    <button pButton class="button" type="button" (click)="vm.submit()" [disabled]="!vm.canAccept()">
       {{ vm.saving() ? 'Guardando…' : 'Aceptar y continuar' }}
     </button>
   </section>

@@ -58,7 +58,7 @@ app-workspace-layout {
   }
   .nav-link:hover,
   .icon-action:hover,
-  .account summary:hover {
+  .account-trigger:hover {
     background: var(--surface-soft);
   }
   .nav-link.active {
@@ -120,7 +120,7 @@ app-workspace-layout {
     color: var(--forest);
   }
   .account-tools,
-  .account summary,
+  .account-trigger,
   .icon-action {
     display: flex;
     align-items: center;
@@ -142,11 +142,15 @@ app-workspace-layout {
   .icon-action i {
     font-size: 1.05rem;
   }
-  .account {
+  .account-trigger {
     position: relative;
     min-width: 0;
   }
-  .account summary {
+  .account-trigger {
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    text-align: start;
     cursor: pointer;
     gap: 0.55rem;
     border-radius: 8px;
@@ -154,7 +158,7 @@ app-workspace-layout {
     list-style: none;
     min-height: 2.75rem;
   }
-  .account summary::-webkit-details-marker {
+  details summary::-webkit-details-marker {
     display: none;
   }
   .avatar {
@@ -180,31 +184,9 @@ app-workspace-layout {
     white-space: nowrap;
   }
   .who small,
-  .account-pop span {
+  .who small {
     font-size: var(--type-caption);
     color: var(--muted);
-  }
-  .account-pop {
-    position: absolute;
-    right: 0;
-    top: calc(100% + 0.5rem);
-    min-width: 13rem;
-    max-width: 80vw;
-    background: var(--surface);
-    box-shadow: var(--shadow-overlay);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-panel);
-    padding: 1rem;
-    display: grid;
-    gap: 0.5rem;
-    overflow-wrap: anywhere;
-  }
-  .account-pop a {
-    color: var(--green);
-    padding-block: 0.5rem;
-  }
-  .account:not([open]) .account-pop {
-    display: none;
   }
   .logout {
     border-inline-start: 1px solid var(--line);
@@ -323,7 +305,7 @@ app-workspace-layout {
     }
     .topbar-name,
     .who,
-    .account summary > i {
+    .account-trigger > i {
       display: none;
     }
     .account-tools {

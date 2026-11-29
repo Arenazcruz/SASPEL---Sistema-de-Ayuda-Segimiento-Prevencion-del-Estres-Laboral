@@ -34,7 +34,7 @@
       [routerLink]="[vm.panel+'/personas', user.id, 'password']"
       queryParamsHandling="preserve"
       >Restablecer contraseña</a
-    ><button
+    ><button pButton
       class="button button-outline button-small"
       (click)="vm.toggle()"
       [disabled]="vm.busy() || (user.id === vm.currentUser()?.id && user.is_active)"
@@ -160,7 +160,7 @@
               <option [value]="role[0]">{{ role[1] }}</option>
             }
           </select></label
-        ><button
+        ><button pButton
           class="button button-outline button-small"
           (click)="vm.changeRole()"
           [disabled]="vm.busy() || vm.selectedRole() === user.role"

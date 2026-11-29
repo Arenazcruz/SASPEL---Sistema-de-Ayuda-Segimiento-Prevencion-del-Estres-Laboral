@@ -17,7 +17,7 @@
           <p role="status">Consultando tu evaluación inicial…</p>
         } @else if (vm.error()) {
           <p role="alert">{{ vm.error() }}</p>
-          <button class="button button-outline" type="button" (click)="vm.load()">
+          <button pButton class="button button-outline" type="button" (click)="vm.load()">
             Reintentar
           </button>
         } @else if (vm.evaluacion(); as evaluacion) {
@@ -61,7 +61,7 @@
             </dl>
           }
           @if (evaluacion.estado === 'PENDIENTE') {
-            <button
+            <button pButton
               class="button"
               type="button"
               [disabled]="!evaluacion.puede_iniciar || vm.starting()"
@@ -77,7 +77,7 @@
             }
           }
           @if (evaluacion.estado === 'EN_PROGRESO') {
-            <button class="button" type="button" (click)="vm.continuar()">
+            <button pButton class="button" type="button" (click)="vm.continuar()">
               Continuar evaluación
             </button>
           }

@@ -1,3 +1,5 @@
+import { InputText } from 'primeng/inputtext';
+import { ButtonDirective } from 'primeng/button';
 import {ADMINISTRATION_CONTEXT} from '../administration-context';
 /**
  * Pantalla y ViewModel de restablecimiento administrativo. Carga la persona por ID, valida
@@ -71,7 +73,7 @@ export class UserPasswordViewModel {
 
 @Component({
   selector: 'app-user-password',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [InputText, ButtonDirective, ReactiveFormsModule, RouterLink],
   providers: [UserPasswordViewModel],
   template: `
     <p class="eyebrow">ADMINISTRACIÓN / PERSONAS</p>
@@ -85,7 +87,7 @@ export class UserPasswordViewModel {
     }
     <form [formGroup]="vm.form" (ngSubmit)="vm.submit()" class="sa-panel sa-password">
       <label
-        >Nueva contraseña<input
+        >Nueva contraseña<input pInputText
           [type]="vm.showPassword() ? 'text' : 'password'"
           formControlName="password"
           autocomplete="new-password"
@@ -96,7 +98,7 @@ export class UserPasswordViewModel {
         <p class="sa-field-error">La contraseña no cumple los requisitos.</p>
       }
       <label
-        >Confirmar contraseña<input
+        >Confirmar contraseña<input pInputText
           [type]="vm.showPassword() ? 'text' : 'password'"
           formControlName="password_confirmation"
           autocomplete="new-password"
@@ -109,7 +111,7 @@ export class UserPasswordViewModel {
         {{ vm.showPassword() ? 'Ocultar contraseñas' : 'Mostrar contraseñas' }}
       </button>
       <div class="sa-actions">
-        <button class="button" type="submit" [disabled]="vm.busy() || !vm.person()">
+        <button pButton class="button" type="submit" [disabled]="vm.busy() || !vm.person()">
           {{ vm.busy() ? 'Guardando…' : 'Restablecer contraseña' }}</button
         ><a
           class="text-link"

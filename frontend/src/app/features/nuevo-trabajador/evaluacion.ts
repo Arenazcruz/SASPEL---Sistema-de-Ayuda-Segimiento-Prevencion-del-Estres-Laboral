@@ -1,3 +1,4 @@
+import { ButtonDirective } from 'primeng/button';
 import { afterRenderEffect, Component, inject, viewChildren } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { EvaluacionPregunta } from './evaluacion-pregunta';
@@ -5,7 +6,7 @@ import { EvaluacionViewModel } from './evaluacion.viewmodel';
 
 @Component({
   selector: 'app-evaluacion-inicial',
-  imports: [EvaluacionPregunta, DatePipe],
+  imports: [ButtonDirective, EvaluacionPregunta, DatePipe],
   providers: [EvaluacionViewModel],
   templateUrl: './evaluacion.html',
   styleUrl: './evaluacion.scss',

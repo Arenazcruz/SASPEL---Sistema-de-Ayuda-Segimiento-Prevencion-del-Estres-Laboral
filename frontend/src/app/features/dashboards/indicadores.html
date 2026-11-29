@@ -12,7 +12,7 @@
     </button>
   </div>
   @if (vm.loading()) {
-    <p class="notice notice-loading" role="status">Cargando indicadores…</p>
+    <app-carga>Cargando indicadores…</app-carga>
   }
   @if (vm.error()) {
     <p class="notice notice-danger" role="alert">{{ vm.error() }}</p>

@@ -131,30 +131,16 @@
         <a
           class="icon-action"
           routerLink="/dashboard/notificaciones"
-          aria-label="Abrir notificaciones"
+          aria-label="Abrir notificaciones" pTooltip="Notificaciones" tooltipPosition="bottom"
           ><i class="pi pi-bell" aria-hidden="true"></i
         ></a>
-        <details class="account">
-          <summary aria-label="Menú de perfil">
-            <span class="avatar">{{ initials() }}</span
-            ><span class="who"
-              ><strong>{{ fullName() || roleLabel() }}</strong
-              ><small>{{ roleLabel() }}</small></span
-            ><i class="pi pi-angle-down" aria-hidden="true"></i>
-          </summary>
-          <div class="account-pop">
-            <strong>{{ fullName() }}</strong
-            ><span>{{ auth.user()?.email }}</span
-            ><a
-              routerLink="/dashboard/perfil"
-              (click)="$any($event.currentTarget).closest('details').open = false"
-              >Ver mi perfil</a
-            >
-          </div>
-        </details>
+        <button class="account-trigger" type="button" aria-label="Menú de perfil" aria-haspopup="menu" [attr.aria-expanded]="accountMenu.visible" aria-controls="account-popup" (click)="accountMenu.toggle($event)">
+          <span class="avatar">{{ initials() }}</span><span class="who"><strong>{{fullName() || roleLabel()}}</strong><small>{{auth.user()?.email}}</small></span><i class="pi pi-angle-down" aria-hidden="true"></i>
+        </button>
+        <p-menu #accountMenu id="account-popup" [popup]="true" [model]="accountItems" appendTo="body" ariaLabel="Opciones de cuenta"/>
         <button
           class="icon-action logout"
-          aria-label="Cerrar sesión"
+          aria-label="Cerrar sesión" pTooltip="Cerrar sesión" tooltipPosition="bottom"
           type="button"
           (click)="auth.logout()"
         >

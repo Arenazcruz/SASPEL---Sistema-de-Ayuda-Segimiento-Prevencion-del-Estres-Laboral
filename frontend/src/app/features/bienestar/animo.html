@@ -11,8 +11,8 @@
 @if(vm.datos();as datos){<h2>{{datos.trabajador}}</h2>
 @if(!vm.trabajador()){
 <section class="card"><h2>Registrar cómo me siento</h2><form (ngSubmit)="vm.guardar()"><fieldset [disabled]="vm.busy()"><legend>Registro personal</legend>
-<label>Estado de ánimo<input name="estado" [(ngModel)]="vm.estado" maxlength="100" required></label>
-<label>Intensidad (descríbela con tus palabras)<input name="intensidad" [(ngModel)]="vm.intensidad" maxlength="100" required></label>
-<label>Comentario (opcional)<textarea name="comentario" [(ngModel)]="vm.comentario" maxlength="3000"></textarea></label><button class="button" type="submit">Registrar estado</button></fieldset></form></section>}
+<label>Estado de ánimo<input pInputText name="estado" [(ngModel)]="vm.estado" maxlength="100" required></label>
+<label>Intensidad (descríbela con tus palabras)<input pInputText name="intensidad" [(ngModel)]="vm.intensidad" maxlength="100" required></label>
+<label>Comentario (opcional)<textarea pTextarea name="comentario" [(ngModel)]="vm.comentario" maxlength="3000"></textarea></label><button pButton class="button" type="submit">Registrar estado</button></fieldset></form></section>}
 <section><h2>Historial cronológico</h2>@for(r of datos.registros;track r.id){<article class="card"><h3>{{r.fecha|date:'dd/MM/yyyy HH:mm'}} · {{r.estado}}</h3><p>Intensidad: {{r.intensidad}}</p>@if(r.comentario){<p>{{r.comentario}}</p>}</article>}@empty{<p class="empty-state">Sin registros de ánimo.</p>}</section>}
 </div>

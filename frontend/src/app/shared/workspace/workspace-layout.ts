@@ -13,12 +13,14 @@ import { toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { filter, map } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { ROLE_DASHBOARDS } from '../../core/auth/auth.models';
+import { Menu } from 'primeng/menu';
+import { Tooltip } from 'primeng/tooltip';
 import { Brand } from '../brand/brand';
 import { locationFor, navigation, ROLE_LABEL } from './navigation';
 
 @Component({
   selector: 'app-workspace-layout',
-  imports: [RouterOutlet, RouterLink, Brand],
+  imports: [RouterOutlet, RouterLink, Brand, Menu, Tooltip],
   host: { '(window:resize)': 'adaptMenu()', 'data-workspace': '' },
   templateUrl: './workspace-layout.html',
 })
@@ -48,6 +50,10 @@ export class WorkspaceLayout {
         .join('')
         .toUpperCase() || 'S',
   );
+  readonly accountItems = [
+    {label:'Ver mi perfil',icon:'pi pi-user',routerLink:'/dashboard/perfil'},
+    {label:'Cerrar sesión',icon:'pi pi-sign-out',command:()=>this.auth.logout()}
+  ];
   readonly collapsed = signal(false);
   readonly mobileOpen = signal(false);
   readonly hiddenGroups = signal<Set<string>>(new Set());

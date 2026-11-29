@@ -4,7 +4,7 @@
     <h1>Instrumentos</h1>
     <p>Catálogo de instrumentos psicológicos y sus versiones.</p>
   </div>
-  <button class="button" type="button" (click)="vm.open('create')">Nuevo instrumento</button>
+  <button pButton class="button" type="button" (click)="vm.open('create')">Nuevo instrumento</button>
 </div>
 <form
   class="sa-panel sa-filters instrument-filters"
@@ -12,7 +12,7 @@
   (ngSubmit)="vm.search()"
 >
   <label
-    >Buscar<input formControlName="search" placeholder="Código, nombre o versión" maxlength="200"
+    >Buscar<input pInputText formControlName="search" placeholder="Código, nombre o versión" maxlength="200"
   /></label>
   <label
     >Estado<select formControlName="activo">
@@ -28,7 +28,7 @@
       <option value="false">No</option>
     </select></label
   >
-  <button class="button button-small" type="submit" [disabled]="vm.loading()">Buscar</button>
+  <button pButton class="button button-small" type="submit" [disabled]="vm.loading()">Buscar</button>
 </form>
 @if (vm.error()) {
   <div class="sa-error" role="alert">
@@ -171,7 +171,7 @@
           </div>
         </dl>
       </section>
-      <button class="button" type="button" (click)="vm.open('edit', item)">
+      <button pButton class="button" type="button" (click)="vm.open('edit', item)">
         Editar instrumento
       </button>
     }
@@ -180,7 +180,7 @@
       <fieldset [disabled]="vm.saving()" class="sa-panel">
         <div class="sa-form-grid">
           <label
-            >Código *<input
+            >Código *<input pInputText
               formControlName="codigo"
               maxlength="50"
               autofocus
@@ -192,7 +192,7 @@
             }
           </label>
           <label
-            >Versión *<input
+            >Versión *<input pInputText
               formControlName="version"
               maxlength="50"
               [attr.aria-invalid]="!!vm.fieldError('version')"
@@ -205,7 +205,7 @@
             }
           </label>
           <label class="wide"
-            >Nombre *<input
+            >Nombre *<input pInputText
               formControlName="nombre"
               maxlength="200"
               [attr.aria-invalid]="!!vm.fieldError('nombre')"
@@ -216,10 +216,10 @@
             }
           </label>
           <label class="wide"
-            >Descripción<textarea formControlName="descripcion" rows="3"></textarea>
+            >Descripción<textarea pTextarea formControlName="descripcion" rows="3"></textarea>
           </label>
           <label class="wide"
-            >Instrucciones<textarea formControlName="instrucciones" rows="5"></textarea>
+            >Instrucciones<textarea pTextarea formControlName="instrucciones" rows="5"></textarea>
           </label>
         </div>
         <label class="sa-check"
@@ -228,7 +228,7 @@
         <p class="sa-help">La combinación de código y versión debe ser única.</p>
       </fieldset>
       <div class="sa-actions">
-        <button class="button" type="submit" [disabled]="vm.saving()">
+        <button pButton class="button" type="submit" [disabled]="vm.saving()">
           {{
             vm.saving()
               ? 'Guardando…'
@@ -237,7 +237,7 @@
                 : 'Guardar cambios'
           }}
         </button>
-        <button class="button button-outline" type="button" (click)="close()" [disabled]="vm.saving()">Cancelar</button>
+        <button pButton class="button button-outline" type="button" (click)="close()" [disabled]="vm.saving()">Cancelar</button>
       </div>
     </form>
   }

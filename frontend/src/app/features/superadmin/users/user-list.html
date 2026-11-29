@@ -19,7 +19,7 @@
 </nav>
 <form class="sa-panel sa-filters" [formGroup]="vm.filters" (ngSubmit)="vm.search()">
   <label
-    >Buscar<input formControlName="search" placeholder="Nombre, correo o código" maxlength="200"
+    >Buscar<input pInputText formControlName="search" placeholder="Nombre, correo o código" maxlength="200"
   /></label>
   <label
     >Rol<select formControlName="role">
@@ -53,7 +53,7 @@
       }
     </select></label
   >
-  <button class="button button-small" type="submit" [disabled]="vm.loading()">Buscar</button>
+  <button pButton class="button button-small" type="submit" [disabled]="vm.loading()">Buscar</button>
 </form>
 @if (vm.error()) {
   <div class="sa-error" role="alert">

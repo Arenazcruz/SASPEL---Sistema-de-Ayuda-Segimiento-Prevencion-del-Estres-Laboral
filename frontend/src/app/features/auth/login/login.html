@@ -24,7 +24,7 @@
       >
         <div class="form-field">
           <label for="email">Correo electrónico</label
-          ><input
+          ><input pInputText
             id="email"
             type="email"
             formControlName="email"
@@ -49,7 +49,7 @@
         <div class="form-field">
           <label for="password">Contraseña</label>
           <div class="password-input">
-            <input
+            <input pInputText
               id="password"
               [type]="vm.showPassword() ? 'text' : 'password'"
               formControlName="password"
@@ -78,7 +78,7 @@
         @if (vm.error()) {
           <p class="form-alert" role="alert">{{ vm.error() }}</p>
         }
-        <button class="button submit-button" type="submit" [disabled]="vm.loading()">
+        <button pButton class="button submit-button" type="submit" [disabled]="vm.loading()">
           {{ vm.loading() ? 'Ingresando…' : 'Ingresar' }}<span aria-hidden="true">→</span>
         </button>
       </form>

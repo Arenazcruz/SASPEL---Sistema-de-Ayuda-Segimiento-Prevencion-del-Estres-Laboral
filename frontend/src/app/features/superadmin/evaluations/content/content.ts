@@ -1,3 +1,6 @@
+import { InputText } from 'primeng/inputtext';
+import { Textarea } from 'primeng/textarea';
+import { ButtonDirective } from 'primeng/button';
 import { DatePipe } from '@angular/common';
 import { afterRenderEffect, Component, ElementRef, inject, viewChild } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
@@ -5,7 +8,7 @@ import { InstrumentContentViewModel } from './content.viewmodel';
 
 @Component({
   selector: 'app-instrument-content',
-  imports: [DatePipe, ReactiveFormsModule],
+  imports: [InputText, Textarea, ButtonDirective, DatePipe, ReactiveFormsModule],
   providers: [InstrumentContentViewModel],
   templateUrl: './content.html',
   styleUrls: ['../instruments/instruments.scss', './content.scss'],

@@ -1,3 +1,4 @@
+import { ButtonDirective } from 'primeng/button';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ResultadoResumenComponent } from '../../shared/resultados/resultado-resumen';
@@ -7,7 +8,7 @@ import { TrabajadorResultadosService } from './resultados.service';
 
 @Component({
   selector: 'app-trabajador-resultados',
-  imports: [RouterLink, ResultadoResumenComponent],
+  imports: [ButtonDirective, RouterLink, ResultadoResumenComponent],
   providers: [
     ResultadosViewModel,
     { provide: RESULTADOS_SOURCE, useExisting: TrabajadorResultadosService },

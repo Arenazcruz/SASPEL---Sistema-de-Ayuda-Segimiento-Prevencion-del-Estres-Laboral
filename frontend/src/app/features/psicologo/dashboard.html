@@ -12,7 +12,7 @@
         <p class="notice notice-loading" role="status">Consultando asignaciones…</p>
       } @else if (vm.error()) {
         <p class="notice notice-danger" role="alert">{{ vm.error() }}</p>
-        <button class="button button-outline" type="button" (click)="vm.load()">Reintentar</button>
+        <button pButton class="button button-outline" type="button" (click)="vm.load()">Reintentar</button>
       } @else if (vm.datos(); as datos) {
         <p class="assignment-count">
           <strong>{{ datos.cantidad }}</strong> {{ datos.cantidad === 1 ? 'asignación profesional activa' : 'asignaciones profesionales activas' }}

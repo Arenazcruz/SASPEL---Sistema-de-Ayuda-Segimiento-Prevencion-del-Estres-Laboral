@@ -1,3 +1,5 @@
+import { InputText } from 'primeng/inputtext';
+import { ButtonDirective } from 'primeng/button';
 /**
  * Pantalla del formulario de acceso. LoginViewModel valida, llama AuthService y navega al
  * panel recibido; modificar mensajes o envío en el ViewModel y presentación en
@@ -11,7 +13,7 @@ import { LoginViewModel } from './login.viewmodel';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, Brand],
+  imports: [InputText, ButtonDirective, ReactiveFormsModule, RouterLink, Brand],
   providers: [LoginViewModel],
   templateUrl: './login.html',
   styleUrl: './login.scss',

@@ -1,3 +1,4 @@
+import { ButtonDirective } from 'primeng/button';
 import { DatePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -5,7 +6,7 @@ import { MisTrabajadoresViewModel } from './trabajadores.viewmodel';
 
 @Component({
   selector: 'app-psicologo-trabajadores',
-  imports: [DatePipe, RouterLink],
+  imports: [ButtonDirective, DatePipe, RouterLink],
   providers: [MisTrabajadoresViewModel],
   template: `
     <div class="page-body wrap content module-page" [attr.aria-busy]="vm.loading()">
@@ -14,7 +15,7 @@ import { MisTrabajadoresViewModel } from './trabajadores.viewmodel';
         <p role="status">Cargando trabajadores…</p>
       } @else if (vm.error()) {
         <p class="error" role="alert">{{ vm.error() }}</p>
-        <button class="button button-outline" type="button" (click)="vm.load()">Reintentar</button>
+        <button pButton class="button button-outline" type="button" (click)="vm.load()">Reintentar</button>
       } @else if (vm.datos(); as datos) {
         @if (!datos.trabajadores.length) {
           <p class="card" role="status">No tienes trabajadores asignados actualmente.</p>

@@ -1,3 +1,4 @@
+import { InputText } from 'primeng/inputtext';
 import { EncabezadoModulo } from '../../shared/modulo/encabezado';
 import {Component,inject} from '@angular/core';
 import {FormsModule} from '@angular/forms';
@@ -6,7 +7,7 @@ import {PerfilViewModel} from './perfil.viewmodel';
 import {AuthService} from '../../core/auth/auth.service';
 @Component({
   selector: 'app-perfil',
-  imports: [EncabezadoModulo, FormsModule, RouterLink],
+  imports: [InputText, EncabezadoModulo, FormsModule, RouterLink],
   providers: [PerfilViewModel],
   templateUrl: './perfil.html',
 })

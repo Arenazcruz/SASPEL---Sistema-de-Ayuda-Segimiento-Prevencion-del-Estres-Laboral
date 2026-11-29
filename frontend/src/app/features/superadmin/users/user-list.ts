@@ -1,3 +1,5 @@
+import { InputText } from 'primeng/inputtext';
+import { ButtonDirective } from 'primeng/button';
 /**
  * Pantalla única de usuarios. UserListViewModel carga
  * personas y catálogos; user-list.html presenta búsqueda, paginación y activación.
@@ -11,7 +13,7 @@ import { UserListViewModel } from './user-list.viewmodel';
 
 @Component({
   selector: 'app-user-list',
-  imports: [DatePipe, ReactiveFormsModule, RouterLink, RouterOutlet, RoleBadge],
+  imports: [InputText, ButtonDirective, DatePipe, ReactiveFormsModule, RouterLink, RouterOutlet, RoleBadge],
   providers: [UserListViewModel],
   templateUrl: './user-list.html',
   styleUrl: './user-list.scss',
