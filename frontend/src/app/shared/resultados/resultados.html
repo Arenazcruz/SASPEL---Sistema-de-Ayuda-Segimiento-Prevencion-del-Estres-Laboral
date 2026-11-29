@@ -1,8 +1,4 @@
-<header class="wrap page-header">
-  <app-brand />
-  <a class="button button-outline" [routerLink]="vm.config.volver">Volver a mi panel</a>
-</header>
-<main class="wrap content module-page" [attr.aria-busy]="vm.loading()">
+<div class="page-body wrap content module-page" [attr.aria-busy]="vm.loading()">
   <div class="module-title"><img src="assets/iconos/registro.png" width="54" height="54" alt="" /><div><p class="eyebrow">SASPEL · RESULTADOS</p><h1>{{ vm.esDetalle() ? 'Detalle del resultado' : vm.config.titulo }}</h1></div></div>
   @if (vm.loading()) {
     <p role="status">Cargando resultados…</p>
@@ -28,4 +24,4 @@
       }
     </div>
   }
-</main>
+</div>

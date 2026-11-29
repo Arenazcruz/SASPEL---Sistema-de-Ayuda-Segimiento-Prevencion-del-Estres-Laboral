@@ -1,4 +1,4 @@
-<main class="wrap module-page" [attr.aria-busy]="vm.busy()">
+<div class="page-body wrap module-page" [attr.aria-busy]="vm.busy()">
 <app-encabezado-modulo icono="personas">
   <a [routerLink]="auth.user()?.dashboard_path||'/login'">Volver al panel</a>
   <h1>Mi perfil institucional</h1>
@@ -13,4 +13,4 @@
 <label>Teléfono<input name="telefono" [(ngModel)]="vm.form.telefono" maxlength="15" inputmode="numeric"></label>
 <label>Fecha de nacimiento<input name="fecha" type="date" [(ngModel)]="vm.form.fecha_nacimiento"></label>
 <label>Sexo<select name="sexo" [(ngModel)]="vm.form.sexo"><option value="">Sin especificar</option><option value="F">Femenino</option><option value="M">Masculino</option><option value="O">Otro</option></select></label>
-<button type="submit">Guardar perfil</button></fieldset></form>}</main>
+<button type="submit">Guardar perfil</button></fieldset></form>}</div>

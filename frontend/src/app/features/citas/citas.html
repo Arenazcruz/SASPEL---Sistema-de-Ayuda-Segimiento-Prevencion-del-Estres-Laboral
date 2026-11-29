@@ -1,4 +1,4 @@
-<main class="wrap module-page" [attr.aria-busy]="vm.busy()">
+<div class="page-body wrap module-page" [attr.aria-busy]="vm.busy()">
 
 <app-encabezado-modulo icono="agenda">
   <a [routerLink]="vm.panel()">Volver a mi panel</a>
@@ -42,4 +42,4 @@
 <form (ngSubmit)="vm.guardarNota(c.id)"><fieldset [disabled]="vm.busy()"><legend>Agregar observación</legend><label>Observación<textarea [name]="'nota-'+c.id" [(ngModel)]="vm.textos[c.id]" required maxlength="10000"></textarea></label><button type="submit">Guardar nota</button></fieldset></form></section>}
 </article>}@empty{<p class="empty-state">No tienes citas registradas.</p>}
 </section>}
-</main>
+</div>

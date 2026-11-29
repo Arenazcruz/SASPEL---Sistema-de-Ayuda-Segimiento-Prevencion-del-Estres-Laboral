@@ -246,7 +246,7 @@ class RouteProbe {}
 function guardRoutes(items: Routes): Routes {
   return items.map(({ loadComponent, loadChildren, children, ...route }) => ({
     ...route,
-    ...(loadComponent ? { component: RouteProbe } : {}),
+    ...(loadComponent || loadChildren ? { component: RouteProbe } : {}),
     ...(children ? { children: guardRoutes(children) } : {}),
   }));
 }

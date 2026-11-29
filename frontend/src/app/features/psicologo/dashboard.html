@@ -1,8 +1,4 @@
-<app-barra-cuenta (cerrarSesion)="vm.logout()">
-  <app-brand marca />
-  <span class="identity">{{ vm.user()?.email }}</span>
-</app-barra-cuenta>
-<main class="wrap workspace-main" [attr.aria-busy]="vm.loading()">
+<div class="page-body wrap workspace-main" [attr.aria-busy]="vm.loading()">
   <app-cabecera-panel foto="consulta">
     <p class="eyebrow">Atención profesional · Psicólogo</p>
     <h1>Bienvenido/a, {{ vm.nombre() }}</h1>
@@ -39,4 +35,4 @@
     </section>
     <app-indicadores class="metrics-aside" />
   </div>
-</main>
+</div>

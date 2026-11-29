@@ -1,4 +1,4 @@
-<main class="wrap module-page">
+<div class="page-body wrap module-page">
 <app-encabezado-modulo icono="evolucion">
   <a routerLink="/dashboard">Volver a mi panel</a>
   <h1>Reportes operativos</h1>
@@ -14,4 +14,4 @@
 <p>Fechas: alta de usuarios/instrumentos, inicio de citas o registro de seguimiento.</p>
 @if(vm.loading()){<p role="status">Consultando reporte…</p>}@if(vm.error()){<p role="alert">{{vm.error()}}</p>}
 @if(vm.datos();as d){@if(d.agregado){<p>Reporte agregado institucional. No contiene información psicológica individual.</p>}<p>{{d.total}} filas encontradas.</p><button class="button" [disabled]="vm.exporting()" (click)="vm.exportar()">Exportar CSV</button><div class="table-wrap" role="region" tabindex="0" aria-label="Resultados del reporte"><table><thead><tr>@for(c of d.columnas;track $index){<th scope="col">{{c}}</th>}</tr></thead><tbody>@for(row of d.filas;track $index){<tr>@for(c of row;track $index){<td>{{c===null?'—':c}}</td>}</tr>}@empty{<tr><td [attr.colspan]="d.columnas.length">No hay registros para estos filtros.</td></tr>}</tbody></table></div><div class="pagination"><button class="button button-outline" [disabled]="d.pagina<=1" (click)="vm.mover(-1)">Anterior</button><span>Página {{d.pagina}}</span><button class="button button-outline" [disabled]="d.pagina*d.por_pagina>=d.total" (click)="vm.mover(1)">Siguiente</button></div>}
-</main>
+</div>

@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { RouterTestingHarness } from '@angular/router/testing';
+import { WorkspaceHarness as RouterTestingHarness } from '../../../testing/workspace-harness';
 import { of } from 'rxjs';
 import { routes } from '../../app.routes';
 import { API_URL } from '../../core/auth/api-url';
@@ -14,7 +14,7 @@ import { primerAccesoGuard } from '../../core/auth/primer-acceso.guard';
 import { roleGuard } from '../../core/auth/role.guard';
 import { TokenStorageService } from '../../core/auth/token-storage.service';
 import { Dashboard } from '../dashboards/dashboard';
-import { SuperadminLayout } from '../superadmin/layout/superadmin-layout';
+import { WorkspaceLayout } from '../../shared/workspace/workspace-layout';
 import { NuevoTrabajadorDashboard } from './dashboard';
 import { DashboardResumen, EvaluacionInicial } from './dashboard.models';
 
@@ -75,7 +75,9 @@ describe('Dashboard propio del nuevo trabajador', () => {
   afterEach(() => http.verify());
 
   it('muestra identidad real, bienvenida, proceso y privacidad sin pedir aceptación', async () => {
-    const fixture = TestBed.createComponent(NuevoTrabajadorDashboard);
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(user.dashboard_path, NuevoTrabajadorDashboard);
+    const fixture = harness.fixture;
     http.expectOne(URL).flush(resumen('SIN_ASIGNAR'));
     await fixture.whenStable();
     const text = fixture.nativeElement.textContent;
@@ -87,7 +89,7 @@ describe('Dashboard propio del nuevo trabajador', () => {
     expect(text).toContain('no sustituye un diagnóstico clínico');
     expect(text).toContain('información psicológica no es pública');
     expect(text).toContain('políticas que aceptaste');
-    expect(fixture.nativeElement.querySelectorAll('ol li')).toHaveLength(4);
+    expect(fixture.nativeElement.querySelectorAll('.process ol li')).toHaveLength(4);
     expect(fixture.nativeElement.querySelector('input[type=checkbox]')).toBeNull();
   });
 
@@ -154,10 +156,12 @@ describe('Dashboard propio del nuevo trabajador', () => {
   });
 
   it('cerrar sesión llama al servicio de autenticación', async () => {
-    const fixture = TestBed.createComponent(NuevoTrabajadorDashboard);
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl(user.dashboard_path, NuevoTrabajadorDashboard);
+    const fixture = harness.fixture;
     http.expectOne(URL).flush(resumen('SIN_ASIGNAR'));
     await fixture.whenStable();
-    fixture.nativeElement.querySelector('header button').click();
+    fixture.nativeElement.querySelector('button[aria-label="Cerrar sesión"]').click();
     expect(auth.logout).toHaveBeenCalledOnce();
   });
 
@@ -189,7 +193,7 @@ describe('Dashboard propio del nuevo trabajador', () => {
       auth.user.set(identity);
       auth.restoreSession.mockReturnValue(of(identity));
       const harness = await RouterTestingHarness.create();
-      if (role === 'ADMIN') await harness.navigateByUrl(user.dashboard_path, SuperadminLayout);
+      if (role === 'ADMIN') await harness.navigateByUrl(user.dashboard_path, WorkspaceLayout);
       else await harness.navigateByUrl(user.dashboard_path, Dashboard);
       if(role==='ADMIN')http.expectOne('/api/institucional/dashboard/summary/').flush({recent_users:[],users_total:0});
     http.expectOne('/api/dashboard/').flush({rol:role,indicadores:[]});
@@ -202,8 +206,8 @@ describe('Dashboard propio del nuevo trabajador', () => {
     const child = routes
       .find((route) => route.path === 'dashboard')!
       .children!.find((route) => route.path === 'superadmin')!;
-    const loader = child.loadComponent as () => Promise<unknown>;
-    expect(await loader()).toBe(SuperadminLayout);
+    const loader = routes.find(route=>route.path==='dashboard')!.loadComponent as () => Promise<unknown>;
+    expect(await loader()).toBe(WorkspaceLayout);
     expect(child.loadChildren).toBeDefined();
     expect(child.canActivate).toContain(roleGuard);
   });
@@ -260,10 +264,9 @@ describe('Logout del nuevo trabajador con AuthService real', () => {
     http
       .expectOne('/api/auth/login/')
       .flush({ user, dashboard_path: user.dashboard_path, access: 'access', refresh: 'refresh' });
-    const fixture = TestBed.createComponent(NuevoTrabajadorDashboard);
-    http.expectOne(URL).flush(resumen('SIN_ASIGNAR'));
+    const fixture = TestBed.createComponent(WorkspaceLayout);
     await fixture.whenStable();
-    fixture.nativeElement.querySelector('header button').click();
+    fixture.nativeElement.querySelector('button[aria-label="Cerrar sesión"]').click();
     expect(auth.user()).toBeNull();
     const logout = http.expectOne('/api/auth/logout/');
     expect(logout.request.body).toEqual({ refresh: 'refresh' });

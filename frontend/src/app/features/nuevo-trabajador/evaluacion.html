@@ -1,5 +1,5 @@
-<header class="wrap">
-  <app-brand /><button
+<div class="evaluation-return">
+  <button
     class="button button-outline"
     type="button"
     [disabled]="vm.bloqueado()"
@@ -7,8 +7,8 @@
   >
     Volver al dashboard
   </button>
-</header>
-<main class="wrap" [attr.aria-busy]="vm.bloqueado()">
+</div>
+<div class="page-body wrap" [attr.aria-busy]="vm.bloqueado()">
   <p class="eyebrow">{{vm.inicial ? 'MI EVALUACIÓN INICIAL' : 'MI EVALUACIÓN ASIGNADA'}}</p>
   @if (vm.loading()) {
     <p role="status">Cargando evaluación…</p>
@@ -119,4 +119,4 @@
       }
     }
   }
-</main>
+</div>

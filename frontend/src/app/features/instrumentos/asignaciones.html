@@ -1,4 +1,4 @@
-<main class="wrap module-page" [attr.aria-busy]="vm.busy()">
+<div class="page-body wrap module-page" [attr.aria-busy]="vm.busy()">
 
 <app-encabezado-modulo icono="instrumento">
   <a [routerLink]="vm.regreso">Volver</a>
@@ -16,4 +16,4 @@
 @if(a.fecha_limite){<p>Fecha límite: {{a.fecha_limite|date:'dd/MM/yyyy HH:mm'}}</p>}
 @if(!vm.trabajador&&a.activo&&(a.estado==='PENDIENTE'||a.estado==='EN_PROGRESO')){<a class="button" [routerLink]="['/dashboard/trabajador/evaluacion',a.id]">{{a.estado==='EN_PROGRESO'?'Continuar':'Responder'}}</a>}
 </article>}@empty{<p class="empty-state">No hay instrumentos asignados.</p>}}
-</main>
+</div>

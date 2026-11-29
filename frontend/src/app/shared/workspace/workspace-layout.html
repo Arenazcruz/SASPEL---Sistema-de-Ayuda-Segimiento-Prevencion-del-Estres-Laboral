@@ -1,0 +1,184 @@
+<a
+  class="skip-link"
+  href="#sa-main"
+  [attr.tabindex]="mobileOpen() ? -1 : null"
+  [attr.aria-hidden]="mobileOpen() || null"
+  (click)="$event.preventDefault(); mainContent.focus()"
+  >Ir al contenido</a
+>
+<div class="sa-shell" [class.collapsed]="collapsed()">
+  @if (mobileOpen()) {
+    <button
+      class="backdrop"
+      type="button"
+      tabindex="-1"
+      aria-hidden="true"
+      (click)="closeMenu()"
+    ></button>
+  }
+  <aside
+    class="sidebar"
+    id="sa-sidebar"
+    [class.open]="mobileOpen()"
+    [attr.role]="mobileOpen() ? 'dialog' : null"
+    [attr.aria-modal]="mobileOpen() || null"
+    [attr.aria-label]="administrative() ? 'Navegación administrativa' : 'Navegación principal'"
+    (keydown.escape)="closeMenu()"
+    (keydown)="keepMenuFocus($event)"
+  >
+    <div class="sidebar-brand">
+      <a [routerLink]="base()" (click)="closeMenu('main')"><app-brand /></a
+      ><button
+        #drawerClose
+        type="button"
+        class="drawer-close icon-action"
+        aria-label="Cerrar menú"
+        (click)="closeMenu()"
+      >
+        ×
+      </button>
+    </div>
+    <nav aria-label="Módulos">
+      <a
+        class="nav-link home"
+        [routerLink]="base()"
+        [class.active]="current().active === base()"
+        [attr.aria-current]="current().active === base() ? 'page' : null"
+        (click)="closeMenu('main')"
+        ><i class="pi pi-home" aria-hidden="true"></i>Inicio</a
+      >
+      @for (section of groups(); track section.id) {
+        <button
+          class="group"
+          type="button"
+          [attr.aria-expanded]="!hiddenGroups().has(section.id)"
+          [attr.aria-controls]="section.id + '-menu'"
+          (click)="toggleGroup(section.id)"
+        >
+          {{ section.label
+          }}<i
+            class="pi"
+            [class.pi-angle-down]="!hiddenGroups().has(section.id)"
+            [class.pi-angle-right]="hiddenGroups().has(section.id)"
+            aria-hidden="true"
+          ></i>
+        </button>
+        @if (!hiddenGroups().has(section.id)) {
+          <div [id]="section.id + '-menu'">
+            @for (link of section.items; track link.path) {
+              <a
+                class="nav-link"
+                [routerLink]="link.path"
+                [class.active]="current().active === link.path"
+                [attr.aria-current]="current().active === link.path ? 'page' : null"
+                (click)="closeMenu('main')"
+                ><i [class]="'pi pi-' + link.icon" aria-hidden="true"></i>{{ link.label }}</a
+              >
+            }
+          </div>
+        }
+      }
+      <div class="account-links">
+        <a
+          class="nav-link"
+          routerLink="/dashboard/perfil"
+          [class.active]="current().active === '/dashboard/perfil'"
+          [attr.aria-current]="current().active === '/dashboard/perfil' ? 'page' : null"
+          (click)="closeMenu('main')"
+          ><i class="pi pi-user" aria-hidden="true"></i>Mi perfil</a
+        >
+        <a
+          class="nav-link"
+          routerLink="/dashboard/notificaciones"
+          [class.active]="current().active === '/dashboard/notificaciones'"
+          [attr.aria-current]="current().active === '/dashboard/notificaciones' ? 'page' : null"
+          (click)="closeMenu('main')"
+          ><i class="pi pi-bell" aria-hidden="true"></i>Notificaciones</a
+        >
+      </div>
+    </nav>
+    <div class="rail-role"><i class="pi pi-id-card" aria-hidden="true"></i>{{ roleLabel() }}</div>
+  </aside>
+  <div class="workspace" [inert]="mobileOpen()">
+    <header class="topbar">
+      <button
+        #desktopToggle
+        class="desktop-toggle icon-action"
+        type="button"
+        [attr.aria-label]="collapsed() ? 'Mostrar menú' : 'Ocultar menú'"
+        [attr.aria-expanded]="!collapsed()"
+        aria-controls="sa-sidebar"
+        (click)="collapsed.set(!collapsed())"
+      >
+        <i class="pi pi-bars" aria-hidden="true"></i>
+      </button>
+      <button
+        #mobileToggle
+        class="mobile-toggle icon-action"
+        type="button"
+        aria-label="Abrir menú"
+        [attr.aria-expanded]="mobileOpen()"
+        aria-controls="sa-sidebar"
+        (click)="openMenu()"
+      >
+        <i class="pi pi-bars" aria-hidden="true"></i>
+      </button>
+      <a class="compact-brand" [routerLink]="base()"
+        ><img src="assets/branding/crecer-ifd.png" alt="CRECER IFD"
+      /></a>
+      <span class="topbar-name">Bienestar laboral</span>
+      <div class="account-tools">
+        <a
+          class="icon-action"
+          routerLink="/dashboard/notificaciones"
+          aria-label="Abrir notificaciones"
+          ><i class="pi pi-bell" aria-hidden="true"></i
+        ></a>
+        <details class="account">
+          <summary aria-label="Menú de perfil">
+            <span class="avatar">{{ initials() }}</span
+            ><span class="who"
+              ><strong>{{ fullName() || roleLabel() }}</strong
+              ><small>{{ roleLabel() }}</small></span
+            ><i class="pi pi-angle-down" aria-hidden="true"></i>
+          </summary>
+          <div class="account-pop">
+            <strong>{{ fullName() }}</strong
+            ><span>{{ auth.user()?.email }}</span
+            ><a
+              routerLink="/dashboard/perfil"
+              (click)="$any($event.currentTarget).closest('details').open = false"
+              >Ver mi perfil</a
+            >
+          </div>
+        </details>
+        <button
+          class="icon-action logout"
+          aria-label="Cerrar sesión"
+          type="button"
+          (click)="auth.logout()"
+        >
+          <i class="pi pi-sign-out" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+    <div class="canvas">
+      <nav aria-label="Ruta de navegación" class="crumbs">
+        <ol>
+          @for (crumb of current().trail; track $index) {
+            <li>
+              @if (crumb.path) {
+                <a [routerLink]="crumb.path">{{ crumb.label }}</a>
+              } @else {
+                <span aria-current="page">{{ crumb.label }}</span>
+              }
+            </li>
+          }
+        </ol>
+      </nav>
+      <main #mainContent tabindex="-1" id="sa-main" [class.sa-content]="administrative()">
+        <router-outlet />
+      </main>
+    </div>
+  </div>
+</div>

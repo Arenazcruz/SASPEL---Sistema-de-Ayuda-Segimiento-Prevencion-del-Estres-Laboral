@@ -1,8 +1,4 @@
-<app-barra-cuenta (cerrarSesion)="vm.logout()">
-  <app-brand marca />
-  <span class="identity"><strong>{{ vm.nombreCompleto() }}</strong>{{ vm.user()?.email }}</span>
-</app-barra-cuenta>
-<main class="wrap workspace-main">
+<div class="page-body wrap workspace-main">
   <app-cabecera-panel foto="pausa">
     <p class="eyebrow">MI ESPACIO · NUEVO TRABAJADOR</p>
     <h1>Bienvenido/a{{ vm.primerNombre() ? ', ' + vm.primerNombre() : '' }}</h1>
@@ -142,5 +138,5 @@
       </p>
     </section>
   </div>
-</main>
+</div>
 <footer class="wrap dashboard-footer">SASPEL · Bienestar laboral</footer>

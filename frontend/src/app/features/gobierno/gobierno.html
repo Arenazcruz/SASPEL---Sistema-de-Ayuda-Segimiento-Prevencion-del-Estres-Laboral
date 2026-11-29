@@ -1,4 +1,4 @@
-<main class="wrap module-page" [attr.aria-busy]="vm.busy()">
+<div class="page-body wrap module-page" [attr.aria-busy]="vm.busy()">
 <app-encabezado-modulo icono="registro">
   <a [routerLink]="auth.user()?.dashboard_path||'/login'">Volver al panel</a>
   <h1>{{vm.modo==='politicas'?'Políticas institucionales':'Auditoría funcional'}}</h1>
@@ -17,4 +17,4 @@
 <p>Se muestran metadatos de operaciones, sin contraseñas, respuestas ni notas clínicas. El administrador consulta únicamente sus operaciones administrativas permitidas.</p>
 <form class="filter-bar" (ngSubmit)="vm.filtrar()"><label>Actor (UUID)<input name="actor" [(ngModel)]="vm.actor" maxlength="36"></label><label>Operación<input name="accion" [(ngModel)]="vm.accion" maxlength="20"></label><label>Entidad<input name="entidad" [(ngModel)]="vm.entidad" maxlength="200"></label><label>Desde<input name="desde" type="date" [(ngModel)]="vm.desde"></label><label>Hasta<input name="hasta" type="date" [(ngModel)]="vm.hasta"></label><button [disabled]="vm.busy()">Filtrar</button></form>
 @if(vm.eventos();as eventos){<p>{{eventos.count}} eventos · Página {{eventos.page}}</p>@for(e of eventos.results;track e.id){<article class="card"><strong>{{e.accion}} · {{e.entidad}}</strong><p>{{e.fecha|date:'dd/MM/yyyy HH:mm:ss'}} · {{e.estado}}</p><p>Actor: {{e.actor_id||'Sistema'}}</p><p>Registro: {{e.entidad_id||'Operación de colección'}}</p></article>}@empty{<p class="empty-state">No hay eventos para estos filtros.</p>}<div class="pagination"><button [disabled]="vm.busy()||vm.page===1" (click)="vm.pagina(-1)">Anterior</button><button [disabled]="vm.busy()||vm.page*eventos.page_size>=eventos.count" (click)="vm.pagina(1)">Siguiente</button></div>}
-}</main>
+}</div>

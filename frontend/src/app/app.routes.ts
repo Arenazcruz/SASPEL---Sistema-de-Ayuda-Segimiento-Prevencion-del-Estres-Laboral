@@ -46,6 +46,7 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
+    loadComponent: () => import('./shared/workspace/workspace-layout').then(m => m.WorkspaceLayout),
     canActivate: [authGuard],
     canActivateChild: [primerAccesoGuard],
     runGuardsAndResolvers: 'always',
@@ -74,8 +75,6 @@ export const routes: Routes = [
         data: { role: 'SUPERADMIN' },
         canActivate: [roleGuard],
         canActivateChild: [superadminChildGuard],
-        loadComponent: () =>
-          import('./features/superadmin/layout/superadmin-layout').then((m) => m.SuperadminLayout),
         loadChildren: () =>
           import('./features/superadmin/superadmin.routes').then((m) => m.SUPERADMIN_ROUTES),
         title: 'Superadmin · SASPEL',
@@ -83,7 +82,6 @@ export const routes: Routes = [
       {
         path:'admin',data:{role:'ADMIN'},canActivate:[roleGuard],canActivateChild:[superadminChildGuard],
         providers:ADMIN_PROVIDERS,
-        loadComponent:()=>import('./features/superadmin/layout/superadmin-layout').then(m=>m.SuperadminLayout),
         loadChildren:()=>import('./features/admin/admin.routes').then(m=>m.ADMIN_ROUTES),title:'Administración institucional · SASPEL',
       },
       {

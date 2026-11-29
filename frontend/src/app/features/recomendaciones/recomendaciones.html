@@ -1,4 +1,4 @@
-<main class="wrap module-page" [attr.aria-busy]="vm.busy()">
+<div class="page-body wrap module-page" [attr.aria-busy]="vm.busy()">
 <app-encabezado-modulo icono="bienestar">
   <a [routerLink]="vm.propias ? '/dashboard/trabajador' : '/dashboard/psicologo/trabajadores'">Volver al panel</a>
   <h1>{{vm.propias ? 'Mis recomendaciones' : 'Recomendaciones del seguimiento'}}</h1>
@@ -10,4 +10,4 @@
 @for(r of datos;track r.id){<article class="card"><p>{{r.creado_en|date:'dd/MM/yyyy HH:mm'}} · {{r.estado}}</p><p>{{r.texto}}</p>
 @if(!vm.propias && r.estado==='PENDIENTE'){<button [disabled]="vm.busy()" (click)="vm.cambiar(r,'EN_PROGRESO')">Iniciar</button>}
 @if(!vm.propias && (r.estado==='PENDIENTE'||r.estado==='EN_PROGRESO')){<button [disabled]="vm.busy()" (click)="vm.cambiar(r,'COMPLETADA')">Completar</button><button [disabled]="vm.busy()" (click)="vm.cambiar(r,'CANCELADA')">Cancelar recomendación</button>}</article>}@empty{<p class="empty-state">Sin recomendaciones registradas.</p>}}
-</main>
+</div>

@@ -1,8 +1,4 @@
-<app-barra-cuenta (cerrarSesion)="vm.logout()">
-  <a marca routerLink="/"><app-brand /><span class="visually-hidden">, inicio</span></a>
-  <span class="identity">{{ vm.user()?.email }}</span>
-</app-barra-cuenta>
-<main class="wrap workspace-main">
+<div class="page-body wrap workspace-main">
   <app-cabecera-panel foto="jornada">
     <p class="eyebrow">{{ vm.panel()?.label }}</p>
     <h1>{{ vm.panel()?.title }}</h1>
@@ -55,5 +51,5 @@
     }
     <app-indicadores class="metrics-aside" />
   </div>
-</main>
+</div>
 <footer class="wrap workspace-footer">CRECER IFD · SASPEL</footer>

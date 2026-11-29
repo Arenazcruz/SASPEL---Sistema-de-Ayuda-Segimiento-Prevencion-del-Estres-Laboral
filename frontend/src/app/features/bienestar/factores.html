@@ -1,4 +1,4 @@
-<main class="wrap module-page" [attr.aria-busy]="vm.busy()">
+<div class="page-body wrap module-page" [attr.aria-busy]="vm.busy()">
 
 <app-encabezado-modulo icono="seguimiento">
   <a [routerLink]="vm.trabajador()?'/dashboard/psicologo/trabajadores':'/dashboard/trabajador'">Volver</a>
@@ -19,4 +19,4 @@
 @else{<p>No hay tipos de factores activos. Administración debe configurar el catálogo.</p>}
 </section>}
 <section><h2>Historial cronológico</h2>@for(r of datos.registros;track r.id){<article class="card"><h3>{{r.fecha|date:'dd/MM/yyyy HH:mm'}} · {{r.tipo}}</h3><p>Nivel: {{r.nivel}}</p><p>{{r.descripcion}}</p></article>}@empty{<p class="empty-state">Sin factores registrados.</p>}</section>}
-</main>
+</div>

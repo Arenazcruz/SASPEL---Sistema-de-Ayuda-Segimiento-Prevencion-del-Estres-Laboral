@@ -2,7 +2,7 @@
   display: block;
   padding-bottom: 48px;
 }
-header {
+.evaluation-return {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -10,7 +10,7 @@ header {
   padding-block: 24px;
   border-bottom: 1px solid var(--line);
 }
-main {
+.page-body {
   max-width: 880px;
   padding-top: 36px;
 }

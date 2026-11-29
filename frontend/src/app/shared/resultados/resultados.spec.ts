@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { RouterTestingHarness } from '@angular/router/testing';
+import { WorkspaceHarness as RouterTestingHarness } from '../../../testing/workspace-harness';
 import { of } from 'rxjs';
 import { routes } from '../../app.routes';
 import { API_URL } from '../../core/auth/api-url';

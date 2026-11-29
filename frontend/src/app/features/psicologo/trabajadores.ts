@@ -1,19 +1,14 @@
 import { DatePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Brand } from '../../shared/brand/brand';
 import { MisTrabajadoresViewModel } from './trabajadores.viewmodel';
 
 @Component({
   selector: 'app-psicologo-trabajadores',
-  imports: [DatePipe, Brand, RouterLink],
+  imports: [DatePipe, RouterLink],
   providers: [MisTrabajadoresViewModel],
   template: `
-    <header class="wrap page-header">
-      <app-brand />
-      <a class="button button-outline" routerLink="/dashboard/psicologo">Volver a mi panel</a>
-    </header>
-    <main class="wrap content module-page" [attr.aria-busy]="vm.loading()">
+    <div class="page-body wrap content module-page" [attr.aria-busy]="vm.loading()">
       <div class="module-title"><img src="assets/iconos/personas.png" width="54" height="54" alt="" /><div><p class="eyebrow">ASIGNACIONES PROFESIONALES ACTIVAS</p><h1>Mis trabajadores</h1></div></div>
       @if (vm.loading()) {
         <p role="status">Cargando trabajadores…</p>
@@ -53,7 +48,7 @@ import { MisTrabajadoresViewModel } from './trabajadores.viewmodel';
           </div>
         }
       }
-    </main>
+    </div>
   `,
   styleUrl: '../../shared/resultados/consulta.scss',
 })
