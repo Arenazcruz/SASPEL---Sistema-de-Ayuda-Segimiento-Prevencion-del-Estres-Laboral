@@ -119,11 +119,11 @@
     min-height: 5.5rem;
     resize: vertical;
   }
-  button:not(.button) {
+  button:not(.button, .p-component, [data-pc-section]) {
     @include controls.button-base;
     @include controls.secondary;
   }
-  button[type='submit']:not(.button):enabled {
+  button[type='submit']:not(.button, .p-component, [data-pc-section]):enabled {
     color: var(--surface);
     background: var(--green);
     border-color: var(--green);
@@ -161,36 +161,6 @@
     text-align: start;
     padding-block: var(--space-3);
     font-weight: 600;
-  }
-  svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 13.75rem;
-    margin-block: var(--space-4);
-    background: repeating-linear-gradient(to top, var(--line) 0 1px, var(--surface-soft) 1px 25%);
-  }
-}
-.module-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  padding-block: var(--space-4);
-  a {
-    font-size: var(--type-label);
-  }
-  a::before {
-    content: '';
-    display: inline-block;
-    width: 0.4em;
-    height: 0.4em;
-    flex: none;
-    border-top: 1.5px solid currentColor;
-    border-right: 1.5px solid currentColor;
-    transform: rotate(-135deg);
-    margin-inline-end: var(--space-2);
   }
 }
 .module-title {

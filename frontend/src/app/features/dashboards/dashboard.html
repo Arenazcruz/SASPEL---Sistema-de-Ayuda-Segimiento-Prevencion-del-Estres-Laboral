@@ -1,23 +1,40 @@
 <div class="page-body workspace-main wellbeing">
   <app-cabecera-panel foto="jornada">
     <p class="eyebrow">Bienestar personal</p>
-    <h1>{{vm.panel()?.title}}</h1>
-    <p>Hola, {{vm.displayName()}}. {{vm.panel()?.description}}</p>
-    @if(vm.user()?.role==='TRABAJADOR'){<a class="button" routerLink="/dashboard/trabajador/instrumentos"><i class="pi pi-clipboard" aria-hidden="true"></i>Mis instrumentos</a>}
+    <h1>{{ vm.panel()?.title }}</h1>
+    <p>Hola, {{ vm.displayName() }}. {{ vm.panel()?.description }}</p>
+    @if (vm.user()?.role === 'TRABAJADOR') {
+      <a class="button" routerLink="/dashboard/trabajador/instrumentos"
+        ><i class="pi pi-clipboard" aria-hidden="true"></i>Mis instrumentos</a
+      >
+    }
   </app-cabecera-panel>
   <div class="wellbeing-grid">
     <div>
-      @if(vm.user()?.role==='TRABAJADOR'){
-        @for(section of sections;track section.title){
-          <section class="task-section"><h2>{{section.title}}</h2>
-            <div class="task-list">@for(task of section.tasks;track task.path){
-              <a [routerLink]="'/dashboard/trabajador/'+task.path"><i [class]="'pi pi-'+task.icon" aria-hidden="true"></i><span>{{task.label}}</span><i class="pi pi-angle-right" aria-hidden="true"></i></a>
-            }</div>
+      @if (vm.user()?.role === 'TRABAJADOR') {
+        @for (section of sections; track section.title) {
+          <section class="task-section">
+            <h2>{{ section.title }}</h2>
+            <div class="task-list">
+              @for (task of section.tasks; track task.path) {
+                <a [routerLink]="'/dashboard/trabajador/' + task.path"
+                  ><i [class]="'pi pi-' + task.icon" aria-hidden="true"></i
+                  ><span>{{ task.label }}</span
+                  ><i class="pi pi-angle-right" aria-hidden="true"></i
+                ></a>
+              }
+            </div>
           </section>
         }
       }
-      @if(vm.user()?.role==='ADMIN'){<nav aria-label="Gestión institucional" class="task-list"><a routerLink="/dashboard/reportes">Reportes operativos</a><a routerLink="/dashboard/admin/catalogo-factores">Configurar factores psicosociales</a><a routerLink="/dashboard/administracion/auditoria">Auditoría administrativa</a></nav>}
+      @if (vm.user()?.role === 'ADMIN') {
+        <nav aria-label="Gestión institucional" class="task-list">
+          <a routerLink="/dashboard/reportes">Reportes operativos</a
+          ><a routerLink="/dashboard/admin/catalogo-factores">Configurar factores psicosociales</a
+          ><a routerLink="/dashboard/administracion/auditoria">Auditoría administrativa</a>
+        </nav>
+      }
     </div>
-    <app-indicadores class="metrics-aside"/>
+    <app-indicadores class="metrics-aside" />
   </div>
 </div>

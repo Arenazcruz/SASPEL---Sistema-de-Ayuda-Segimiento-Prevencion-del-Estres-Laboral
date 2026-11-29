@@ -1,0 +1,12 @@
+{
+  "name": "saspel-ui-verificacion",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Herramientas exclusivas de verificaci\u00f3n visual de SASPEL",
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@playwright/mcp": "0.0.86",
+    "axe-core": "4.14.1",
+    "playwright": "1.62.1"
+  }
+}

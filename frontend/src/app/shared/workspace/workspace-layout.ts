@@ -51,8 +51,8 @@ export class WorkspaceLayout {
         .toUpperCase() || 'S',
   );
   readonly accountItems = [
-    {label:'Ver mi perfil',icon:'pi pi-user',routerLink:'/dashboard/perfil'},
-    {label:'Cerrar sesión',icon:'pi pi-sign-out',command:()=>this.auth.logout()}
+    { label: 'Ver mi perfil', icon: 'pi pi-user', routerLink: '/dashboard/perfil' },
+    { label: 'Cerrar sesión', icon: 'pi pi-sign-out', command: () => this.auth.logout() },
   ];
   readonly collapsed = signal(false);
   readonly mobileOpen = signal(false);

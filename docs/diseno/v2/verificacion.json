@@ -1,0 +1,168 @@
+{
+  "base": "dd94fa8",
+  "navegador": "Microsoft Edge (Chromium)",
+  "anchos_px": [
+    1920,
+    1440,
+    1280,
+    768,
+    390
+  ],
+  "navegaciones_validas": 375,
+  "evaluaciones_axe_wcag_a_aa": 150,
+  "incidencias": [],
+  "rutas_por_rol": {
+    "Superadministrador": [
+      "portada",
+      "login",
+      "inicio",
+      "perfil",
+      "notificaciones",
+      "superadmin-personas",
+      "superadmin-personas-nuevo",
+      "superadmin-personas-trabajador-id",
+      "superadmin-personas-trabajador-id-editar",
+      "superadmin-personas-trabajador-id-password",
+      "superadmin-personas-asignaciones-profesionales",
+      "superadmin-institucion-areas",
+      "superadmin-institucion-cargos",
+      "superadmin-institucion-areas-area-id-cargos",
+      "superadmin-institucion-factores",
+      "superadmin-evaluaciones-instrumentos",
+      "superadmin-evaluaciones-preguntas",
+      "superadmin-evaluaciones-escalas",
+      "superadmin-evaluaciones-rangos",
+      "reportes",
+      "administracion-auditoria",
+      "administracion-politicas",
+      "administracion-trabajadores-trabajador-id-instrumentos"
+    ],
+    "Administrador": [
+      "inicio",
+      "perfil",
+      "notificaciones",
+      "admin-personas",
+      "admin-personas-nuevo",
+      "admin-personas-trabajador-id",
+      "admin-personas-trabajador-id-editar",
+      "admin-personas-trabajador-id-password",
+      "admin-personas-asignaciones-profesionales",
+      "admin-institucion-areas",
+      "admin-institucion-cargos",
+      "admin-institucion-areas-area-id-cargos",
+      "admin-institucion-factores",
+      "admin-evaluaciones-instrumentos",
+      "admin-evaluaciones-preguntas",
+      "admin-evaluaciones-escalas",
+      "admin-evaluaciones-rangos",
+      "reportes",
+      "administracion-auditoria",
+      "admin-catalogo-factores"
+    ],
+    "Psicólogo": [
+      "inicio",
+      "perfil",
+      "notificaciones",
+      "psicologo-trabajadores",
+      "psicologo-trabajadores-trabajador-id-resultados",
+      "psicologo-trabajadores-trabajador-id-seguimiento",
+      "psicologo-trabajadores-trabajador-id-evolucion",
+      "psicologo-trabajadores-trabajador-id-animo",
+      "psicologo-trabajadores-trabajador-id-factores",
+      "psicologo-trabajadores-trabajador-id-instrumentos",
+      "psicologo-resultados-resultado-id",
+      "psicologo-seguimientos-seguimiento-id-recomendaciones",
+      "psicologo-citas",
+      "reportes"
+    ],
+    "Trabajador": [
+      "inicio",
+      "perfil",
+      "notificaciones",
+      "trabajador-resultados",
+      "trabajador-resultados-resultado-id",
+      "trabajador-animo",
+      "trabajador-factores",
+      "trabajador-evolucion",
+      "trabajador-citas",
+      "trabajador-instrumentos",
+      "trabajador-recomendaciones",
+      "trabajador-evaluacion-asignacion-id"
+    ],
+    "Nuevo trabajador": [
+      "password",
+      "politicas",
+      "inicio",
+      "perfil",
+      "notificaciones",
+      "evaluacion"
+    ]
+  },
+  "interacciones": [
+    {
+      "alias": "Superadministrador",
+      "nombre": "navegación persistente",
+      "ok": true
+    },
+    {
+      "alias": "Superadministrador",
+      "nombre": "carga, error y reintento",
+      "ok": true
+    },
+    {
+      "alias": "Superadministrador",
+      "nombre": "filtros, teclado y diálogo",
+      "ok": true
+    },
+    {
+      "alias": "Administrador",
+      "nombre": "navegación persistente",
+      "ok": true
+    },
+    {
+      "alias": "Psicólogo",
+      "nombre": "navegación persistente",
+      "ok": true
+    },
+    {
+      "alias": "Trabajador",
+      "nombre": "navegación persistente",
+      "ok": true
+    },
+    {
+      "alias": "Nuevo trabajador",
+      "nombre": "navegación persistente",
+      "ok": true
+    }
+  ],
+  "paneles_verificados_en_playwright_mcp": [
+    {
+      "rol": "superadmin",
+      "titulo": true
+    },
+    {
+      "rol": "admin",
+      "titulo": true
+    },
+    {
+      "rol": "psicologo",
+      "titulo": true
+    },
+    {
+      "rol": "trabajador",
+      "titulo": true
+    },
+    {
+      "rol": "nuevo-trabajador",
+      "titulo": true
+    }
+  ],
+  "pruebas_existentes": {
+    "angular": 223,
+    "django_incluye_e2e": 445
+  },
+  "compilacion_produccion": {
+    "total_inicial_kb": 487.41,
+    "transferencia_inicial_estimada_kb": 125.89
+  }
+}

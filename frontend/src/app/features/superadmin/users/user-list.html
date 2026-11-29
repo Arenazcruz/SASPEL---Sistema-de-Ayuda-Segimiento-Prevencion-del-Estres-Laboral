@@ -19,13 +19,63 @@
 </nav>
 <form class="sa-panel sa-filters" [formGroup]="vm.filters" (ngSubmit)="vm.search()">
   <label
-    >Buscar<input pInputText formControlName="search" placeholder="Nombre, correo o código" maxlength="200"
+    >Buscar<input
+      pInputText
+      formControlName="search"
+      placeholder="Nombre, correo o código"
+      maxlength="200"
   /></label>
-  <div class="filter-field"><label id="people-role-label" for="people-role">Rol</label><p-select inputId="people-role" ariaLabelledBy="people-role-label" formControlName="role" [options]="roleOptions" optionLabel="label" optionValue="value"/></div>
-  <div class="filter-field"><label id="people-active-label" for="people-active">Estado</label><p-select inputId="people-active" ariaLabelledBy="people-active-label" formControlName="active" [options]="activeOptions" optionLabel="label" optionValue="value"/></div>
-  <div class="filter-field"><label id="people-area-label" for="people-area">Área</label><p-select inputId="people-area" ariaLabelledBy="people-area-label" formControlName="area" [options]="areaOptions()" optionLabel="label" optionValue="value" [filter]="true" ariaFilterLabel="Buscar área"/></div>
-  <div class="filter-field"><label id="people-cargo-label" for="people-cargo">Cargo</label><p-select inputId="people-cargo" ariaLabelledBy="people-cargo-label" formControlName="cargo" [options]="cargoOptions()" optionLabel="label" optionValue="value" [filter]="true" ariaFilterLabel="Buscar cargo"/></div>
-  <button pButton class="button button-small" type="submit" [disabled]="vm.loading()">Buscar</button>
+  <div class="filter-field">
+    <label id="people-role-label" for="people-role">Rol</label
+    ><p-select
+      inputId="people-role"
+      ariaLabelledBy="people-role-label"
+      formControlName="role"
+      [options]="roleOptions"
+      optionLabel="label"
+      optionValue="value"
+    />
+  </div>
+  <div class="filter-field">
+    <label id="people-active-label" for="people-active">Estado</label
+    ><p-select
+      inputId="people-active"
+      ariaLabelledBy="people-active-label"
+      formControlName="active"
+      [options]="activeOptions"
+      optionLabel="label"
+      optionValue="value"
+    />
+  </div>
+  <div class="filter-field">
+    <label id="people-area-label" for="people-area">Área</label
+    ><p-select
+      inputId="people-area"
+      ariaLabelledBy="people-area-label"
+      formControlName="area"
+      [options]="areaOptions()"
+      optionLabel="label"
+      optionValue="value"
+      [filter]="true"
+      ariaFilterLabel="Buscar área"
+    />
+  </div>
+  <div class="filter-field">
+    <label id="people-cargo-label" for="people-cargo">Cargo</label
+    ><p-select
+      inputId="people-cargo"
+      ariaLabelledBy="people-cargo-label"
+      formControlName="cargo"
+      [options]="cargoOptions()"
+      optionLabel="label"
+      optionValue="value"
+      [filter]="true"
+      ariaFilterLabel="Buscar cargo"
+    />
+  </div>
+  <button pButton class="button button-small" type="submit" [disabled]="vm.loading()">
+    Buscar
+  </button>
 </form>
 @if (vm.error()) {
   <div class="sa-error" role="alert">
@@ -41,7 +91,9 @@
 @if (vm.page(); as page) {
   <section class="sa-panel" [attr.aria-busy]="vm.loading()">
     <div class="sa-table-wrap" role="region" tabindex="0" aria-label="Usuarios encontrados">
-      <p-table [value]="page.results || []"><ng-template #header><tr>
+      <p-table [value]="page.results || []"
+        ><ng-template #header
+          ><tr>
             <th scope="col">Código</th>
             <th scope="col">Nombre</th>
             <th scope="col">Correo</th>
@@ -51,45 +103,63 @@
             <th scope="col">Estado</th>
             <th scope="col">Último acceso</th>
             <th scope="col">Acciones</th>
-          </tr></ng-template>
-<ng-template #body let-user><tr>
-              <td>{{ user.codigo_empleado || '—' }}</td>
-              <td>{{ user.nombre_completo || 'Sin nombre' }}</td>
-              <td>{{ user.email }}</td>
-              <td><app-role-badge [role]="user.role" /></td>
-              <td>{{ user.area?.nombre || '—' }}</td>
-              <td>{{ user.cargo?.nombre || '—' }}</td>
-              <td>
-                <span class="sa-badge" [class.inactive]="!user.is_active">{{
-                  user.is_active ? 'Activo' : 'Inactivo'
-                }}</span>
-              </td>
-              <td>
-                {{ user.last_login ? (user.last_login | date: 'dd/MM/yyyy HH:mm') : 'Nunca' }}
-              </td>
-              <td>
-                <div class="sa-row-actions">
-                  <a [routerLink]="[base, user.id]" queryParamsHandling="preserve">Ver</a
-                  ><a [routerLink]="[base, user.id, 'editar']" queryParamsHandling="preserve"
-                    >Editar</a
-                  ><a [routerLink]="[base, user.id, 'password']" queryParamsHandling="preserve"
-                    >Restablecer contraseña</a
-                  ><button
-                    (click)="vm.toggle(user)"
-                    [disabled]="vm.busy() || (user.id === vm.currentUser()?.id && user.is_active)"
-                  >
-                    {{ user.is_active ? 'Desactivar' : 'Reactivar' }}
-                  </button>
-                </div>
-              </td>
-            </tr></ng-template>
-<ng-template #emptymessage><tr>
-              <td colspan="9">No se encontraron personas con estos filtros.</td>
-            </tr></ng-template></p-table>
+          </tr></ng-template
+        >
+        <ng-template #body let-user
+          ><tr>
+            <td>{{ user.codigo_empleado || '—' }}</td>
+            <td>{{ user.nombre_completo || 'Sin nombre' }}</td>
+            <td>{{ user.email }}</td>
+            <td><app-role-badge [role]="user.role" /></td>
+            <td>{{ user.area?.nombre || '—' }}</td>
+            <td>{{ user.cargo?.nombre || '—' }}</td>
+            <td>
+              <span class="sa-badge" [class.inactive]="!user.is_active">{{
+                user.is_active ? 'Activo' : 'Inactivo'
+              }}</span>
+            </td>
+            <td>
+              {{ user.last_login ? (user.last_login | date: 'dd/MM/yyyy HH:mm') : 'Nunca' }}
+            </td>
+            <td>
+              <div class="sa-row-actions">
+                <a [routerLink]="[base, user.id]" queryParamsHandling="preserve">Ver</a
+                ><a [routerLink]="[base, user.id, 'editar']" queryParamsHandling="preserve"
+                  >Editar</a
+                ><a [routerLink]="[base, user.id, 'password']" queryParamsHandling="preserve"
+                  >Restablecer contraseña</a
+                ><button
+                  (click)="vm.toggle(user)"
+                  [disabled]="vm.busy() || (user.id === vm.currentUser()?.id && user.is_active)"
+                >
+                  {{ user.is_active ? 'Desactivar' : 'Reactivar' }}
+                </button>
+              </div>
+            </td>
+          </tr></ng-template
+        >
+        <ng-template #emptymessage
+          ><tr>
+            <td colspan="9">No se encontraron personas con estos filtros.</td>
+          </tr></ng-template
+        ></p-table
+      >
     </div>
-    <app-paginacion noun="usuarios" [page]="page.page" [size]="page.page_size" [total]="page.count" [busy]="vm.loading()" (changePage)="vm.search($event)"/>
+    <app-paginacion
+      noun="usuarios"
+      [page]="page.page"
+      [size]="page.page_size"
+      [total]="page.count"
+      [busy]="vm.loading()"
+      (changePage)="vm.search($event)"
+    />
   </section>
 }
-<app-dialogo-registro [open]="dialogOpen()" [busy]="dialogBusy()" title="Gestión de usuario" (dismissed)="closeDialog()">
-  <router-outlet (activate)="onActivate($event)" (deactivate)="onDeactivate()"/>
+<app-dialogo-registro
+  [open]="dialogOpen()"
+  [busy]="dialogBusy()"
+  title="Gestión de usuario"
+  (dismissed)="closeDialog()"
+>
+  <router-outlet (activate)="onActivate($event)" (deactivate)="onDeactivate()" />
 </app-dialogo-registro>

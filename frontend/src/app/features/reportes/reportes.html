@@ -1,33 +1,168 @@
 <div class="page-body wrap module-page">
-  <app-encabezado-modulo icono="evolucion"><a routerLink="/dashboard">Volver a mi panel</a><h1>Reportes operativos</h1></app-encabezado-modulo>
+  <app-encabezado-modulo icono="evolucion"
+    ><a routerLink="/dashboard">Volver a mi panel</a>
+    <h1>Reportes operativos</h1></app-encabezado-modulo
+  >
   <form class="filter-bar" (ngSubmit)="vm.buscar()">
-    <div class="filter-field"><label id="report-type-label" for="report-type">Reporte</label><p-select ariaLabelledBy="report-type-label" inputId="report-type" name="tipo" [(ngModel)]="vm.tipo" [options]="types" optionLabel="label" optionValue="value" (onChange)="vm.cambiar()"/></div>
-    <div class="filter-field"><label for="report-from">Desde</label><p-datepicker inputId="report-from" name="desde" [(ngModel)]="vm.desde" dataType="string" dateFormat="yy-mm-dd" [showIcon]="true" iconDisplay="input" [showButtonBar]="true"/></div>
-    <div class="filter-field"><label for="report-to">Hasta</label><p-datepicker inputId="report-to" name="hasta" [(ngModel)]="vm.hasta" dataType="string" dateFormat="yy-mm-dd" [showIcon]="true" iconDisplay="input" [showButtonBar]="true"/></div>
-    @if(vm.tipo==='usuarios'||vm.tipo==='instrumentos'||vm.tipo==='citas'){
-      <div class="filter-field"><label id="report-status-label" for="report-status">Estado</label><p-select ariaLabelledBy="report-status-label" inputId="report-status" name="estado" [(ngModel)]="vm.estado" [options]="vm.tipo==='citas'?appointmentStates:states" optionLabel="label" optionValue="value"/></div>
+    <div class="filter-field">
+      <label id="report-type-label" for="report-type">Reporte</label
+      ><p-select
+        ariaLabelledBy="report-type-label"
+        inputId="report-type"
+        name="tipo"
+        [(ngModel)]="vm.tipo"
+        [options]="types"
+        optionLabel="label"
+        optionValue="value"
+        (onChange)="vm.cambiar()"
+      />
+    </div>
+    <div class="filter-field">
+      <label for="report-from">Desde</label
+      ><p-datepicker
+        inputId="report-from"
+        name="desde"
+        [(ngModel)]="vm.desde"
+        dataType="string"
+        dateFormat="yy-mm-dd"
+        [showIcon]="true"
+        iconDisplay="input"
+        [showButtonBar]="true"
+      />
+    </div>
+    <div class="filter-field">
+      <label for="report-to">Hasta</label
+      ><p-datepicker
+        inputId="report-to"
+        name="hasta"
+        [(ngModel)]="vm.hasta"
+        dataType="string"
+        dateFormat="yy-mm-dd"
+        [showIcon]="true"
+        iconDisplay="input"
+        [showButtonBar]="true"
+      />
+    </div>
+    @if (vm.tipo === 'usuarios' || vm.tipo === 'instrumentos' || vm.tipo === 'citas') {
+      <div class="filter-field">
+        <label id="report-status-label" for="report-status">Estado</label
+        ><p-select
+          ariaLabelledBy="report-status-label"
+          inputId="report-status"
+          name="estado"
+          [(ngModel)]="vm.estado"
+          [options]="vm.tipo === 'citas' ? appointmentStates : states"
+          optionLabel="label"
+          optionValue="value"
+        />
+      </div>
     }
-    @if(vm.tipo==='seguimiento'&&vm.auth.user()?.role==='PSICOLOGO'){<label>Estado registrado<input pInputText name="estado" maxlength="100" [(ngModel)]="vm.estado"></label>}
-    @if(vm.catalogos();as catalogos){
-      @if(vm.tipo==='instrumentos'){
-        <div class="filter-field"><label id="report-instrument-label" for="report-instrument">Instrumento</label><p-select ariaLabelledBy="report-instrument-label" inputId="report-instrument" name="instrumento" [(ngModel)]="vm.instrumento" [options]="catalogos.instrumentos" optionLabel="nombre" optionValue="id" placeholder="Todos" [filter]="true" filterBy="nombre,version" ariaFilterLabel="Buscar instrumento" [showClear]="true"><ng-template #item let-i>{{i.nombre}} · {{i.version}}</ng-template><ng-template #selectedItem let-i>{{i.nombre}} · {{i.version}}</ng-template></p-select></div>
-      }@else{
-        <div class="filter-field"><label id="report-area-label" for="report-area">Área</label><p-select ariaLabelledBy="report-area-label" inputId="report-area" name="area" [(ngModel)]="vm.area" [options]="catalogos.areas" optionLabel="nombre" optionValue="id" placeholder="Todas" [filter]="true" ariaFilterLabel="Buscar área" [showClear]="true"/></div>
+    @if (vm.tipo === 'seguimiento' && vm.auth.user()?.role === 'PSICOLOGO') {
+      <label
+        >Estado registrado<input pInputText name="estado" maxlength="100" [(ngModel)]="vm.estado"
+      /></label>
+    }
+    @if (vm.catalogos(); as catalogos) {
+      @if (vm.tipo === 'instrumentos') {
+        <div class="filter-field">
+          <label id="report-instrument-label" for="report-instrument">Instrumento</label
+          ><p-select
+            ariaLabelledBy="report-instrument-label"
+            inputId="report-instrument"
+            name="instrumento"
+            [(ngModel)]="vm.instrumento"
+            [options]="catalogos.instrumentos"
+            optionLabel="nombre"
+            optionValue="id"
+            placeholder="Todos"
+            [filter]="true"
+            filterBy="nombre,version"
+            ariaFilterLabel="Buscar instrumento"
+            [showClear]="true"
+            ><ng-template #item let-i>{{ i.nombre }} · {{ i.version }}</ng-template
+            ><ng-template #selectedItem let-i
+              >{{ i.nombre }} · {{ i.version }}</ng-template
+            ></p-select
+          >
+        </div>
+      } @else {
+        <div class="filter-field">
+          <label id="report-area-label" for="report-area">Área</label
+          ><p-select
+            ariaLabelledBy="report-area-label"
+            inputId="report-area"
+            name="area"
+            [(ngModel)]="vm.area"
+            [options]="catalogos.areas"
+            optionLabel="nombre"
+            optionValue="id"
+            placeholder="Todas"
+            [filter]="true"
+            ariaFilterLabel="Buscar área"
+            [showClear]="true"
+          />
+        </div>
       }
     }
     <button pButton class="button" type="submit" [disabled]="vm.loading()">Consultar</button>
   </form>
-  <p class="filter-help">El intervalo corresponde al alta de usuarios o instrumentos, al inicio de la cita o al registro de seguimiento.</p>
-  @if(vm.loading()){<app-carga>Consultando reporte…</app-carga>}
-  @if(vm.error()){<p-message severity="error">{{vm.error()}}</p-message>}
-  @if(vm.datos();as d){
-    @if(d.agregado){<p class="notice">Reporte agregado institucional. No contiene información psicológica individual.</p>}
-    <div class="results-tools"><p>{{d.total}} filas encontradas.</p><button pButton class="button button-outline" type="button" (click)="vm.exportar()" [disabled]="vm.exporting()">Exportar CSV</button></div>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Resultados del reporte">
-      <p-table [value]="d.filas"><ng-template #header><tr>@for(c of d.columnas;track $index){<th scope="col">{{c}}</th>}</tr></ng-template>
-      <ng-template #body let-row><tr>@for(c of row;track $index){<td>{{c===null?'—':c}}</td>}</tr></ng-template>
-      <ng-template #emptymessage><tr><td [attr.colspan]="d.columnas.length">No hay registros para estos filtros.</td></tr></ng-template></p-table>
+  <p class="filter-help">
+    El intervalo corresponde al alta de usuarios o instrumentos, al inicio de la cita o al registro
+    de seguimiento.
+  </p>
+  @if (vm.loading()) {
+    <app-carga>Consultando reporte…</app-carga>
+  }
+  @if (vm.error()) {
+    <p-message severity="error">{{ vm.error() }}</p-message>
+  }
+  @if (vm.datos(); as d) {
+    @if (d.agregado) {
+      <p class="notice">
+        Reporte agregado institucional. No contiene información psicológica individual.
+      </p>
+    }
+    <div class="results-tools">
+      <p>{{ d.total }} filas encontradas.</p>
+      <button
+        pButton
+        class="button button-outline"
+        type="button"
+        (click)="vm.exportar()"
+        [disabled]="vm.exporting()"
+      >
+        Exportar CSV
+      </button>
     </div>
-    <app-paginacion [page]="d.pagina" [size]="d.por_pagina" [total]="d.total" [busy]="vm.loading()" (changePage)="vm.mover($event-d.pagina)"/>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Resultados del reporte">
+      <p-table [value]="d.filas"
+        ><ng-template #header
+          ><tr>
+            @for (c of d.columnas; track $index) {
+              <th scope="col">{{ c }}</th>
+            }
+          </tr></ng-template
+        >
+        <ng-template #body let-row
+          ><tr>
+            @for (c of row; track $index) {
+              <td>{{ c === null ? '—' : c }}</td>
+            }
+          </tr></ng-template
+        >
+        <ng-template #emptymessage
+          ><tr>
+            <td [attr.colspan]="d.columnas.length">No hay registros para estos filtros.</td>
+          </tr></ng-template
+        ></p-table
+      >
+    </div>
+    <app-paginacion
+      [page]="d.pagina"
+      [size]="d.por_pagina"
+      [total]="d.total"
+      [busy]="vm.loading()"
+      (changePage)="vm.mover($event - d.pagina)"
+    />
   }
 </div>

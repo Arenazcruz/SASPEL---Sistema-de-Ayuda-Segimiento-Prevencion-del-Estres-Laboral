@@ -40,11 +40,6 @@
   font-size: 14px;
   margin-top: 26px;
 }
-.story-footer {
-  font-size: 10px;
-  letter-spacing: 2px;
-  z-index: 1;
-}
 .login-content {
   background: var(--surface);
   padding: 50px 12% 30px;
@@ -144,8 +139,7 @@
     padding: 24px;
     min-height: 120px;
   }
-  .story-copy,
-  .story-footer {
+  .story-copy {
     display: none;
   }
   .login-content {

@@ -15,10 +15,18 @@
     </div>
     <ol>
       <li [attr.aria-current]="passwordStep() ? 'step' : null" [class.done]="!passwordStep()">
-        <span aria-hidden="true">@if (passwordStep()) {1} @else {<i class="pi pi-check"></i>}</span>
+        <span aria-hidden="true">
+          @if (passwordStep()) {
+            1
+          } @else {
+            <i class="pi pi-check"></i>
+          }
+        </span>
         Contraseña personal
       </li>
-      <li [attr.aria-current]="passwordStep() ? null : 'step'"><span aria-hidden="true">2</span>Políticas institucionales</li>
+      <li [attr.aria-current]="passwordStep() ? null : 'step'">
+        <span aria-hidden="true">2</span>Políticas institucionales
+      </li>
     </ol>
   </aside>
   <div class="step-content"><router-outlet /></div>

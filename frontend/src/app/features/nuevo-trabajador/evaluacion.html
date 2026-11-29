@@ -1,15 +1,16 @@
 <div class="page-body wrap" [attr.aria-busy]="vm.bloqueado()">
-<div class="evaluation-return">
-  <button pButton
-    class="button button-outline"
-    type="button"
-    [disabled]="vm.bloqueado()"
-    (click)="vm.volver()"
-  >
-    <i class="pi pi-arrow-left" aria-hidden="true"></i>Volver al dashboard
-  </button>
-</div>
-  <p class="eyebrow">{{vm.inicial ? 'MI EVALUACIÓN INICIAL' : 'MI EVALUACIÓN ASIGNADA'}}</p>
+  <div class="evaluation-return">
+    <button
+      pButton
+      class="button button-outline"
+      type="button"
+      [disabled]="vm.bloqueado()"
+      (click)="vm.volver()"
+    >
+      <i class="pi pi-arrow-left" aria-hidden="true"></i>Volver al dashboard
+    </button>
+  </div>
+  <p class="eyebrow">{{ vm.inicial ? 'MI EVALUACIÓN INICIAL' : 'MI EVALUACIÓN ASIGNADA' }}</p>
   @if (vm.loading()) {
     <app-carga>Cargando evaluación…</app-carga>
   }
@@ -17,12 +18,16 @@
     <p class="error" role="alert">{{ vm.error() }}</p>
   }
   @if (vm.sesionInvalida()) {
-    <button pButton class="button" type="button" (click)="vm.iniciarSesion()">Ir a iniciar sesión</button>
+    <button pButton class="button" type="button" (click)="vm.iniciarSesion()">
+      Ir a iniciar sesión
+    </button>
   }
   <p role="status" aria-live="polite">{{ vm.procesando() }}</p>
   @if (vm.resultado(); as resultado) {
     <section class="instructions" aria-labelledby="result-title">
-      <h1 id="result-title">{{vm.inicial ? 'Evaluación inicial completada' : 'Evaluación completada'}}</h1>
+      <h1 id="result-title">
+        {{ vm.inicial ? 'Evaluación inicial completada' : 'Evaluación completada' }}
+      </h1>
       <p>{{ resultado.nombre }} · Versión {{ resultado.version }}</p>
       @if (resultado.fecha_calculo) {
         <p>Fecha: {{ resultado.fecha_calculo | date: 'dd/MM/yyyy HH:mm' }}</p>
@@ -40,7 +45,8 @@
       }
       <p class="note">Este resultado es orientativo. SASPEL no sustituye un diagnóstico clínico.</p>
       <p role="status">{{ vm.seguimiento() }}</p>
-      <button pButton
+      <button
+        pButton
         class="button"
         type="button"
         [disabled]="vm.bloqueado() || vm.sesionInvalida()"
@@ -64,9 +70,21 @@
       @if (vm.completada()) {
         <p role="status">Evaluación completada. Tus respuestas son de solo lectura.</p>
       } @else if (!vm.configurada()) {
-        <p role="status">{{vm.inicial ? 'La evaluación inicial todavía está siendo configurada.' : 'La evaluación todavía está siendo configurada.'}}</p>
+        <p role="status">
+          {{
+            vm.inicial
+              ? 'La evaluación inicial todavía está siendo configurada.'
+              : 'La evaluación todavía está siendo configurada.'
+          }}
+        </p>
       } @else if (vm.puedeIniciar()) {
-        <button pButton class="button" type="button" [disabled]="vm.bloqueado()" (click)="vm.iniciar()">
+        <button
+          pButton
+          class="button"
+          type="button"
+          [disabled]="vm.bloqueado()"
+          (click)="vm.iniciar()"
+        >
           {{ vm.operacion() === 'iniciando' ? 'Iniciando…' : 'Comenzar evaluación' }}
         </button>
       } @else if (!vm.editable()) {
@@ -74,8 +92,18 @@
       }
       @if (detalle.aplicacion_id) {
         <section class="progress" aria-label="Progreso de respuestas">
-          <span id="progress-label">{{ vm.respondidas() }} de {{ vm.total() }} preguntas respondidas</span>
-          <p-progressbar [value]="vm.porcentaje()" [showValue]="false" aria-labelledby="progress-label" [attr.aria-level]="null" />
+          <span id="progress-label"
+            >{{ vm.respondidas() }} de {{ vm.total() }} preguntas respondidas</span
+          >
+          <div
+            role="progressbar"
+            aria-labelledby="progress-label"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            [attr.aria-valuenow]="vm.porcentaje()"
+          >
+            <p-progressbar aria-hidden="true" [value]="vm.porcentaje()" [showValue]="false" />
+          </div>
           <span>{{ vm.porcentaje() }} %</span>
           @if (vm.dirty()) {
             <small>Hay cambios sin guardar.</small>
@@ -94,7 +122,8 @@
           <p role="status" aria-live="polite">{{ vm.mensaje() }}</p>
           @if (vm.editable()) {
             <div class="actions">
-              <button pButton
+              <button
+                pButton
                 class="button button-outline"
                 type="button"
                 [disabled]="vm.bloqueado()"

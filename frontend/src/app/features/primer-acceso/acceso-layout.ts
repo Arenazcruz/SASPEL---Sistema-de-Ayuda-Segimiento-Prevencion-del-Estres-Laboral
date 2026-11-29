@@ -17,7 +17,7 @@ export class AccesoLayout {
   readonly passwordStep = toSignal(
     this.router.events.pipe(
       filter((event): event is NavigationEnd => event instanceof NavigationEnd),
-      map(event => event.urlAfterRedirects.split('?')[0].endsWith('/password')),
+      map((event) => event.urlAfterRedirects.split('?')[0].endsWith('/password')),
     ),
     { initialValue: this.router.url.split('?')[0].endsWith('/password') },
   );
