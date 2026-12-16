@@ -1,0 +1,4049 @@
+{
+  "tests_run": 404,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 1,
+  "expected_failures": 0,
+  "unexpected_successes": 0,
+  "failed_test_ids": [],
+  "routes": [
+    {
+      "route": "/admin/",
+      "methods": [],
+      "view": "django.contrib.admin.sites.index"
+    },
+    {
+      "route": "/admin/login/",
+      "methods": [],
+      "view": "django.contrib.admin.sites.login"
+    },
+    {
+      "route": "/admin/logout/",
+      "methods": [],
+      "view": "django.contrib.admin.sites.logout"
+    },
+    {
+      "route": "/admin/password_change/",
+      "methods": [],
+      "view": "django.contrib.admin.sites.password_change"
+    },
+    {
+      "route": "/admin/password_change/done/",
+      "methods": [],
+      "view": "django.contrib.admin.sites.password_change_done"
+    },
+    {
+      "route": "/admin/autocomplete/",
+      "methods": [],
+      "view": "django.contrib.admin.sites.autocomplete_view"
+    },
+    {
+      "route": "/admin/jsi18n/",
+      "methods": [],
+      "view": "django.contrib.admin.sites.i18n_javascript"
+    },
+    {
+      "route": "/admin/r/<path:content_type_id>/<path:object_id>/",
+      "methods": [],
+      "view": "django.contrib.contenttypes.views.shortcut"
+    },
+    {
+      "route": "/admin/auth/group/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/auth/group/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/auth/group/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/auth/group/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/auth/group/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/auth/group/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/areacargo/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/areacargo/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/areacargo/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/areacargo/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/areacargo/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/areacargo/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/areainstitucional/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/areainstitucional/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/areainstitucional/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/areainstitucional/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/areainstitucional/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/areainstitucional/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/cargoinstitucional/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/cargoinstitucional/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/cargoinstitucional/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/cargoinstitucional/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/cargoinstitucional/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/cargoinstitucional/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/perfilusuario/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/perfilusuario/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/perfilusuario/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/perfilusuario/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/perfilusuario/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/perfilusuario/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/asignacionprofesional/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/asignacionprofesional/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/asignacionprofesional/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/asignacionprofesional/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/asignacionprofesional/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/asignacionprofesional/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/instrumentopsicologico/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/instrumentopsicologico/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/instrumentopsicologico/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/instrumentopsicologico/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/instrumentopsicologico/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/instrumentopsicologico/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/escalarespuesta/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/escalarespuesta/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/escalarespuesta/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/escalarespuesta/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/escalarespuesta/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/escalarespuesta/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/opcionrespuesta/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/opcionrespuesta/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/opcionrespuesta/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/opcionrespuesta/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/opcionrespuesta/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/opcionrespuesta/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/preguntainstrumento/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/preguntainstrumento/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/preguntainstrumento/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/preguntainstrumento/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/preguntainstrumento/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/preguntainstrumento/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/rangointerpretacion/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/rangointerpretacion/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/rangointerpretacion/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/rangointerpretacion/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/rangointerpretacion/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/rangointerpretacion/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/asignacioninstrumento/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/asignacioninstrumento/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/asignacioninstrumento/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/asignacioninstrumento/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/asignacioninstrumento/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/asignacioninstrumento/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/aplicacioninstrumento/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/aplicacioninstrumento/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/aplicacioninstrumento/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/aplicacioninstrumento/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/aplicacioninstrumento/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/aplicacioninstrumento/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/respuestapregunta/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/respuestapregunta/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/respuestapregunta/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/respuestapregunta/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/respuestapregunta/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/respuestapregunta/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/resultadoinstrumento/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/resultadoinstrumento/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/resultadoinstrumento/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/resultadoinstrumento/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/resultadoinstrumento/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/resultadoinstrumento/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/disponibilidadpsicologo/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/disponibilidadpsicologo/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/disponibilidadpsicologo/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/disponibilidadpsicologo/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/disponibilidadpsicologo/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/disponibilidadpsicologo/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/cita/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/cita/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/cita/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/cita/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/cita/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/cita/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/usuario/<id>/password/",
+      "methods": [],
+      "view": "django.contrib.auth.admin.user_change_password"
+    },
+    {
+      "route": "/admin/api/usuario/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/usuario/add/",
+      "methods": [],
+      "view": "django.contrib.auth.admin.add_view"
+    },
+    {
+      "route": "/admin/api/usuario/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/usuario/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/usuario/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/usuario/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/politicasistema/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/politicasistema/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/politicasistema/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/politicasistema/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/politicasistema/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/politicasistema/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/api/aceptacionpolitica/",
+      "methods": [],
+      "view": "django.contrib.admin.options.changelist_view"
+    },
+    {
+      "route": "/admin/api/aceptacionpolitica/add/",
+      "methods": [],
+      "view": "django.contrib.admin.options.add_view"
+    },
+    {
+      "route": "/admin/api/aceptacionpolitica/<path:object_id>/history/",
+      "methods": [],
+      "view": "django.contrib.admin.options.history_view"
+    },
+    {
+      "route": "/admin/api/aceptacionpolitica/<path:object_id>/delete/",
+      "methods": [],
+      "view": "django.contrib.admin.options.delete_view"
+    },
+    {
+      "route": "/admin/api/aceptacionpolitica/<path:object_id>/change/",
+      "methods": [],
+      "view": "django.contrib.admin.options.change_view"
+    },
+    {
+      "route": "/admin/api/aceptacionpolitica/<path:object_id>/",
+      "methods": [],
+      "view": "django.views.generic.base.view"
+    },
+    {
+      "route": "/admin/^(?P<app_label>auth|api)/$",
+      "methods": [],
+      "view": "django.contrib.admin.sites.app_index"
+    },
+    {
+      "route": "/admin/(?P<url>.*)$",
+      "methods": [],
+      "view": "django.contrib.admin.sites.catch_all_view"
+    },
+    {
+      "route": "/api/reportes/<str:tipo>/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.reportes.ReportesView"
+    },
+    {
+      "route": "/api/dashboard/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.dashboard.DashboardView"
+    },
+    {
+      "route": "/api/notificaciones/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.notificaciones.NotificacionesView"
+    },
+    {
+      "route": "/api/notificaciones/<uuid:notificacion_id>/leer/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.notificaciones.LeerNotificacionView"
+    },
+    {
+      "route": "/api/alertas/reglas/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.alertas.ReglasAlertaView"
+    },
+    {
+      "route": "/api/alertas/reglas/<uuid:regla_id>/desactivar/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.alertas.DesactivarReglaView"
+    },
+    {
+      "route": "/api/alertas/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.alertas.AlertasView"
+    },
+    {
+      "route": "/api/alertas/<uuid:alerta_id>/acciones/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.alertas.AccionAlertaView"
+    },
+    {
+      "route": "/api/trabajador/factores/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.factores.FactoresPropiosView"
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/factores/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.factores.FactoresProfesionalView"
+    },
+    {
+      "route": "/api/catalogos/factores/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.factores.TiposFactorView"
+    },
+    {
+      "route": "/api/catalogos/factores/<uuid:tipo_id>/",
+      "methods": [
+        "PUT"
+      ],
+      "view": "src.infrastructure.api.rest.views.factores.EditarTipoFactorView"
+    },
+    {
+      "route": "/api/trabajador/animo/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.estado_animo.AnimoPropioView"
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/animo/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.estado_animo.AnimoProfesionalView"
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/seguimiento/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.seguimiento.SeguimientoView"
+    },
+    {
+      "route": "/api/citas/<uuid:cita_id>/notas/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.notas_cita.NotasCitaView"
+    },
+    {
+      "route": "/api/citas/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.citas.CitasView"
+    },
+    {
+      "route": "/api/citas/contexto/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.citas.ContextoCitaView"
+    },
+    {
+      "route": "/api/citas/<uuid:cita_id>/<str:accion>/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.citas.AccionCitaView"
+    },
+    {
+      "route": "/api/psicologo/disponibilidad/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.citas.DisponibilidadView"
+    },
+    {
+      "route": "/api/psicologo/disponibilidad/<uuid:bloque_id>/desactivar/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.citas.DesactivarDisponibilidadView"
+    },
+    {
+      "route": "/api/trabajador/resultados/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.resultados.ResultadosPropiosView"
+    },
+    {
+      "route": "/api/trabajador/resultados/<uuid:resultado_id>/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.resultados.DetalleResultadoPropioView"
+    },
+    {
+      "route": "/api/psicologo/trabajadores/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.resultados.MisTrabajadoresView"
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/resultados/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.resultados.ResultadosTrabajadorView"
+    },
+    {
+      "route": "/api/psicologo/resultados/<uuid:resultado_id>/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.resultados.DetalleResultadoProfesionalView"
+    },
+    {
+      "route": "/api/trabajador/evaluacion-inicial/resultado/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.responder_evaluacion.ResultadoInicialView"
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.responder_evaluacion.EvaluacionView"
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/iniciar/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.responder_evaluacion.IniciarEvaluacionView"
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/respuestas/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.responder_evaluacion.GuardarEvaluacionView"
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/finalizar/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.responder_evaluacion.FinalizarEvaluacionView"
+    },
+    {
+      "route": "/api/nuevo-trabajador/dashboard/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.nuevo_trabajador.DashboardNuevoTrabajadorView"
+    },
+    {
+      "route": "/api/superadmin/instruments/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instruments.InstrumentsView"
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "view": "src.infrastructure.api.rest.views.instruments.InstrumentDetailView"
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/activate/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instruments.InstrumentStateView"
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/deactivate/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instruments.InstrumentStateView"
+    },
+    {
+      "route": "/api/superadmin/assignments/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.assignments.AssignmentsView"
+    },
+    {
+      "route": "/api/superadmin/assignments/unassigned-workers/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.assignments.UnassignedWorkersView"
+    },
+    {
+      "route": "/api/superadmin/assignments/psychologists/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.assignments.PsychologistLoadsView"
+    },
+    {
+      "route": "/api/superadmin/assignments/<uuid:assignment_id>/finish/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.assignments.FinishAssignmentView"
+    },
+    {
+      "route": "/api/superadmin/assignments/<uuid:assignment_id>/reassign/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.assignments.ReassignWorkerView"
+    },
+    {
+      "route": "/api/superadmin/dashboard/summary/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.superadmin.SummaryView"
+    },
+    {
+      "route": "/api/superadmin/users/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.superadmin.UsersView"
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "view": "src.infrastructure.api.rest.views.superadmin.UserDetailView"
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/activate/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.superadmin.UserActionView"
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/deactivate/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.superadmin.UserActionView"
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/reset-password/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.superadmin.UserActionView"
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/role/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.superadmin.UserActionView"
+    },
+    {
+      "route": "/api/superadmin/areas/",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ],
+      "view": "src.infrastructure.api.rest.views.superadmin.InstitutionView"
+    },
+    {
+      "route": "/api/superadmin/areas/<uuid:item_id>/",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ],
+      "view": "src.infrastructure.api.rest.views.superadmin.InstitutionView"
+    },
+    {
+      "route": "/api/superadmin/areas/<uuid:item_id>/activate/",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ],
+      "view": "src.infrastructure.api.rest.views.superadmin.InstitutionView"
+    },
+    {
+      "route": "/api/superadmin/areas/<uuid:item_id>/deactivate/",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ],
+      "view": "src.infrastructure.api.rest.views.superadmin.InstitutionView"
+    },
+    {
+      "route": "/api/superadmin/cargos/",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ],
+      "view": "src.infrastructure.api.rest.views.superadmin.InstitutionView"
+    },
+    {
+      "route": "/api/superadmin/cargos/<uuid:item_id>/",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ],
+      "view": "src.infrastructure.api.rest.views.superadmin.InstitutionView"
+    },
+    {
+      "route": "/api/superadmin/cargos/<uuid:item_id>/activate/",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ],
+      "view": "src.infrastructure.api.rest.views.superadmin.InstitutionView"
+    },
+    {
+      "route": "/api/superadmin/cargos/<uuid:item_id>/deactivate/",
+      "methods": [
+        "GET",
+        "POST",
+        "PATCH"
+      ],
+      "view": "src.infrastructure.api.rest.views.superadmin.InstitutionView"
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentListView"
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentDetailView"
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/activate/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentActionView"
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/deactivate/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentActionView"
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/move/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentActionView"
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentListView"
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentDetailView"
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/activate/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentActionView"
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/deactivate/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentActionView"
+    },
+    {
+      "route": "/api/superadmin/scales/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentListView"
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentDetailView"
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/activate/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentActionView"
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/deactivate/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentActionView"
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/",
+      "methods": [
+        "GET",
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentListView"
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/",
+      "methods": [
+        "GET",
+        "PATCH"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentDetailView"
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/activate/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentActionView"
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/deactivate/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentActionView"
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/move/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.instrument_content.ContentActionView"
+    },
+    {
+      "route": "/api/auth/primer-acceso/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.primer_acceso.EstadoPrimerAccesoView"
+    },
+    {
+      "route": "/api/auth/primer-acceso/password/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.primer_acceso.CambiarPasswordView"
+    },
+    {
+      "route": "/api/auth/primer-acceso/politicas/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.primer_acceso.PoliticasPendientesView"
+    },
+    {
+      "route": "/api/auth/primer-acceso/aceptar/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.primer_acceso.AceptarPoliticasView"
+    },
+    {
+      "route": "/api/auth/login/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.auth.LoginView"
+    },
+    {
+      "route": "/api/auth/me/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.auth.MeView"
+    },
+    {
+      "route": "/api/auth/refresh/",
+      "methods": [
+        "POST"
+      ],
+      "view": "src.infrastructure.api.rest.views.auth.RefreshView"
+    },
+    {
+      "route": "/api/",
+      "methods": [],
+      "view": "src.infrastructure.api.rest.views.prueba.prueba"
+    },
+    {
+      "route": "/api/health/",
+      "methods": [
+        "GET"
+      ],
+      "view": "src.infrastructure.api.rest.views.health.health"
+    }
+  ],
+  "http_observations": [
+    {
+      "route": "(sin resolver)",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 8
+    },
+    {
+      "route": "(sin resolver)",
+      "method": "OPTIONS",
+      "status": 200,
+      "authorization_header": false,
+      "requests": 3
+    },
+    {
+      "route": "/api/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/alertas/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 6
+    },
+    {
+      "route": "/api/alertas/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/alertas/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 6
+    },
+    {
+      "route": "/api/alertas/<uuid:alerta_id>/acciones/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/alertas/<uuid:alerta_id>/acciones/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/alertas/<uuid:alerta_id>/acciones/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/alertas/reglas/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/alertas/reglas/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/alertas/reglas/",
+      "method": "PATCH",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/alertas/reglas/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/alertas/reglas/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/alertas/reglas/<uuid:regla_id>/desactivar/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/auth/login/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": false,
+      "requests": 51
+    },
+    {
+      "route": "/api/auth/login/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/auth/login/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": false,
+      "requests": 2
+    },
+    {
+      "route": "/api/auth/login/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 69
+    },
+    {
+      "route": "/api/auth/login/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": false,
+      "requests": 4
+    },
+    {
+      "route": "/api/auth/login/",
+      "method": "POST",
+      "status": 429,
+      "authorization_header": false,
+      "requests": 8
+    },
+    {
+      "route": "/api/auth/me/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 8
+    },
+    {
+      "route": "/api/auth/me/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/auth/me/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": true,
+      "requests": 9
+    },
+    {
+      "route": "/api/auth/primer-acceso/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/auth/primer-acceso/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/auth/primer-acceso/aceptar/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 8
+    },
+    {
+      "route": "/api/auth/primer-acceso/aceptar/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 6
+    },
+    {
+      "route": "/api/auth/primer-acceso/aceptar/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/auth/primer-acceso/password/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 9
+    },
+    {
+      "route": "/api/auth/primer-acceso/password/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/auth/primer-acceso/password/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/auth/primer-acceso/politicas/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/auth/primer-acceso/politicas/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/auth/refresh/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": false,
+      "requests": 3
+    },
+    {
+      "route": "/api/auth/refresh/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 6
+    },
+    {
+      "route": "/api/auth/refresh/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": true,
+      "requests": 6
+    },
+    {
+      "route": "/api/catalogos/factores/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/catalogos/factores/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/catalogos/factores/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/catalogos/factores/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/catalogos/factores/<uuid:tipo_id>/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/catalogos/factores/<uuid:tipo_id>/",
+      "method": "PUT",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/catalogos/factores/<uuid:tipo_id>/",
+      "method": "PUT",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/citas/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/citas/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 8
+    },
+    {
+      "route": "/api/citas/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 2
+    },
+    {
+      "route": "/api/citas/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/citas/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/citas/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 10
+    },
+    {
+      "route": "/api/citas/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 7
+    },
+    {
+      "route": "/api/citas/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/citas/<uuid:cita_id>/<str:accion>/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 10
+    },
+    {
+      "route": "/api/citas/<uuid:cita_id>/<str:accion>/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 6
+    },
+    {
+      "route": "/api/citas/<uuid:cita_id>/<str:accion>/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/citas/<uuid:cita_id>/notas/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/citas/<uuid:cita_id>/notas/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/citas/<uuid:cita_id>/notas/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/citas/<uuid:cita_id>/notas/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/citas/<uuid:cita_id>/notas/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/citas/<uuid:cita_id>/notas/",
+      "method": "PATCH",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/citas/<uuid:cita_id>/notas/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/citas/<uuid:cita_id>/notas/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/citas/<uuid:cita_id>/notas/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/citas/<uuid:cita_id>/notas/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/citas/contexto/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/dashboard/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 13
+    },
+    {
+      "route": "/api/dashboard/",
+      "method": "GET",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/dashboard/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/dashboard/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/health/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": false,
+      "requests": 2
+    },
+    {
+      "route": "/api/health/",
+      "method": "POST",
+      "status": 405,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/notificaciones/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 10
+    },
+    {
+      "route": "/api/notificaciones/",
+      "method": "GET",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/notificaciones/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/notificaciones/<uuid:notificacion_id>/leer/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/notificaciones/<uuid:notificacion_id>/leer/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/nuevo-trabajador/dashboard/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/nuevo-trabajador/dashboard/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 26
+    },
+    {
+      "route": "/api/nuevo-trabajador/dashboard/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/nuevo-trabajador/dashboard/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/nuevo-trabajador/dashboard/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 13
+    },
+    {
+      "route": "/api/nuevo-trabajador/dashboard/",
+      "method": "PATCH",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/nuevo-trabajador/dashboard/",
+      "method": "POST",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/nuevo-trabajador/dashboard/",
+      "method": "PUT",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/finalizar/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 15
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/finalizar/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 13
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/finalizar/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 2
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/finalizar/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/finalizar/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/iniciar/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 17
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/iniciar/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 6
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/iniciar/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/iniciar/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/iniciar/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/respuestas/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 9
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/respuestas/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 15
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/respuestas/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/respuestas/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/nuevo-trabajador/evaluaciones/<uuid:asignacion_id>/respuestas/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/psicologo/disponibilidad/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/psicologo/disponibilidad/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/psicologo/disponibilidad/<uuid:bloque_id>/desactivar/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/psicologo/disponibilidad/<uuid:bloque_id>/desactivar/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/psicologo/resultados/<uuid:resultado_id>/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 8
+    },
+    {
+      "route": "/api/psicologo/resultados/<uuid:resultado_id>/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/psicologo/resultados/<uuid:resultado_id>/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/psicologo/resultados/<uuid:resultado_id>/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 9
+    },
+    {
+      "route": "/api/psicologo/trabajadores/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 12
+    },
+    {
+      "route": "/api/psicologo/trabajadores/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/psicologo/trabajadores/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/psicologo/trabajadores/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/animo/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/animo/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/animo/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/animo/",
+      "method": "POST",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/factores/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/factores/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/factores/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/factores/",
+      "method": "POST",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/resultados/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/resultados/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/resultados/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/resultados/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 7
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/seguimiento/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/seguimiento/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/seguimiento/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/seguimiento/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/seguimiento/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/seguimiento/",
+      "method": "PATCH",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/seguimiento/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/seguimiento/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 6
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/seguimiento/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/psicologo/trabajadores/<uuid:trabajador_id>/seguimiento/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/reportes/<str:tipo>/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 22
+    },
+    {
+      "route": "/api/reportes/<str:tipo>/",
+      "method": "GET",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 9
+    },
+    {
+      "route": "/api/reportes/<str:tipo>/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/reportes/<str:tipo>/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/superadmin/areas/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/areas/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/areas/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/areas/<uuid:item_id>/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/areas/<uuid:item_id>/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/areas/<uuid:item_id>/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/areas/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/areas/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/areas/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/areas/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/areas/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/assignments/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/assignments/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 10
+    },
+    {
+      "route": "/api/superadmin/assignments/",
+      "method": "GET",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/assignments/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/assignments/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 6
+    },
+    {
+      "route": "/api/superadmin/assignments/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 16
+    },
+    {
+      "route": "/api/superadmin/assignments/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 12
+    },
+    {
+      "route": "/api/superadmin/assignments/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/assignments/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/assignments/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/superadmin/assignments/<uuid:assignment_id>/finish/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/assignments/<uuid:assignment_id>/finish/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/superadmin/assignments/<uuid:assignment_id>/finish/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/assignments/<uuid:assignment_id>/finish/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/assignments/<uuid:assignment_id>/finish/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/assignments/<uuid:assignment_id>/finish/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/assignments/<uuid:assignment_id>/reassign/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/assignments/<uuid:assignment_id>/reassign/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/assignments/<uuid:assignment_id>/reassign/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/assignments/<uuid:assignment_id>/reassign/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/assignments/<uuid:assignment_id>/reassign/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/assignments/psychologists/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/assignments/psychologists/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/assignments/psychologists/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/assignments/unassigned-workers/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 10
+    },
+    {
+      "route": "/api/superadmin/assignments/unassigned-workers/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/assignments/unassigned-workers/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/cargos/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 11
+    },
+    {
+      "route": "/api/superadmin/cargos/",
+      "method": "GET",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/cargos/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/cargos/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/cargos/<uuid:item_id>/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/cargos/<uuid:item_id>/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/cargos/<uuid:item_id>/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/cargos/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/cargos/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/cargos/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/cargos/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/cargos/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/dashboard/summary/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/dashboard/summary/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/instruments/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 13
+    },
+    {
+      "route": "/api/superadmin/instruments/",
+      "method": "GET",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 6
+    },
+    {
+      "route": "/api/superadmin/instruments/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/instruments/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 18
+    },
+    {
+      "route": "/api/superadmin/instruments/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/",
+      "method": "PATCH",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/",
+      "method": "PATCH",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 7
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/",
+      "method": "PATCH",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/",
+      "method": "PATCH",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/",
+      "method": "PATCH",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/activate/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/activate/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/activate/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/activate/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/activate/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/deactivate/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/deactivate/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/deactivate/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/deactivate/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:instrument_id>/deactivate/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 8
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 22
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 7
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/move/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/move/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/move/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/move/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/questions/<uuid:item_id>/move/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 14
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/instruments/<uuid:parent_id>/ranges/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/superadmin/scales/",
+      "method": "GET",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/scales/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 6
+    },
+    {
+      "route": "/api/superadmin/scales/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 11
+    },
+    {
+      "route": "/api/superadmin/scales/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 14
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/",
+      "method": "PATCH",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/activate/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/deactivate/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/move/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/move/",
+      "method": "POST",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/move/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/scales/<uuid:parent_id>/options/<uuid:item_id>/move/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/users/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 13
+    },
+    {
+      "route": "/api/superadmin/users/",
+      "method": "GET",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/users/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/users/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": true,
+      "requests": 8
+    },
+    {
+      "route": "/api/superadmin/users/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 7
+    },
+    {
+      "route": "/api/superadmin/users/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 54
+    },
+    {
+      "route": "/api/superadmin/users/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 47
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/",
+      "method": "PATCH",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 8
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/",
+      "method": "PATCH",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 19
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/",
+      "method": "PATCH",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/activate/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/activate/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/activate/",
+      "method": "POST",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/deactivate/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/deactivate/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/deactivate/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/reset-password/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/reset-password/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/reset-password/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/role/",
+      "method": "POST",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/role/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 3
+    },
+    {
+      "route": "/api/superadmin/users/<uuid:user_id>/role/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/trabajador/animo/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/trabajador/animo/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/trabajador/animo/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/trabajador/animo/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/trabajador/animo/",
+      "method": "PATCH",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/trabajador/animo/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/trabajador/animo/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/trabajador/animo/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/trabajador/evaluacion-inicial/resultado/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/trabajador/evaluacion-inicial/resultado/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/trabajador/evaluacion-inicial/resultado/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/trabajador/evaluacion-inicial/resultado/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/trabajador/factores/",
+      "method": "DELETE",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/trabajador/factores/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/trabajador/factores/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/trabajador/factores/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/trabajador/factores/",
+      "method": "POST",
+      "status": 201,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/trabajador/factores/",
+      "method": "POST",
+      "status": 400,
+      "authorization_header": true,
+      "requests": 5
+    },
+    {
+      "route": "/api/trabajador/factores/",
+      "method": "POST",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/trabajador/resultados/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 12
+    },
+    {
+      "route": "/api/trabajador/resultados/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/trabajador/resultados/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/trabajador/resultados/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 8
+    },
+    {
+      "route": "/api/trabajador/resultados/",
+      "method": "POST",
+      "status": 405,
+      "authorization_header": true,
+      "requests": 1
+    },
+    {
+      "route": "/api/trabajador/resultados/<uuid:resultado_id>/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/api/trabajador/resultados/<uuid:resultado_id>/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/api/trabajador/resultados/<uuid:resultado_id>/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 4
+    },
+    {
+      "route": "/api/trabajador/resultados/<uuid:resultado_id>/",
+      "method": "GET",
+      "status": 404,
+      "authorization_header": true,
+      "requests": 6
+    },
+    {
+      "route": "/functional-probe/",
+      "method": "GET",
+      "status": 200,
+      "authorization_header": true,
+      "requests": 2
+    },
+    {
+      "route": "/functional-probe/",
+      "method": "GET",
+      "status": 401,
+      "authorization_header": false,
+      "requests": 1
+    },
+    {
+      "route": "/functional-probe/",
+      "method": "GET",
+      "status": 403,
+      "authorization_header": true,
+      "requests": 3
+    }
+  ]
+}

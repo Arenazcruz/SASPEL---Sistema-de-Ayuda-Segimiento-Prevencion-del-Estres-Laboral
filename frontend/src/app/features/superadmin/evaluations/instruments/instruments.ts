@@ -1,36 +1,45 @@
+import { DialogoRegistro } from '../../../../shared/modulo/dialogo-registro';
+import { Paginacion } from '../../../../shared/modulo/paginacion';
+import { TableModule } from 'primeng/table';
+import { InputText } from 'primeng/inputtext';
+import { Textarea } from 'primeng/textarea';
+import { ButtonDirective } from 'primeng/button';
 import { DatePipe } from '@angular/common';
-import { afterRenderEffect, Component, ElementRef, inject, viewChild } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { ADMINISTRATION_CONTEXT } from '../../administration-context';
 import { InstrumentsViewModel } from './instruments.viewmodel';
 
 @Component({
   selector: 'app-instruments',
-  imports: [DatePipe, ReactiveFormsModule],
+  imports: [
+    DialogoRegistro,
+    Paginacion,
+    TableModule,
+    InputText,
+    Textarea,
+    ButtonDirective,
+    DatePipe,
+    ReactiveFormsModule,
+    RouterLink,
+  ],
   providers: [InstrumentsViewModel],
   templateUrl: './instruments.html',
   styleUrl: './instruments.scss',
 })
 export class Instruments {
   readonly vm = inject(InstrumentsViewModel);
-  private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('instrumentDialog');
-  private returnFocus: HTMLElement | null = null;
-
-  constructor() {
-    afterRenderEffect(() => {
-      const mode = this.vm.mode();
-      const dialog = this.dialog()?.nativeElement;
-      if (!dialog) return;
-      if (mode && !dialog.open) {
-        this.returnFocus = document.activeElement as HTMLElement;
-        dialog.showModal();
-      } else if (!mode && dialog.open) {
-        dialog.close();
-        this.returnFocus?.focus();
-      }
-    });
+  private readonly router = inject(Router);
+  readonly catalogPath = inject(ADMINISTRATION_CONTEXT).panel + '/evaluaciones/instrumentos';
+  save() {
+    if (this.vm.mode() === 'create') {
+      this.vm.save((item) => void this.router.navigate([this.catalogPath, item.id, 'configurar']));
+    } else {
+      this.vm.save();
+    }
   }
-  close(event?: Event) {
-    event?.preventDefault();
+  close() {
     this.vm.close();
   }
 }

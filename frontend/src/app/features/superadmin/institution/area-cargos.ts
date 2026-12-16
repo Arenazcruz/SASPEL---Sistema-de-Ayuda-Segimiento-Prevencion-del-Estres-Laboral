@@ -1,3 +1,4 @@
+import { ButtonDirective } from 'primeng/button';
 import {Component, DestroyRef, inject, Injectable, signal} from '@angular/core';
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 import {ActivatedRoute, RouterLink} from '@angular/router';
@@ -41,7 +42,7 @@ export class AreaCargosViewModel {
 }
 
 @Component({
-  selector:'app-area-cargos', imports:[RouterLink], providers:[AreaCargosViewModel],
+  selector:'app-area-cargos', imports:[ButtonDirective, RouterLink], providers:[AreaCargosViewModel],
   template:`
     <p class="eyebrow">ADMINISTRACIÓN / INSTITUCIÓN</p>
     <h1>Cargos de {{vm.area()}}</h1>
@@ -56,7 +57,7 @@ export class AreaCargosViewModel {
           <p><label><input type="checkbox" [checked]="vm.selected().includes(cargo.id)"
             [disabled]="vm.busy() || !cargo.activo" (change)="vm.toggle(cargo.id, $event)" /> {{cargo.nombre}}{{cargo.activo?'':' (inactivo)'}}</label></p>
         } @empty {<p>Crea primero los cargos en el catálogo institucional.</p>}
-        <button class="button button-small" [disabled]="vm.busy() || !vm.ready()" (click)="vm.save()">Guardar cargos del área</button>
+        <button pButton class="button button-small" [disabled]="vm.busy() || !vm.ready()" (click)="vm.save()">Guardar cargos del área</button>
       </section>
     }
   `,

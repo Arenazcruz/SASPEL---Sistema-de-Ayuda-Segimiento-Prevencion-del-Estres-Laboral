@@ -1,6 +1,21 @@
-import {Component,inject} from '@angular/core';
-import {FormsModule} from '@angular/forms';
-import {RouterLink} from '@angular/router';
-import {ReportesViewModel} from './reportes.viewmodel';
-@Component({selector:'app-reportes',imports:[FormsModule,RouterLink],providers:[ReportesViewModel],templateUrl:'./reportes.html',styleUrl:'../../shared/resultados/consulta.scss',styles:['form{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:24px 0}label{display:grid;gap:6px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12px;border-bottom:1px solid #d4dfd2}']})
-export class ReportesComponent {readonly vm=inject(ReportesViewModel);}
+import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { ButtonDirective } from 'primeng/button';
+import { DatePicker } from 'primeng/datepicker';
+import { InputText } from 'primeng/inputtext';
+import { Message } from 'primeng/message';
+import { Select } from 'primeng/select';
+import { TableModule } from 'primeng/table';
+import { Carga } from '../../shared/modulo/carga';
+import { EncabezadoModulo } from '../../shared/modulo/encabezado';
+import { Paginacion } from '../../shared/modulo/paginacion';
+import { ReportesViewModel } from './reportes.viewmodel';
+@Component({selector:'app-reportes',imports:[EncabezadoModulo,FormsModule,RouterLink,ButtonDirective,DatePicker,InputText,Message,Select,TableModule,Carga,Paginacion],providers:[ReportesViewModel],templateUrl:'./reportes.html'})
+export class ReportesComponent {
+  readonly vm=inject(ReportesViewModel);
+  readonly types=[{label:'Usuarios',value:'usuarios'},{label:'Instrumentos',value:'instrumentos'},{label:'Citas',value:'citas'},{label:'Seguimiento',value:'seguimiento'}];
+  readonly states=this.options(['ACTIVO','INACTIVO']);
+  readonly appointmentStates=this.options(['SOLICITADA','CONFIRMADA','COMPLETADA','CANCELADA','RECHAZADA','REPROGRAMADA']);
+  private options(values:string[]){return [{label:'Todos',value:''},...values.map(value=>({value,label:value[0]+value.slice(1).toLowerCase()}))]}
+}

@@ -4,7 +4,7 @@
     <h1>Instrumentos</h1>
     <p>Catálogo de instrumentos psicológicos y sus versiones.</p>
   </div>
-  <button class="button" type="button" (click)="vm.open('create')">Nuevo instrumento</button>
+  <button pButton class="button" type="button" (click)="vm.open('create')">Nuevo instrumento</button>
 </div>
 <form
   class="sa-panel sa-filters instrument-filters"
@@ -12,7 +12,7 @@
   (ngSubmit)="vm.search()"
 >
   <label
-    >Buscar<input formControlName="search" placeholder="Código, nombre o versión" maxlength="200"
+    >Buscar<input pInputText formControlName="search" placeholder="Código, nombre o versión" maxlength="200"
   /></label>
   <label
     >Estado<select formControlName="activo">
@@ -28,7 +28,7 @@
       <option value="false">No</option>
     </select></label
   >
-  <button class="button button-small" type="submit" [disabled]="vm.loading()">Buscar</button>
+  <button pButton class="button button-small" type="submit" [disabled]="vm.loading()">Buscar</button>
 </form>
 @if (vm.error()) {
   <div class="sa-error" role="alert">
@@ -43,21 +43,16 @@
 }
 @if (vm.page(); as page) {
   <section class="sa-panel" [attr.aria-busy]="vm.loading()">
-    <div class="sa-table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Código</th>
-            <th>Nombre</th>
-            <th>Versión</th>
-            <th>Inicial</th>
-            <th>Estado</th>
-            <th>Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (item of page.results; track item.id) {
-            <tr>
+    <div class="sa-table-wrap" role="region" tabindex="0" aria-label="Catálogo de instrumentos">
+      <p-table [value]="page.results || []"><ng-template #header><tr>
+            <th scope="col">Código</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Versión</th>
+            <th scope="col">Inicial</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Acciones</th>
+          </tr></ng-template>
+<ng-template #body let-item><tr>
               <td>{{ item.codigo }}</td>
               <td>{{ item.nombre }}</td>
               <td>{{ item.version }}</td>
@@ -69,6 +64,7 @@
               </td>
               <td>
                 <div class="sa-row-actions">
+                  <a [routerLink]="[catalogPath, item.id, 'configurar']">Configurar contenido</a>
                   <button type="button" (click)="vm.open('detail', item)">Ver</button>
                   <button type="button" (click)="vm.open('edit', item)">Editar</button>
                   <button
@@ -80,49 +76,16 @@
                   </button>
                 </div>
               </td>
-            </tr>
-          } @empty {
-            <tr>
+            </tr></ng-template>
+<ng-template #emptymessage><tr>
               <td colspan="6">No se encontraron instrumentos con estos filtros.</td>
-            </tr>
-          }
-        </tbody>
-      </table>
+            </tr></ng-template></p-table>
     </div>
-    <nav class="sa-pagination" aria-label="Paginación de instrumentos">
-      <span>{{ page.count }} instrumentos · Página {{ page.page }}</span>
-      <button (click)="vm.goTo(page.page - 1)" [disabled]="page.page <= 1 || vm.loading()">
-        Anterior
-      </button>
-      <button
-        (click)="vm.goTo(page.page + 1)"
-        [disabled]="page.page * page.page_size >= page.count || vm.loading()"
-      >
-        Siguiente
-      </button>
-    </nav>
+    <app-paginacion noun="instrumentos" [page]="page.page" [size]="page.page_size" [total]="page.count" [busy]="vm.loading()" (changePage)="vm.goTo($event)"/>
   </section>
 }
-<dialog
-  #instrumentDialog
-  class="instrument-dialog"
-  aria-labelledby="instrument-dialog-title"
-  (cancel)="close($event)"
->
-  <div class="sa-dialog-heading">
-    <h2 id="instrument-dialog-title">
-      {{
-        vm.mode() === 'create'
-          ? 'Nuevo instrumento'
-          : vm.mode() === 'edit'
-            ? 'Editar instrumento'
-            : 'Detalle del instrumento'
-      }}
-    </h2>
-    <button type="button" (click)="close()" [disabled]="vm.saving()" aria-label="Cerrar modal">
-      Cerrar ✕
-    </button>
-  </div>
+<app-dialogo-registro [open]="!!vm.mode()" [busy]="vm.saving()" [title]="vm.mode()==='create'?'Nuevo instrumento':vm.mode()==='edit'?'Editar instrumento':'Detalle del instrumento'" (dismissed)="close()">
+
   @if (vm.modalError()) {
     <div class="sa-error" role="alert">{{ vm.modalError() }}</div>
   }
@@ -171,16 +134,16 @@
           </div>
         </dl>
       </section>
-      <button class="button" type="button" (click)="vm.open('edit', item)">
+      <button pButton class="button" type="button" (click)="vm.open('edit', item)">
         Editar instrumento
       </button>
     }
   } @else if (vm.mode() === 'create' || (vm.mode() === 'edit' && vm.selected())) {
-    <form [formGroup]="vm.form" (ngSubmit)="vm.save()" novalidate>
+    <form [formGroup]="vm.form" (ngSubmit)="save()" novalidate>
       <fieldset [disabled]="vm.saving()" class="sa-panel">
         <div class="sa-form-grid">
           <label
-            >Código *<input
+            >Código *<input pInputText
               formControlName="codigo"
               maxlength="50"
               autofocus
@@ -192,11 +155,11 @@
             }
           </label>
           <label
-            >Versión *<input
+            >Versión *<input pInputText
               formControlName="version"
               maxlength="50"
               [attr.aria-invalid]="!!vm.fieldError('version')"
-              aria-describedby="version-error"
+              [attr.aria-describedby]="vm.fieldError('version') ? 'version-ayuda version-error' : 'version-ayuda'"
             />
             @if (vm.fieldError('version')) {
               <small id="version-error" class="sa-field-error">{{
@@ -205,7 +168,7 @@
             }
           </label>
           <label class="wide"
-            >Nombre *<input
+            >Nombre *<input pInputText
               formControlName="nombre"
               maxlength="200"
               [attr.aria-invalid]="!!vm.fieldError('nombre')"
@@ -216,29 +179,33 @@
             }
           </label>
           <label class="wide"
-            >Descripción<textarea formControlName="descripcion" rows="3"></textarea>
+            >Descripción<textarea pTextarea formControlName="descripcion" rows="3"></textarea>
           </label>
           <label class="wide"
-            >Instrucciones<textarea formControlName="instrucciones" rows="5"></textarea>
+            >Instrucciones<textarea pTextarea formControlName="instrucciones" rows="5"></textarea>
           </label>
         </div>
+        <p id="version-ayuda" class="sa-help">La combinación de código y versión debe ser única.</p>
         <label class="sa-check"
-          ><input type="checkbox" formControlName="es_inicial" />Para evaluación inicial</label
+          ><input type="checkbox" formControlName="es_inicial" aria-describedby="uso-instrumento" />Para evaluación inicial</label
         >
-        <p class="sa-help">La combinación de código y versión debe ser única.</p>
+        <p id="uso-instrumento" class="sa-help">Deja esta casilla desmarcada para que el psicólogo pueda asignar el instrumento a un trabajador.</p>
       </fieldset>
       <div class="sa-actions">
-        <button class="button" type="submit" [disabled]="vm.saving()">
+        <button pButton class="button" type="submit" [disabled]="vm.saving()">
           {{
             vm.saving()
               ? 'Guardando…'
               : vm.mode() === 'create'
-                ? 'Crear instrumento'
+                ? 'Crear y configurar'
                 : 'Guardar cambios'
           }}
         </button>
-        <button type="button" (click)="close()" [disabled]="vm.saving()">Cancelar</button>
+        @if (vm.mode() === 'create') {
+          <button pButton class="button button-outline" type="button" (click)="vm.save()" [disabled]="vm.saving()">Solo crear</button>
+        }
+        <button pButton class="button button-outline" type="button" (click)="close()" [disabled]="vm.saving()">Cancelar</button>
       </div>
     </form>
   }
-</dialog>
+</app-dialogo-registro>

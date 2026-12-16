@@ -1,6 +1,6 @@
+import { ButtonDirective } from 'primeng/button';
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Brand } from '../../shared/brand/brand';
 import { ResultadoResumenComponent } from '../../shared/resultados/resultado-resumen';
 import { RESULTADOS_CONFIG, RESULTADOS_SOURCE } from '../../shared/resultados/resultados.models';
 import { ResultadosViewModel } from '../../shared/resultados/resultados.viewmodel';
@@ -8,7 +8,7 @@ import { PsicologoService } from './psicologo.service';
 
 @Component({
   selector: 'app-psicologo-resultados',
-  imports: [Brand, RouterLink, ResultadoResumenComponent],
+  imports: [ButtonDirective, RouterLink, ResultadoResumenComponent],
   providers: [
     ResultadosViewModel,
     { provide: RESULTADOS_SOURCE, useExisting: PsicologoService },

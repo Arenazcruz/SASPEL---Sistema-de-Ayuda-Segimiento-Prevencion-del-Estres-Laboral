@@ -1,39 +1,20 @@
-:host {
-  display: block;
-  min-height: 100vh;
-}
-.access-page {
-  width: min(960px, calc(100% - 40px));
-  margin: 0 auto;
-  padding: 32px 0 64px;
-}
-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 48px;
-}
-header button {
-  background: none;
-  border: 0;
-  cursor: pointer;
-  color: var(--ink);
-}
+:host {display:block;}
 .access-card {
-  max-width: 560px;
+  width: 100%;
   margin: auto;
   padding: clamp(24px, 5vw, 48px);
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-panel);
 }
 .policies {
-  max-width: 860px;
+  width: 100%;
 }
 h1 {
   font-size: clamp(26px, 4vw, 36px);
   line-height: 1.2;
+  font-family: var(--font-display);
+  color: var(--forest);
   font-weight: 500;
 }
 p {
@@ -48,34 +29,17 @@ label {
   margin-bottom: 8px;
   font-weight: 600;
 }
-input[type='password'] {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--paper);
-}
-input:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 2px;
-}
 .field-error {
   min-height: 20px;
   margin-top: 6px;
   font-size: 13px;
-  color: #9d3030;
-}
-.error {
-  margin: 20px 0;
-  padding: 14px;
-  background: #fff1ed;
-  color: #862d24;
-  border-radius: 7px;
+  color: var(--danger);
 }
 article {
   margin: 28px 0;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
+  padding: 20px;
+  border-radius: var(--radius-panel);
+  background: var(--mint);
 }
 article h2 {
   font-size: 24px;
@@ -103,11 +67,11 @@ button:disabled {
   cursor: not-allowed;
 }
 @media (max-width: 480px) {
-  header {
-    align-items: flex-start;
-    margin-bottom: 28px;
-  }
   .button {
     width: 100%;
   }
 }
+
+.eyebrow { color:var(--green); text-transform:uppercase; }
+form { margin-top:var(--space-5); }
+article { background:var(--surface-soft); }

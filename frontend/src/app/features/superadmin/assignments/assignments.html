@@ -7,7 +7,7 @@
       acompañamiento.
     </p>
   </div>
-  <button
+  <button pButton
     class="button button-outline button-small"
     (click)="vm.reload()"
     [disabled]="vm.busy() || vm.loading()"
@@ -81,7 +81,7 @@
       @if (selection.kind !== 'assign') {
         <label
           >Motivo {{ selection.kind === 'finish' ? 'de finalización' : 'de reasignación' }} *
-          <textarea
+          <textarea pTextarea
             formControlName="motivo_fin"
             rows="3"
             maxlength="2000"
@@ -101,7 +101,7 @@
         </p>
       }
       <div class="sa-actions">
-        <button
+        <button pButton
           class="button button-small"
           type="submit"
           [disabled]="selection.kind !== 'finish' && !vm.availablePsychologists().length"
@@ -136,7 +136,7 @@
   }
   <form class="assignment-filters" [formGroup]="vm.filters" (ngSubmit)="vm.search()">
     <label
-      >Buscar persona<input
+      >Buscar persona<input pInputText
         formControlName="search"
         placeholder="Nombre, correo o código"
         maxlength="200"
@@ -149,23 +149,18 @@
         <option value="REASIGNADA">Reasignadas</option>
       </select></label
     >
-    <button class="button button-outline button-small" [disabled]="vm.busy()">Buscar</button>
+    <button pButton class="button button-outline button-small" [disabled]="vm.busy()">Buscar</button>
   </form>
-  <div class="sa-table-wrap">
-    <table>
-      <thead>
-        <tr>
+  <div class="sa-table-wrap" role="region" tabindex="0" aria-labelledby="assignments-title">
+    <p-table [value]="vm.rows()?.results || []"><ng-template #header><tr>
           <th scope="col">Trabajador</th>
           <th scope="col">Psicólogo del vínculo</th>
           <th scope="col">Fecha de asignación</th>
           <th scope="col">Estado</th>
           <th scope="col">Cierre / motivo</th>
           <th scope="col">Acciones</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (item of vm.rows()?.results; track item.id) {
-          <tr>
+        </tr></ng-template>
+<ng-template #body let-item><tr>
             <td>
               <strong>{{ item.trabajador.nombre_completo }}</strong
               ><br />{{ item.trabajador.email }}<br /><small>{{
@@ -217,35 +212,15 @@
                 </button>
               </div>
             </td>
-          </tr>
-        } @empty {
-          @if (!vm.loading() && !vm.loadError()) {
+          </tr></ng-template>
+<ng-template #emptymessage>@if (!vm.loading() && !vm.loadError()) {
             <tr>
               <td colspan="6">No hay asignaciones para estos filtros.</td>
             </tr>
-          }
-        }
-      </tbody>
-    </table>
+          }</ng-template></p-table>
   </div>
   @if (vm.rows(); as page) {
-    <div class="sa-pagination">
-      <span>{{ page.count }} registros · Página {{ page.page }}</span>
-      <button
-        (click)="vm.page(page.page - 1)"
-        [disabled]="page.page <= 1 || vm.loading() || vm.busy()"
-        aria-label="Página anterior de asignaciones"
-      >
-        Anterior
-      </button>
-      <button
-        (click)="vm.page(page.page + 1)"
-        [disabled]="page.page * page.page_size >= page.count || vm.loading() || vm.busy()"
-        aria-label="Página siguiente de asignaciones"
-      >
-        Siguiente
-      </button>
-    </div>
+    <app-paginacion noun="asignaciones" [page]="page.page" [size]="page.page_size" [total]="page.count" [busy]="vm.busy() || vm.loading()" (changePage)="vm.page($event)"/>
   }
 </section>
 
@@ -258,26 +233,21 @@
     </p>
     <form class="worker-search" [formGroup]="vm.workerFilters" (ngSubmit)="vm.searchWorkers()">
       <label
-        >Buscar trabajador<input
+        >Buscar trabajador<input pInputText
           formControlName="search"
           placeholder="Nombre, correo o código"
           maxlength="200"
       /></label>
-      <button class="button button-outline button-small" [disabled]="vm.busy()">
+      <button pButton class="button button-outline button-small" [disabled]="vm.busy()">
         Buscar trabajador
       </button>
     </form>
-    <div class="sa-table-wrap">
-      <table>
-        <thead>
-          <tr>
+    <div class="sa-table-wrap" role="region" tabindex="0" aria-labelledby="unassigned-title">
+      <p-table [value]="vm.workers()?.results || []"><ng-template #header><tr>
             <th scope="col">Trabajador</th>
             <th scope="col">Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (worker of vm.workers()?.results; track worker.id) {
-            <tr>
+          </tr></ng-template>
+<ng-template #body let-worker><tr>
               <td>
                 <strong>{{ worker.nombre_completo }}</strong
                 ><br />{{ worker.email }}<br /><small>{{ worker.codigo_empleado }}</small>
@@ -296,35 +266,15 @@
                   </button>
                 </div>
               </td>
-            </tr>
-          } @empty {
-            @if (!vm.loading() && !vm.loadError()) {
+            </tr></ng-template>
+<ng-template #emptymessage>@if (!vm.loading() && !vm.loadError()) {
               <tr>
                 <td colspan="2">No hay trabajadores pendientes para esta búsqueda.</td>
               </tr>
-            }
-          }
-        </tbody>
-      </table>
+            }</ng-template></p-table>
     </div>
     @if (vm.workers(); as page) {
-      <div class="sa-pagination">
-        <span>{{ page.count }} trabajadores · Página {{ page.page }}</span>
-        <button
-          (click)="vm.page(page.page - 1, true)"
-          [disabled]="page.page <= 1 || vm.loading() || vm.busy()"
-          aria-label="Página anterior de trabajadores"
-        >
-          Anterior
-        </button>
-        <button
-          (click)="vm.page(page.page + 1, true)"
-          [disabled]="page.page * page.page_size >= page.count || vm.loading() || vm.busy()"
-          aria-label="Página siguiente de trabajadores"
-        >
-          Siguiente
-        </button>
-      </div>
+      <app-paginacion noun="trabajadores" [page]="page.page" [size]="page.page_size" [total]="page.count" [busy]="vm.busy() || vm.loading()" (changePage)="vm.page($event, true)"/>
     }
   </section>
   <section class="sa-panel" aria-labelledby="loads-title">
@@ -333,33 +283,24 @@
       Profesionales activos y habilitados para recibir trabajadores. La carga cuenta sus
       asignaciones activas.
     </p>
-    <div class="sa-table-wrap">
-      <table>
-        <thead>
-          <tr>
+    <div class="sa-table-wrap" role="region" tabindex="0" aria-labelledby="loads-title">
+      <p-table [value]="vm.loads() || []"><ng-template #header><tr>
             <th scope="col">Psicólogo</th>
             <th scope="col">Asignaciones activas</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (load of vm.loads(); track load.psicologo.id) {
-            <tr>
+          </tr></ng-template>
+<ng-template #body let-load><tr>
               <td>
                 {{ load.psicologo.nombre_completo }}<br /><small>{{ load.psicologo.email }}</small>
               </td>
               <td>{{ load.trabajadores_activos }}</td>
-            </tr>
-          } @empty {
-            @if (!vm.loading() && !vm.loadError()) {
+            </tr></ng-template>
+<ng-template #emptymessage>@if (!vm.loading() && !vm.loadError()) {
               <tr>
                 <td colspan="2">
                   No hay psicólogos activos y habilitados. Revisa sus perfiles en Personas.
                 </td>
               </tr>
-            }
-          }
-        </tbody>
-      </table>
+            }</ng-template></p-table>
     </div>
   </section>
 </div>

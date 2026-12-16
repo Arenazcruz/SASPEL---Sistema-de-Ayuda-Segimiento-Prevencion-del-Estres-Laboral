@@ -1,0 +1,52 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+.sa-heading > div {
+  min-width: 0;
+}
+.sa-heading .text-link {
+  flex: none;
+  min-height: var(--control-height);
+}
+h1,
+.instrument-meta {
+  overflow-wrap: anywhere;
+}
+.sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-block: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+.sections button {
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-4);
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: var(--radius-control) var(--radius-control) 0 0;
+  font: inherit;
+  cursor: pointer;
+}
+.sections button[aria-pressed='true'] {
+  color: var(--forest);
+  border-bottom-color: var(--green);
+  background: var(--mint);
+  font-weight: 650;
+}
+.sections button:hover:enabled {
+  background: var(--surface-soft);
+}
+.sections button:disabled {
+  color: var(--disabled-text);
+  cursor: wait;
+}
+@media (max-width: 40rem) {
+  .sections button {
+    flex: 1 1 auto;
+    padding-inline: var(--space-2);
+  }
+}

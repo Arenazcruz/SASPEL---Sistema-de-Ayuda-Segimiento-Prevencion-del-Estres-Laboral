@@ -1,0 +1,36 @@
+/* El texto identifica el estado además del color. */
+@mixin message {
+  margin-block: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-inline-start: 3px solid currentColor;
+  border-radius: var(--radius-control);
+  color: var(--notice-text, var(--info));
+  background: var(--notice-bg, var(--info-bg));
+  font-size: var(--type-label);
+  line-height: 1.55;
+}
+
+.notice,
+.module-page :is(p[role='alert'], p[role='status'], .empty-state):not(:empty),
+.sa-content :is(.sa-error, .sa-warning, .sa-info, .sa-success, p[role='status']):not(:empty),
+.login-form-container .form-alert,
+.access-card .error {
+  @include message;
+}
+
+:is(.notice-danger, .sa-error, .form-alert, .error, [role='alert']) {
+  --notice-text: var(--danger);
+  --notice-bg: var(--danger-bg);
+}
+:is(.notice-empty, .empty-state) {
+  --notice-text: var(--muted);
+  --notice-bg: var(--surface-soft);
+}
+:is(.notice-success, .sa-success) {
+  --notice-text: var(--success);
+  --notice-bg: var(--success-bg);
+}
+.sa-warning {
+  --notice-text: var(--warning);
+  --notice-bg: var(--warning-bg);
+}

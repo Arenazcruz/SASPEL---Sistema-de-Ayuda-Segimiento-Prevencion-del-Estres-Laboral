@@ -22,7 +22,7 @@
       <h2>Cuenta</h2>
       <div class="sa-form-grid">
         <label
-          >Correo institucional<input
+          >Correo institucional<input pInputText
             type="email"
             [value]="vm.emailPreview()"
             readonly
@@ -43,33 +43,37 @@
             </select></label
           >
           <label
-            >Contraseña *<input
+            >Contraseña *<input pInputText
               [type]="vm.showPassword() ? 'text' : 'password'"
               formControlName="password"
+              [attr.aria-invalid]="vm.invalid('password')"
+              [attr.aria-describedby]="vm.invalid('password') ? 'new-password-error' : 'new-password-help'"
               autocomplete="new-password"
               maxlength="128"
             />
             @if (vm.invalid('password')) {
-              <small class="sa-field-error">Mínimo 8 caracteres, una letra y un número.</small>
+              <small id="new-password-error" class="sa-field-error">Mínimo 8 caracteres, una letra y un número.</small>
             }
           </label>
+          @let mismatch = vm.form.controls.password_confirmation.touched && vm.form.hasError('passwordsMatch');
+          @let confirmationInvalid = vm.invalid('password_confirmation');
           <label
-            >Confirmar contraseña *<input
+            >Confirmar contraseña *<input pInputText
               [type]="vm.showPassword() ? 'text' : 'password'"
               formControlName="password_confirmation"
+              [attr.aria-invalid]="confirmationInvalid || mismatch"
+              [attr.aria-describedby]="confirmationInvalid || mismatch ? 'confirm-password-error' : null"
               autocomplete="new-password"
               maxlength="128"
             />
-            @if (
-              vm.form.controls.password_confirmation.touched && vm.form.hasError('passwordsMatch')
-            ) {
-              <small class="sa-field-error">Las contraseñas no coinciden.</small>
+            @if (confirmationInvalid || mismatch) {
+              <small id="confirm-password-error" class="sa-field-error">{{ confirmationInvalid ? vm.fieldError('password_confirmation') : 'Las contraseñas no coinciden.' }}</small>
             }
           </label>
-          <button class="sa-plain" type="button" (click)="vm.showPassword.set(!vm.showPassword())">
+          <button class="sa-plain" type="button" [attr.aria-pressed]="vm.showPassword()" (click)="vm.showPassword.set(!vm.showPassword())">
             {{ vm.showPassword() ? 'Ocultar contraseñas' : 'Mostrar contraseñas' }}
           </button>
-          <p class="sa-help">
+          <p id="new-password-help" class="sa-help">
             Mínimo 8 caracteres, una letra y un número. Evita claves comunes o similares a los datos
             personales.
           </p>
@@ -103,7 +107,7 @@
       <h2>Información personal</h2>
       <div class="sa-form-grid">
         <label
-          >Código empleado *<input
+          >Código empleado *<input pInputText
             formControlName="codigo_empleado"
             maxlength="50"
             [attr.aria-invalid]="vm.invalid('codigo_empleado')"
@@ -117,7 +121,7 @@
           }
         </label>
         <label
-          >Nombres *<input
+          >Nombres *<input pInputText
             formControlName="first_name"
             maxlength="150"
             [attr.aria-invalid]="vm.invalid('first_name')"
@@ -130,7 +134,7 @@
           }
         </label>
         <label
-          >Apellido paterno *<input
+          >Apellido paterno *<input pInputText
             formControlName="last_name"
             maxlength="150"
             [attr.aria-invalid]="vm.invalid('last_name')"
@@ -143,7 +147,7 @@
           }
         </label>
         <label
-          >Apellido materno<input
+          >Apellido materno<input pInputText
             formControlName="apellido_materno"
             maxlength="150"
             [attr.aria-invalid]="vm.invalid('apellido_materno')"
@@ -157,7 +161,7 @@
         </label>
         <label
           >Fecha de nacimiento {{ !vm.id || vm.person()?.fecha_nacimiento ? '*' : '' }}
-          <input
+          <input pInputText
             type="date"
             formControlName="fecha_nacimiento"
             [min]="vm.birthDateLimits().min"
@@ -181,7 +185,7 @@
           </select></label
         >
         <label
-          >Teléfono<input
+          >Teléfono<input pInputText
             type="tel"
             inputmode="numeric"
             formControlName="telefono"
@@ -259,7 +263,7 @@
       <p class="sa-help">Puedes administrar las opciones desde Institución → Áreas y Cargos.</p>
     </section>
     <div class="sa-actions">
-      <button
+      <button pButton
         class="button"
         type="submit"
         [disabled]="vm.saving() || vm.cargosLoading() || !!vm.cargosError()"

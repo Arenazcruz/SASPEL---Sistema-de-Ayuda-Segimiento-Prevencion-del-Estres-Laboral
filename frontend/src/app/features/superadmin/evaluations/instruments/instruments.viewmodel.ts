@@ -124,7 +124,7 @@ export class InstrumentsViewModel {
       return `Máximo ${field.errors['maxlength'].requiredLength} caracteres.`;
     return 'Este campo es obligatorio y no puede contener solo espacios.';
   }
-  save() {
+  save(onSaved?: (instrument: Instrument) => void) {
     if (this.saving() || this.detailLoading() || !['create', 'edit'].includes(this.mode() || ''))
       return;
     const raw = this.form.getRawValue();
@@ -148,11 +148,12 @@ export class InstrumentsViewModel {
         finalize(() => this.saving.set(false)),
       )
       .subscribe({
-        next: () => {
+        next: (instrument) => {
           this.saving.set(false);
           this.close();
           this.notice.set('Instrumento guardado.');
           this.reload();
+          onSaved?.(instrument);
         },
         error: (error) => {
           if (error.status === 400 && error.error && typeof error.error === 'object') {

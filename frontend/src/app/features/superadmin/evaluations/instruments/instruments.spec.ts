@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 import { API_URL } from '../../../../core/auth/api-url';
 import { Instruments } from './instruments';
 import { Instrument } from './instruments.models';
@@ -35,19 +36,13 @@ describe('Instrumentos T25-A', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideRouter([]),
         { provide: API_URL, useValue: '/api' },
       ],
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(Instruments);
     fixture.detectChanges();
-    // jsdom no presenta ventanas: simula solo el ciclo nativo de apertura/cierre.
-    dialog().showModal = vi.fn(function (this: HTMLDialogElement) {
-      this.open = true;
-    });
-    dialog().close = vi.fn(function (this: HTMLDialogElement) {
-      this.open = false;
-    });
   });
   afterEach(() => {
     http.verify();
@@ -65,8 +60,8 @@ describe('Instrumentos T25-A', () => {
       fixture.nativeElement.querySelectorAll('button') as NodeListOf<HTMLButtonElement>,
     ).find((button) => button.textContent?.trim() === text)!;
   }
-  function dialog(): HTMLDialogElement {
-    return fixture.nativeElement.querySelector('dialog');
+  function dialog(): HTMLElement {
+    return fixture.nativeElement.querySelector('[role="dialog"]');
   }
   function input(name: string, value: string) {
     const el = fixture.nativeElement.querySelector(
@@ -110,12 +105,13 @@ describe('Instrumentos T25-A', () => {
     second.flush(page([item], 21, 2));
   });
   it('crea desde el modal, impide doble envío y recarga al guardar', async () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     load([]);
     const trigger = button('Nuevo instrumento');
     trigger.focus();
     trigger.click();
     await fixture.whenStable();
-    expect(dialog().open).toBe(true);
+    expect(dialog()).not.toBeNull();
     input('codigo', '  TEST-B ');
     input('nombre', 'Nuevo instrumento de prueba');
     submit();
@@ -129,11 +125,32 @@ describe('Instrumentos T25-A', () => {
     fixture.componentInstance.close();
     expect(fixture.componentInstance.vm.mode()).toBe('create');
     request.flush(item);
+    expect(navigate).toHaveBeenCalledExactlyOnceWith([
+      '/dashboard/superadmin/evaluaciones/instrumentos',
+      item.id,
+      'configurar',
+    ]);
     load();
     await fixture.whenStable();
-    expect(dialog().open).toBe(false);
+    expect(dialog()).toBeNull();
     expect(document.activeElement).toBe(trigger);
     expect(fixture.nativeElement.textContent).toContain('Instrumento guardado.');
+  });
+  it('permite solo crear y retomar la configuración desde el catálogo', async () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate');
+    load([]);
+    button('Nuevo instrumento').click();
+    await fixture.whenStable();
+    input('codigo', 'TEST-A');
+    input('nombre', item.nombre);
+    button('Solo crear').click();
+    http.expectOne(base).flush(item);
+    load();
+    await fixture.whenStable();
+    expect(navigate).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelector('a').getAttribute('href')).toBe(
+      '/dashboard/superadmin/evaluaciones/instrumentos/' + item.id + '/configurar',
+    );
   });
   it('bloquea campos vacíos, espacios y longitudes excesivas antes del HTTP', async () => {
     load();
@@ -170,7 +187,7 @@ describe('Instrumentos T25-A', () => {
         { status: 400, statusText: 'Bad Request' },
       );
     await fixture.whenStable();
-    expect(dialog().open).toBe(true);
+    expect(dialog()).not.toBeNull();
     expect(dialog().querySelector('#version-error')?.textContent).toContain('Ya existe');
     expect(fixture.componentInstance.vm.saving()).toBe(false);
     input('version', '2.0');
@@ -181,7 +198,7 @@ describe('Instrumentos T25-A', () => {
     button('Ver').click();
     http.expectOne(base + '00000000-0000-0000-0000-000000000003/').flush(item);
     await fixture.whenStable();
-    expect(dialog().open).toBe(true);
+    expect(dialog()).not.toBeNull();
     expect(dialog().textContent).toContain('Primera línea');
     expect(dialog().textContent).toContain('Descripción');
     button('Editar instrumento').click();
@@ -197,7 +214,7 @@ describe('Instrumentos T25-A', () => {
     request.flush({ ...item, nombre: 'Nombre editado' });
     load();
     await fixture.whenStable();
-    expect(dialog().open).toBe(false);
+    expect(dialog()).toBeNull();
   });
   it('activa y desactiva mediante acciones sin DELETE, conservando filtros', () => {
     load();
@@ -247,10 +264,10 @@ describe('Instrumentos T25-A', () => {
     vm.open('edit', item);
     const detail = http.expectOne(base + '00000000-0000-0000-0000-000000000003/');
     await fixture.whenStable();
-    dialog().dispatchEvent(new Event('cancel', { cancelable: true }));
+    dialog().querySelector<HTMLButtonElement>('button[aria-label="Cerrar modal"]')!.click();
     expect(detail.cancelled).toBe(true);
     await fixture.whenStable();
-    expect(dialog().open).toBe(false);
+    expect(dialog()).toBeNull();
     vm.search();
     const old = http.expectOne((r) => r.url === base);
     vm.search();

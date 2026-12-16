@@ -20,7 +20,7 @@ import { BehaviorSubject, of } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
 import { API_URL } from '../../core/auth/api-url';
 import { FunctionalRole, ROLE_DASHBOARDS } from '../../core/auth/auth.models';
-import { SuperadminLayout } from './layout/superadmin-layout';
+import { WorkspaceLayout } from '../../shared/workspace/workspace-layout';
 import { SuperadminService } from './superadmin.service';
 import { Institution, Person } from './superadmin.models';
 import { UserForm } from './users/user-form';
@@ -121,11 +121,11 @@ function catalogs(http: HttpTestingController, active = false) {
 
 describe('Superadmin layout y permisos', () => {
   beforeEach(() => {
-    setup(SuperadminLayout);
+    setup(WorkspaceLayout);
     authUser.set({ ...authUser(), role: 'SUPERADMIN', dashboard_path: '/dashboard/superadmin' });
   });
   it('muestra funciones y abre/cierra submenús y menú móvil', async () => {
-    const fixture = TestBed.createComponent(SuperadminLayout);
+    const fixture = TestBed.createComponent(WorkspaceLayout);
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
     expect(el.textContent).toContain('Usuarios');

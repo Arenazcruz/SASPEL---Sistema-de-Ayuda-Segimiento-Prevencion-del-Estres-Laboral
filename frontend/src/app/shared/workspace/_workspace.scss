@@ -1,0 +1,318 @@
+app-workspace-layout {
+  display: block;
+  min-height: 100dvh;
+  --rail-width: 16.25rem;
+  --bar-height: 4.4rem;
+  .sa-shell {
+    display: grid;
+    grid-template-columns: var(--rail-width) minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+  .sidebar {
+    position: sticky;
+    inset-block-start: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border-inline-end: 1px solid var(--line);
+    z-index: 8;
+  }
+  .sidebar-brand {
+    min-height: var(--bar-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 1.35rem;
+    border-block-end: 1px solid var(--line);
+  }
+  .sidebar nav {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.9rem 0.75rem 1.5rem;
+    scrollbar-width: thin;
+  }
+  .nav-link,
+  .group {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    text-align: start;
+    gap: 0.75rem;
+    padding: 0.55rem 0.8rem;
+    font: 500 var(--type-label)/1.3 var(--font-ui);
+    border: 0;
+    background: none;
+    color: var(--ink);
+    border-radius: 7px;
+  }
+  .nav-link {
+    min-height: 2.65rem;
+  }
+  .nav-link i {
+    color: var(--muted);
+    width: 1.2rem;
+    font-size: 1rem;
+    text-align: center;
+  }
+  .nav-link:hover,
+  .icon-action:hover,
+  .account-trigger:hover {
+    background: var(--surface-soft);
+  }
+  .nav-link.active {
+    background: var(--mint);
+    color: var(--forest);
+    font-weight: 700;
+    box-shadow: inset 3px 0 var(--green);
+  }
+  .nav-link.active i {
+    color: var(--green);
+  }
+  .group {
+    justify-content: space-between;
+    margin-top: 1rem;
+    min-height: 2rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+  }
+  .group i {
+    font-size: 0.75rem;
+  }
+  .account-links {
+    border-top: 1px solid var(--line);
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+  }
+  .rail-role {
+    padding: 1.1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--forest);
+    background: var(--surface-soft);
+    font-size: var(--type-label);
+    font-weight: 650;
+  }
+  .workspace,
+  .canvas,
+  main {
+    min-width: 0;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 7;
+    min-height: var(--bar-height);
+    padding: 0.5rem var(--gutter);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--surface);
+    border-block-end: 1px solid var(--line);
+  }
+  .topbar-name {
+    font-weight: 650;
+    color: var(--forest);
+  }
+  .account-tools,
+  .account-trigger,
+  .icon-action {
+    display: flex;
+    align-items: center;
+  }
+  .account-tools {
+    gap: 0.5rem;
+    margin-inline-start: auto;
+  }
+  .icon-action {
+    background: transparent;
+    border: 0;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--forest);
+    border-radius: 8px;
+    flex: none;
+  }
+  .icon-action i {
+    font-size: 1.05rem;
+  }
+  .account-trigger {
+    position: relative;
+    min-width: 0;
+  }
+  .account-trigger {
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    text-align: start;
+    cursor: pointer;
+    gap: 0.55rem;
+    border-radius: 8px;
+    padding: 0.25rem 0.5rem;
+    list-style: none;
+    min-height: 2.75rem;
+  }
+  details summary::-webkit-details-marker {
+    display: none;
+  }
+  .avatar {
+    width: 2.35rem;
+    height: 2.35rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--forest);
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+  .who {
+    display: grid;
+    min-width: 0;
+  }
+  .who strong {
+    font-size: var(--type-label);
+    max-width: 20ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .who small,
+  .who small {
+    font-size: var(--type-caption);
+    color: var(--muted);
+  }
+  .logout {
+    border-inline-start: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .canvas {
+    max-width: 94rem;
+    margin: auto;
+    padding: var(--space-5) var(--gutter) var(--space-7);
+  }
+  .canvas main:focus {
+    outline: 0;
+  }
+  .crumbs {
+    margin: 0 0 var(--space-4);
+    color: var(--muted);
+    font-size: var(--type-caption);
+  }
+  .crumbs ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .crumbs li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .crumbs li + li::before {
+    content: '';
+    width: 0.32rem;
+    height: 0.32rem;
+    border-top: 1px solid var(--control-border);
+    border-right: 1px solid var(--control-border);
+    transform: rotate(45deg);
+  }
+  .crumbs a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .crumbs span {
+    color: var(--ink);
+  }
+  .canvas .wrap {
+    width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
+  }
+  .canvas .module-page,
+  .canvas .workspace-main {
+    width: 100%;
+    max-width: 100%;
+    padding-top: 0;
+    margin-inline: 0;
+  }
+  .collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .collapsed .sidebar,
+  .mobile-toggle,
+  .drawer-close,
+  .compact-brand,
+  .backdrop {
+    display: none;
+  }
+  .compact-brand img {
+    display: block;
+    width: 5.25rem;
+  }
+  .collapsed .compact-brand {
+    display: block;
+  }
+  @media (max-width: 900px) {
+    .sa-shell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .desktop-toggle {
+      display: none;
+    }
+    .mobile-toggle,
+    .drawer-close,
+    .compact-brand {
+      display: flex;
+    }
+    .sidebar,
+    .collapsed .sidebar {
+      display: none;
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: min(19rem, calc(100vw - 3rem));
+      z-index: 32;
+      box-shadow: var(--shadow-overlay);
+    }
+    .sidebar.open,
+    .collapsed .sidebar.open {
+      display: flex;
+    }
+    .backdrop {
+      display: block;
+      position: fixed;
+      inset: 0;
+      z-index: 31;
+      border: 0;
+      background: var(--scrim);
+    }
+  }
+  @media (max-width: 600px) {
+    --bar-height: 3.75rem;
+    .topbar {
+      gap: 0.25rem;
+      padding-inline: 0.5rem;
+    }
+    .topbar-name,
+    .who,
+    .account-trigger > i {
+      display: none;
+    }
+    .account-tools {
+      gap: 0.125rem;
+    }
+    .canvas {
+      padding-top: var(--space-4);
+    }
+  }
+}

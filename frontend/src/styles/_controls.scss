@@ -1,0 +1,77 @@
+/* Los controles conservan los eventos, validaciones y semántica del elemento nativo. */
+@mixin focus-ring {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+@mixin disabled {
+  color: var(--disabled-text);
+  background: var(--disabled-bg);
+  border-color: var(--line);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+@mixin field {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  min-height: var(--control-height);
+  padding: 0.6rem var(--space-3);
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 var(--type-body)/1.4 var(--font-ui);
+  &:hover:enabled:not([readonly]) {
+    border-color: var(--forest);
+  }
+  &:focus-visible {
+    @include focus-ring;
+  }
+  &[readonly] {
+    background: var(--surface-soft);
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+  &:disabled {
+    @include disabled;
+  }
+}
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  max-width: 100%;
+  padding: 0.55rem var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font: 600 var(--type-label)/1.4 var(--font-ui);
+  text-align: center;
+  cursor: pointer;
+  &:focus-visible {
+    @include focus-ring;
+  }
+}
+
+@mixin secondary {
+  color: var(--forest);
+  background: var(--surface);
+  border-color: var(--control-border);
+  &:hover:not(:disabled) {
+    background: var(--mint);
+    border-color: var(--green);
+  }
+  &:active:not(:disabled) {
+    background: var(--surface-soft);
+    border-color: var(--forest);
+  }
+  &:disabled {
+    @include disabled;
+  }
+}

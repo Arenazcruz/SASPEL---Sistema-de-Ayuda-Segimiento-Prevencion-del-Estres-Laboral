@@ -1,8 +1,9 @@
 import { computed, DestroyRef, inject, Injectable, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { finalize, forkJoin, Observable, of, Subscription } from 'rxjs';
+import { concatMap, finalize, forkJoin, from, Observable, of, Subject, Subscription } from 'rxjs';
 import { apiError, validationErrorMessage } from '../../superadmin.service';
 import { Instrument } from '../instruments/instruments.models';
 import {
@@ -21,13 +22,18 @@ export class InstrumentContentViewModel {
   private readonly api = inject(InstrumentContentService);
   private readonly destroy = inject(DestroyRef);
   private readonly route = inject(ActivatedRoute);
-  readonly rootKind = this.route.snapshot.data['kind'] as ContentKind;
+  readonly rootKind = signal<ContentKind>(this.route.snapshot.data['kind'] ?? 'scales');
+  private instrument?: Instrument;
+  private preferredScale: string | null = null;
+  private appliedScale: string | null = null;
+  readonly scaleChosen = new Subject<string>();
   readonly scale = signal<ContentRow | null>(null);
-  readonly kind = computed<ContentKind>(() => (this.scale() ? 'options' : this.rootKind));
+  readonly kind = computed<ContentKind>(() => (this.scale() ? 'options' : this.rootKind()));
   readonly config = computed(() => CONTENT_CONFIG[this.kind()]);
   readonly instrumentId = signal(this.route.snapshot.queryParamMap.get('instrumento') ?? '');
   readonly instruments = signal<Instrument[]>([]);
   readonly scales = signal<ContentRow[]>([]);
+  readonly hasActiveScales = computed(() => this.scales().some((row) => row.activo));
   readonly ready = signal(false);
   readonly page = signal<ContentPage | null>(null);
   readonly loading = signal(false);
@@ -40,6 +46,15 @@ export class InstrumentContentViewModel {
   readonly selected = signal<ContentRow | null>(null);
   readonly detailLoading = signal(false);
   readonly modalError = signal('');
+  readonly batch = signal(false);
+  readonly batchProgress = signal('');
+  readonly focusRequest = signal(0);
+  readonly formTitle = computed(() => {
+    if (this.batch()) return 'Pegar preguntas';
+    const verb =
+      this.mode() === 'create' ? 'Crear' : this.mode() === 'edit' ? 'Editar' : 'Detalle de';
+    return verb + ' ' + this.config().singular;
+  });
   readonly needsInstrument = computed(
     () => this.kind() === 'questions' || this.kind() === 'ranges',
   );
@@ -54,10 +69,15 @@ export class InstrumentContentViewModel {
   private listRequest?: Subscription;
   private detailRequest?: Subscription;
   private catalogRequest?: Subscription;
+  private scalesRequest?: Subscription;
+  private suggestedOrder = 1;
   private currentPage = 1;
   private applied = { search: '', activo: '' };
 
-  constructor() {
+  start(section?: ContentKind, instrument?: Instrument) {
+    this.instrument = instrument;
+    if (section) this.rootKind.set(section);
+    if (instrument) this.instrumentId.set(instrument.id);
     this.loadCatalogs();
   }
 
@@ -66,8 +86,12 @@ export class InstrumentContentViewModel {
     this.ready.set(false);
     this.catalogError.set('');
     this.catalogRequest = forkJoin({
-      instruments: this.rootKind === 'scales' ? of([] as Instrument[]) : this.api.instruments(),
-      scales: this.rootKind === 'questions' ? this.api.scales() : of([] as ContentRow[]),
+      instruments: this.instrument
+        ? of([this.instrument])
+        : this.rootKind() === 'scales'
+          ? of([] as Instrument[])
+          : this.api.instruments(),
+      scales: this.rootKind() === 'questions' ? this.api.scales() : of([] as ContentRow[]),
     })
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe({
@@ -82,6 +106,46 @@ export class InstrumentContentViewModel {
         error: (error) => this.catalogError.set(apiError(error)),
       });
   }
+  refreshScales() {
+    if (!this.ready()) return;
+    this.scalesRequest?.unsubscribe();
+    this.scalesRequest = this.api
+      .scales()
+      .pipe(takeUntilDestroyed(this.destroy))
+      .subscribe({
+        next: (rows) => {
+          this.scales.set(rows);
+          this.catalogError.set('');
+          const field = this.form.get('escala_id');
+          if (
+            this.mode() === 'create' &&
+            field?.value &&
+            !rows.some((s) => s.activo && s.id === field.value)
+          ) {
+            field.setValue(null);
+          }
+          this.applyPreferredScale();
+        },
+        error: (error) => this.catalogError.set(apiError(error)),
+      });
+  }
+  preferScale(id: string | null) {
+    this.preferredScale = id;
+    this.applyPreferredScale();
+  }
+  private applyPreferredScale() {
+    if (this.mode() !== 'create' || this.kind() !== 'questions') return;
+    if (this.appliedScale === this.preferredScale) return;
+    const scale = this.scales().find((row) => row.id === this.preferredScale && row.activo);
+    if (
+      scale &&
+      this.form.get('escala_id')?.pristine &&
+      this.form.get('tipo_respuesta')?.pristine
+    ) {
+      this.form.patchValue({ tipo_respuesta: 'ESCALA', escala_id: scale.id });
+      this.appliedScale = scale.id;
+    }
+  }
   scope(): ContentScope {
     return { kind: this.kind(), parentId: this.scale()?.id ?? (this.instrumentId() || undefined) };
   }
@@ -93,11 +157,18 @@ export class InstrumentContentViewModel {
     this.notice.set('');
     this.reload();
   }
-  openOptions(scale: ContentRow) {
+  openOptions(scale: ContentRow, firstOption = false) {
     if (this.busy() || this.saving()) return;
     this.close();
     this.scale.set(scale);
+    if (this.instrument && scale.activo) this.scaleChosen.next(scale.id);
     this.resetList();
+    if (firstOption) {
+      this.mode.set('create');
+      this.modalError.set('');
+      this.suggestedOrder = 1;
+      this.makeForm();
+    }
   }
   backToScales() {
     if (this.busy() || this.saving()) return;
@@ -151,14 +222,20 @@ export class InstrumentContentViewModel {
         error: (error) => this.error.set(apiError(error)),
       });
   }
-  open(mode: ContentMode, row?: ContentRow) {
+  open(mode: ContentMode, row?: ContentRow, batch = false) {
     if (!this.canManage() || this.busy() || this.saving() || this.loading()) return;
     this.detailRequest?.unsubscribe();
     this.mode.set(mode);
+    this.batch.set(batch && mode === 'create' && this.kind() === 'questions');
+    this.batchProgress.set('');
     this.selected.set(null);
     this.modalError.set('');
     this.makeForm();
-    if (mode === 'create' || !row) return;
+    if (mode === 'create') {
+      if (this.instrument && this.form.contains('orden')) this.suggestNextOrder();
+      return;
+    }
+    if (!row) return;
     this.detailLoading.set(true);
     this.detailRequest = this.api
       .get(this.scope(), row.id)
@@ -172,6 +249,25 @@ export class InstrumentContentViewModel {
           this.makeForm(item);
         },
         error: (error) => this.modalError.set(apiError(error)),
+      });
+  }
+  private suggestNextOrder() {
+    const unfiltered = this.applied.search || this.applied.activo ? null : this.page();
+    this.detailLoading.set(true);
+    this.suggestedOrder = 1;
+    this.detailRequest = this.api
+      .nextOrder(this.scope(), unfiltered)
+      .pipe(
+        takeUntilDestroyed(this.destroy),
+        finalize(() => this.detailLoading.set(false)),
+      )
+      .subscribe({
+        next: (order) => {
+          this.suggestedOrder = order;
+          this.form.get('orden')!.setValue(order);
+        },
+        error: () =>
+          this.modalError.set('No se pudo consultar el último orden. Indica una posición libre.'),
       });
   }
   private makeForm(row?: ContentRow) {
@@ -206,10 +302,19 @@ export class InstrumentContentViewModel {
         return { range: true };
       return null;
     });
+    this.appliedScale = null;
+    if (!row && this.kind() === 'questions' && this.instrument && !this.instrument.es_inicial) {
+      this.form.patchValue({ tipo_respuesta: 'ESCALA' });
+    }
+    if (!row) this.applyPreferredScale();
+    this.form.updateValueAndValidity();
+    this.focusRequest.update((n) => n + 1);
   }
   close() {
     if (this.saving()) return;
     this.detailRequest?.unsubscribe();
+    this.batch.set(false);
+    this.batchProgress.set('');
     this.mode.set(null);
     this.selected.set(null);
   }
@@ -229,7 +334,7 @@ export class InstrumentContentViewModel {
       return `Máximo ${control.errors['maxlength'].requiredLength} caracteres.`;
     return 'Este campo es obligatorio.';
   }
-  save() {
+  save(another = false) {
     if (this.saving() || this.detailLoading() || !['create', 'edit'].includes(this.mode() ?? ''))
       return;
     if (this.mode() === 'edit' && !this.selected()) return;
@@ -241,6 +346,10 @@ export class InstrumentContentViewModel {
     this.form.patchValue(data);
     this.form.markAllAsTouched();
     if (this.form.invalid) return;
+    if (this.batch()) {
+      this.saveQuestions(data);
+      return;
+    }
     this.saving.set(true);
     this.modalError.set('');
     const request =
@@ -253,25 +362,91 @@ export class InstrumentContentViewModel {
         finalize(() => this.saving.set(false)),
       )
       .subscribe({
-        next: () => {
+        next: (row) => {
           this.saving.set(false);
-          this.close();
+          if (this.instrument && this.kind() === 'scales' && this.mode() === 'create') {
+            this.openOptions(row, true);
+            this.notice.set('Escala creada. Añade sus opciones de respuesta.');
+            return;
+          }
+          if (another && this.mode() === 'create' && this.form.contains('orden')) {
+            this.suggestedOrder = Math.max(
+              this.suggestedOrder,
+              (row.orden ?? Number(data['orden'])) + 1,
+            );
+            this.makeForm();
+            this.form.get('orden')!.setValue(this.suggestedOrder);
+            if (this.kind() === 'questions') {
+              this.form.patchValue({
+                tipo_respuesta: data['tipo_respuesta'],
+                escala_id: data['escala_id'],
+                obligatoria: data['obligatoria'],
+              });
+            }
+          } else {
+            this.close();
+          }
           this.notice.set('Registro guardado.');
           this.reload();
         },
+        error: (error) => this.showSaveError(error),
+      });
+  }
+  private saveQuestions(data: Record<string, ContentValue>) {
+    const lines = String(data['texto'])
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+    const start = Number(data['orden']);
+    const lastOrder = this.config().fields.find((field) => field.name === 'orden')!.max!;
+    if (start + lines.length - 1 > lastOrder) {
+      this.modalError.set(`El orden de la última pregunta supera el máximo de ${lastOrder}.`);
+      return;
+    }
+    const scope = this.scope();
+    let saved = 0;
+    this.saving.set(true);
+    this.notice.set('');
+    this.modalError.set('');
+    this.batchProgress.set(`Guardando 1 de ${lines.length}…`);
+    from(lines)
+      .pipe(
+        concatMap((texto, i) => this.api.create(scope, { ...data, texto, orden: start + i })),
+        takeUntilDestroyed(this.destroy),
+        finalize(() => this.saving.set(false)),
+      )
+      .subscribe({
+        next: () => {
+          saved++;
+          if (saved < lines.length)
+            this.batchProgress.set(`Guardando ${saved + 1} de ${lines.length}…`);
+        },
+        complete: () => {
+          if (saved !== lines.length || this.destroy.destroyed) return;
+          this.saving.set(false);
+          this.close();
+          this.notice.set(saved === 1 ? '1 pregunta guardada.' : `${saved} preguntas guardadas.`);
+          this.reload();
+        },
         error: (error) => {
-          if (error.status === 400 && error.error && typeof error.error === 'object') {
-            for (const [name, messages] of Object.entries(error.error)) {
-              this.form
-                .get(name)
-                ?.setErrors({
-                  server: validationErrorMessage(messages),
-                });
-            }
-          }
-          this.modalError.set(apiError(error));
+          this.form.patchValue({ texto: lines.slice(saved).join('\n'), orden: start + saved });
+          this.batchProgress.set('');
+          this.showSaveError(error);
+          this.modalError.update(
+            (message) =>
+              `Se guardaron ${saved} de ${lines.length} preguntas. Revisa la primera línea pendiente. ${message}`,
+          );
+          this.reload();
         },
       });
+  }
+  private showSaveError(error: HttpErrorResponse) {
+    if (error.status === 400 && error.error && typeof error.error === 'object') {
+      for (const [name, messages] of Object.entries(error.error)) {
+        this.form.get(name)?.setErrors({ server: validationErrorMessage(messages) });
+      }
+    }
+    this.modalError.set(apiError(error));
   }
   toggle(row: ContentRow) {
     if (this.busy() || this.saving() || this.loading()) return;

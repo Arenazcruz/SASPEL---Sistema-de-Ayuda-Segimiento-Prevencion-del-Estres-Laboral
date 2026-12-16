@@ -1,0 +1,40 @@
+.sa-table-wrap,
+.module-page .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+:is(.sa-content, .module-page) table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  font-size: var(--type-label);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+:is(.sa-content, .module-page) :is(th, td) {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+:is(.sa-content, .module-page) th {
+  background: var(--surface-soft);
+  color: var(--forest);
+  font-weight: 650;
+}
+:is(.sa-table-wrap, .table-wrap) th {
+  white-space: nowrap;
+}
+:is(.sa-content, .module-page) tbody tr:last-child td {
+  border-bottom: 0;
+}
+@media (hover: hover) {
+  :is(.sa-content, .module-page) tbody tr:hover {
+    background: var(--surface-soft);
+  }
+}

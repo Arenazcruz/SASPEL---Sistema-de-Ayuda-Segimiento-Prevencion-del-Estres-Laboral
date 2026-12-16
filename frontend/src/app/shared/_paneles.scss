@@ -1,0 +1,90 @@
+.workspace-main {
+  padding-block: var(--space-5) var(--space-7);
+}
+.role-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 32%);
+  gap: var(--gutter);
+  align-items: center;
+  padding: var(--space-2) 0 var(--space-6);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--line);
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+    color: var(--green);
+    &::before {
+      content: '';
+      flex: 0 0 1.4rem;
+      height: 3px;
+      background: var(--orange);
+    }
+  }
+  h1 {
+    margin: 0;
+    color: var(--forest);
+    font: 500 var(--type-title)/1.08 var(--font-display);
+    letter-spacing: -0.038em;
+    overflow-wrap: anywhere;
+  }
+  p:not(.eyebrow) {
+    margin: var(--space-3) 0 0;
+    color: var(--muted);
+    max-width: 58ch;
+    font-size: var(--type-body);
+    line-height: 1.55;
+  }
+  .button {
+    margin-top: var(--space-4);
+  }
+  .hero-photo {
+    position: relative;
+    align-self: stretch;
+    min-height: 9rem;
+    max-height: 13rem;
+    border-radius: 3rem var(--radius-photo) var(--radius-photo) var(--radius-photo);
+    overflow: hidden;
+  }
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+@media (max-width: 650px) {
+  .workspace-main {
+    padding-top: var(--space-4);
+  }
+  .role-banner {
+    grid-template-columns: minmax(0, 1fr) clamp(4rem, 23vw, 8rem);
+    gap: var(--space-2) var(--space-4);
+    padding-bottom: var(--space-5);
+    margin-bottom: var(--space-5);
+    .hero-text {
+      display: contents;
+    }
+    .eyebrow {
+      grid-column: 1;
+      margin: 0;
+    }
+    h1 {
+      grid-column: 1;
+    }
+    p:not(.eyebrow),
+    .button {
+      grid-column: 1 / -1;
+      margin-top: var(--space-2);
+      justify-self: start;
+    }
+    .hero-photo {
+      grid-area: 1 / 2 / 3 / 3;
+      min-height: 4.5rem;
+      max-height: 8rem;
+      border-radius: var(--radius-photo) var(--radius-control);
+    }
+  }
+}

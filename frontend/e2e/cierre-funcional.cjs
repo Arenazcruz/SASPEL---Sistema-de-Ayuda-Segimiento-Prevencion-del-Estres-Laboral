@@ -84,11 +84,17 @@ await worker.goto(base + '/dashboard/trabajador/resultados');
     await worker.getByRole('table').waitFor();
     assert.equal(await worker.locator('tbody tr').count(), 2);
     await worker.getByRole('img', {name:/Puntajes en orden temporal/}).waitFor();
-    assert.match(await worker.locator('svg polyline').getAttribute('points'), /^20,/);
+    const historicalChart = worker.getByRole('img',{name:/Puntajes en orden temporal/}).first();
+    assert.ok(await historicalChart.evaluate(canvas => canvas instanceof HTMLCanvasElement && canvas.width > 0 && canvas.height > 0));
+    assert.ok(await worker.locator('.module-page table tbody tr').count() >= 2);
     await screenshot(worker, 'evolucion-desktop');
     await worker.setViewportSize({ width: 390, height: 844 });
     await screenshot(worker, 'evolucion-mobile');
-    assert.ok(await worker.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Desbordamiento móvil');
+    const mobileLayout = await worker.evaluate(() => ({
+      overflow: document.documentElement.scrollWidth - innerWidth,
+      elements: [...document.querySelectorAll('main *')].filter(el=>el.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(el=>el.tagName+'.'+el.className)
+    }));
+    assert.ok(mobileLayout.overflow <= 1, 'Desbordamiento móvil '+mobileLayout.overflow+' px '+mobileLayout.elements.join(', '));
     await psy.goto(base + `/dashboard/psicologo/seguimientos/${fixture.seguimiento}/recomendaciones`);
     await psy.getByLabel('Texto', { exact: true }).fill('Recomendación de demostración sin datos clínicos.');
     await psy.getByRole('button', { name: 'Guardar', exact: true }).click();

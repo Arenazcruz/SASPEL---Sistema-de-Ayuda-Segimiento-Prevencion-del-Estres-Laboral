@@ -1,0 +1,45 @@
+<div class="page-body workspace-main wellbeing">
+  <header class="role-home-heading">
+    <div>
+      <p class="eyebrow">Bienestar personal</p>
+      <h1>{{ vm.panel()?.title }}</h1>
+      <p>Hola, {{ vm.displayName() }}. {{ vm.panel()?.description }}</p>
+    </div>
+    @if (vm.user()?.role === 'TRABAJADOR') {
+      <a class="button" routerLink="/dashboard/trabajador/animo"
+        ><i class="pi pi-heart" aria-hidden="true"></i>Registrar mi ánimo</a
+      >
+    }
+  </header>
+  @if (vm.user()?.role === 'TRABAJADOR') {
+    <app-evaluaciones-pendientes />
+  }
+  <app-indicadores titulo="Mi actividad" />
+  <div class="wellbeing-links">
+    <div>
+      @if (vm.user()?.role === 'TRABAJADOR') {
+        @for (section of sections; track section.title) {
+          <section class="task-section">
+            <h2>{{ section.title }}</h2>
+            <div class="task-list">
+              @for (task of section.tasks; track task.path) {
+                <a [routerLink]="'/dashboard/trabajador/' + task.path"
+                  ><i [class]="'pi pi-' + task.icon" aria-hidden="true"></i
+                  ><span>{{ task.label }}</span
+                  ><i class="pi pi-angle-right" aria-hidden="true"></i
+                ></a>
+              }
+            </div>
+          </section>
+        }
+      }
+      @if (vm.user()?.role === 'ADMIN') {
+        <nav aria-label="Gestión institucional" class="task-list">
+          <a routerLink="/dashboard/reportes">Reportes operativos</a
+          ><a routerLink="/dashboard/admin/catalogo-factores">Configurar factores psicosociales</a
+          ><a routerLink="/dashboard/administracion/auditoria">Auditoria</a>
+        </nav>
+      }
+    </div>
+  </div>
+</div>

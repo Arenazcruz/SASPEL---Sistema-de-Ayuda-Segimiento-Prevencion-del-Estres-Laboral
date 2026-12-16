@@ -1,0 +1,88 @@
+.audit-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-block: var(--space-4);
+  color: var(--muted);
+  font-size: var(--type-label);
+
+  p { margin: 0; }
+}
+
+.audit-list {
+  display: grid;
+  // El primer grupo da la altura de cinco tarjetas, incluso cuando los datos ocupan varias líneas.
+  grid-template-rows: auto;
+  grid-auto-rows: 0;
+  overflow-y: auto;
+  border-radius: var(--radius-panel);
+
+  &.scrollable {
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--control-border) var(--surface-soft);
+  }
+}
+
+.audit-batch {
+  display: grid;
+  align-content: start;
+  grid-auto-rows: max-content;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.audit-batch + .audit-batch {
+  padding-block-start: var(--space-2);
+}
+
+.audit-batch > .audit-card {
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+}
+
+.audit-card header,
+.audit-card dl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+}
+
+.audit-card header {
+  justify-content: space-between;
+}
+
+.audit-card h2 {
+  margin: 0;
+  font-size: var(--type-body);
+}
+
+.audit-card header span,
+.audit-card dt {
+  color: var(--muted);
+}
+
+.audit-card header span,
+.audit-card dl {
+  font-size: var(--type-label);
+}
+
+.audit-card dl {
+  margin: var(--space-2) 0 0;
+}
+
+.audit-card dl > div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.audit-card dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

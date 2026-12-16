@@ -26,6 +26,7 @@ export const routes: Routes = [
   },
   {
     path: 'primer-acceso',
+    loadComponent: () => import('./features/primer-acceso/acceso-layout').then(m => m.AccesoLayout),
     canActivate: [authGuard],
     canActivateChild: [primerAccesoGuard],
     children: [
@@ -46,12 +47,13 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
+    loadComponent: () => import('./shared/workspace/workspace-layout').then(m => m.WorkspaceLayout),
     canActivate: [authGuard],
     canActivateChild: [primerAccesoGuard],
     runGuardsAndResolvers: 'always',
     children: [
       {path:'perfil',loadComponent:()=>import('./features/perfil/perfil').then(m=>m.PerfilComponent)},
-      {path:'administracion/auditoria',data:{roles:['ADMIN','SUPERADMIN'],modo:'auditoria'},canActivate:[roleGuard],loadComponent:()=>import('./features/gobierno/gobierno').then(m=>m.GobiernoComponent)},
+      {path:'administracion/auditoria',title:'Auditoria',data:{roles:['ADMIN','SUPERADMIN'],modo:'auditoria'},canActivate:[roleGuard],loadComponent:()=>import('./features/gobierno/gobierno').then(m=>m.GobiernoComponent)},
       {path:'administracion/politicas',data:{role:'SUPERADMIN',modo:'politicas'},canActivate:[roleGuard],loadComponent:()=>import('./features/gobierno/gobierno').then(m=>m.GobiernoComponent)},
       {path:'trabajador/evolucion',data:{role:'TRABAJADOR'},canActivate:[roleGuard],loadComponent:()=>import('./features/evolucion/evolucion').then(m=>m.EvolucionComponent)},
       {path:'psicologo/trabajadores/:trabajadorId/evolucion',data:{role:'PSICOLOGO'},canActivate:[roleGuard],loadComponent:()=>import('./features/evolucion/evolucion').then(m=>m.EvolucionComponent)},
@@ -74,8 +76,6 @@ export const routes: Routes = [
         data: { role: 'SUPERADMIN' },
         canActivate: [roleGuard],
         canActivateChild: [superadminChildGuard],
-        loadComponent: () =>
-          import('./features/superadmin/layout/superadmin-layout').then((m) => m.SuperadminLayout),
         loadChildren: () =>
           import('./features/superadmin/superadmin.routes').then((m) => m.SUPERADMIN_ROUTES),
         title: 'Superadmin · SASPEL',
@@ -83,7 +83,6 @@ export const routes: Routes = [
       {
         path:'admin',data:{role:'ADMIN'},canActivate:[roleGuard],canActivateChild:[superadminChildGuard],
         providers:ADMIN_PROVIDERS,
-        loadComponent:()=>import('./features/superadmin/layout/superadmin-layout').then(m=>m.SuperadminLayout),
         loadChildren:()=>import('./features/admin/admin.routes').then(m=>m.ADMIN_ROUTES),title:'Administración institucional · SASPEL',
       },
       {

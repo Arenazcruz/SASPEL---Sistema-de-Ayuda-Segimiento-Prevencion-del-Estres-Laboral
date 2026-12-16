@@ -1,0 +1,33 @@
+<header class="access-bar">
+  <div>
+    <app-brand />
+    <button type="button" class="exit" (click)="auth.logout()">
+      <i class="pi pi-sign-out" aria-hidden="true"></i>Cerrar sesión
+    </button>
+  </div>
+</header>
+<main class="access-frame">
+  <aside aria-label="Pasos del acceso institucional">
+    <div class="intro">
+      <i class="pi pi-shield" aria-hidden="true"></i>
+      <h2>Acceso institucional</h2>
+      <p>Protege tu cuenta y revisa cómo se utiliza tu información en SASPEL.</p>
+    </div>
+    <ol>
+      <li [attr.aria-current]="passwordStep() ? 'step' : null" [class.done]="!passwordStep()">
+        <span aria-hidden="true">
+          @if (passwordStep()) {
+            1
+          } @else {
+            <i class="pi pi-check"></i>
+          }
+        </span>
+        Contraseña personal
+      </li>
+      <li [attr.aria-current]="passwordStep() ? null : 'step'">
+        <span aria-hidden="true">2</span>Políticas institucionales
+      </li>
+    </ol>
+  </aside>
+  <div class="step-content"><router-outlet /></div>
+</main>

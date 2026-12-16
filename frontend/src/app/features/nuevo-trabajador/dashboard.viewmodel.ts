@@ -21,6 +21,9 @@ export class NuevoTrabajadorDashboardViewModel {
   );
   readonly primerNombre = computed(() => this.user()?.first_name.trim().split(/\s+/)[0] ?? '');
   readonly evaluacion = signal<EvaluacionInicial | null>(null);
+  readonly pasosCompletados = computed(() =>
+    1 + Number(this.user()?.primer_acceso?.completo === true) + Number(this.evaluacion()?.estado === 'COMPLETADA')
+  );
   readonly loading = signal(false);
   readonly error = signal('');
   readonly starting = signal(false);

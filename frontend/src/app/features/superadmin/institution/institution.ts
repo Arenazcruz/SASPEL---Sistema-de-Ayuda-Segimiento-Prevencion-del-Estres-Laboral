@@ -1,3 +1,7 @@
+import { TableModule } from 'primeng/table';
+import { InputText } from 'primeng/inputtext';
+import { Textarea } from 'primeng/textarea';
+import { ButtonDirective } from 'primeng/button';
 /**
  * Pantalla compartida de áreas y cargos. InstitutionViewModel lee kind de la ruta, carga el
  * catálogo y gestiona alta, edición y activación con SuperadminService. Desactivar conserva
@@ -121,11 +125,11 @@ export class InstitutionViewModel {
 
 @Component({
   selector: 'app-institution',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [TableModule, InputText, Textarea, ButtonDirective, ReactiveFormsModule, RouterLink],
   providers: [InstitutionViewModel],
   template: `
     <p class="eyebrow">ADMINISTRACIÓN / INSTITUCIÓN</p>
-    <h1>{{ vm.title }}</h1>
+    <h1 id="institution-list-title">{{ vm.title }}</h1>
     <p>Administra las opciones institucionales disponibles al registrar personas.</p>
     @if (vm.error()) {
       <p class="sa-error" role="alert">
@@ -139,19 +143,19 @@ export class InstitutionViewModel {
       <h2>{{ vm.editing() ? 'Editar registro' : 'Nuevo registro' }}</h2>
       <div class="sa-form-grid">
         <label
-          >Nombre *<input formControlName="nombre" maxlength="150" />
+          >Nombre *<input pInputText formControlName="nombre" maxlength="150" />
           @if (vm.form.controls.nombre.touched && vm.form.controls.nombre.invalid) {
             <small class="sa-field-error">El nombre es obligatorio.</small>
           }
         </label>
         <label
-          >Descripción<textarea formControlName="descripcion" rows="2" maxlength="5000"></textarea>
+          >Descripción<textarea pTextarea formControlName="descripcion" rows="2" maxlength="5000"></textarea>
         </label>
       </div>
       <div class="sa-actions">
-        <button class="button button-small" [disabled]="vm.busy()">Guardar</button>
+        <button pButton class="button button-small" [disabled]="vm.busy()">Guardar</button>
         @if (vm.editing()) {
-          <button class="button button-outline button-small" type="button" (click)="vm.cancel()">
+          <button pButton class="button button-outline button-small" type="button" (click)="vm.cancel()">
             Cancelar edición
           </button>
         }
@@ -161,19 +165,14 @@ export class InstitutionViewModel {
       <p role="status">Cargando registros…</p>
     }
     <section class="sa-panel">
-      <div class="sa-table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Nombre</th>
-              <th>Descripción</th>
-              <th>Estado</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (item of vm.items(); track item.id) {
-              <tr>
+      <div class="sa-table-wrap" role="region" tabindex="0" aria-labelledby="institution-list-title">
+        <p-table [value]="vm.items() || []"><ng-template #header><tr>
+              <th scope="col">Nombre</th>
+              <th scope="col">Descripción</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
+            </tr></ng-template>
+<ng-template #body let-item><tr>
                 <td>{{ item.nombre }}</td>
                 <td>{{ item.descripcion || '—' }}</td>
                 <td>
@@ -192,14 +191,10 @@ export class InstitutionViewModel {
                     </button>
                   </div>
                 </td>
-              </tr>
-            } @empty {
-              <tr>
+              </tr></ng-template>
+<ng-template #emptymessage><tr>
                 <td colspan="4">Todavía no hay registros.</td>
-              </tr>
-            }
-          </tbody>
-        </table>
+              </tr></ng-template></p-table>
       </div>
     </section>
   `,

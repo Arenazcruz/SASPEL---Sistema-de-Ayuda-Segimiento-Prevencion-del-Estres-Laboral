@@ -1,3 +1,5 @@
+import { InputText } from 'primeng/inputtext';
+import { ButtonDirective } from 'primeng/button';
 /**
  * Formulario de alta/edición personal. UserFormViewModel distingue operación por ID de ruta y
  * carga catálogos; editar la plantilla en user-form.html y las reglas de envío en el
@@ -10,7 +12,7 @@ import { UserFormViewModel } from './user-form.viewmodel';
 
 @Component({
   selector: 'app-user-form',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [InputText, ButtonDirective, ReactiveFormsModule, RouterLink],
   providers: [UserFormViewModel],
   templateUrl: './user-form.html',
 })

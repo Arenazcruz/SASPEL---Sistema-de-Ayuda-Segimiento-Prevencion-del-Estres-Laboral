@@ -1,5 +1,59 @@
-<section aria-labelledby="indicadores-title" [attr.aria-busy]="vm.loading()"><h2 id="indicadores-title">Indicadores operativos</h2>
-<button class="button button-outline" (click)="vm.load()" [disabled]="vm.loading()">Actualizar indicadores</button>
-@if(vm.loading()){<p role="status">Cargando indicadores…</p>}
-@if(vm.error()){<p role="alert">{{vm.error()}}</p>}
-@if(vm.datos();as data){<p>Actualizado: {{data.actualizado|date:'short'}}</p><div class="cards">@for(card of data.indicadores;track card.clave){<article>{{card.etiqueta}}<strong>{{card.valor}}</strong></article>}</div>@if(vm.vacio()){<p>No hay actividad disponible en tu alcance actual.</p>}}</section>
+<section class="metrics" aria-labelledby="indicadores-title" [attr.aria-busy]="vm.loading()">
+  <div class="metrics-heading">
+    <h2 id="indicadores-title">{{ titulo() }}</h2>
+    <button
+      class="refresh"
+      type="button"
+      aria-label="Actualizar indicadores"
+      (click)="vm.load()"
+      [disabled]="vm.loading()"
+    >
+      Actualizar
+    </button>
+  </div>
+  @if (vm.loading()) {
+    <app-carga>Cargando indicadores…</app-carga>
+  }
+  @if (vm.error()) {
+    <p class="notice notice-danger" role="alert">{{ vm.error() }}</p>
+  }
+  @if (vm.datos(); as data) {
+    <p class="timestamp">Actualizado el {{ data.actualizado | date: 'dd/MM/yyyy HH:mm' }}</p>
+    @if (vm.prioridades().length) {
+      <div class="priority-grid">
+        @for (item of vm.prioridades(); track item.clave) {
+          <a [routerLink]="item.ruta">
+            <span>{{ item.etiqueta }}</span
+            ><strong>{{ item.valor }}</strong>
+            <span class="priority-action"
+              >{{ item.accion }} <i class="pi pi-arrow-right" aria-hidden="true"></i
+            ></span>
+          </a>
+        }
+      </div>
+    }
+    @if (vm.prioridades().length && vm.restantes().length) {
+      <details class="more-metrics">
+        <summary>Más indicadores ({{ vm.restantes().length }})</summary>
+        <ng-container [ngTemplateOutlet]="metricas" />
+      </details>
+    } @else if (vm.restantes().length) {
+      <ng-container [ngTemplateOutlet]="metricas" />
+    }
+    <ng-template #metricas>
+    <dl class="metric-values">
+      @for (card of vm.restantes(); track card.clave) {
+        <div>
+          <dt>{{ card.etiqueta }}</dt>
+          <dd>{{ card.valor }}</dd>
+        </div>
+      }
+    </dl>
+    </ng-template>
+    @if (vm.vacio()) {
+      <p class="notice notice-empty" role="status">
+        No hay actividad disponible en tu alcance actual.
+      </p>
+    }
+  }
+</section>

@@ -1,63 +1,21 @@
 :host {
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
-}
-.dashboard-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  padding-block: 28px;
-  border-bottom: 1px solid var(--line);
-}
-.session {
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-.identity {
-  display: grid;
-  gap: 5px;
-  text-align: right;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-.identity span {
-  color: var(--muted);
-  font-size: 12px;
-}
-.dashboard-main {
-  flex: 1;
-  padding-block: 44px;
-}
-.greeting {
-  margin-bottom: 30px;
-}
-h1 {
-  font-size: clamp(28px, 4vw, 42px);
-  line-height: 1.2;
-  letter-spacing: -1px;
-  margin-bottom: 12px;
-  overflow-wrap: anywhere;
 }
 p {
   line-height: 1.75;
   color: var(--muted);
 }
-.greeting > p:last-child {
-  margin-bottom: 0;
-}
 .dashboard-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 24px;
 }
 .card {
-  padding: 30px;
+  padding: clamp(1.25rem, 2.8vw, 2.4rem);
   border: 1px solid var(--line);
-  border-radius: 14px;
-  background: white;
+  border-radius: var(--radius-panel);
+  background: var(--surface);
   min-width: 0;
 }
 h2 {
@@ -70,7 +28,9 @@ h3 {
   overflow-wrap: anywhere;
 }
 .welcome {
-  background: #edf2e9;
+  border-color: transparent;
+  background: transparent;
+  padding-block: 0;
 }
 .clinical-note {
   font-size: 13px;
@@ -79,6 +39,7 @@ h3 {
   margin-bottom: 0;
 }
 .evaluation {
+  align-self: start;
   border-top: 4px solid var(--green);
 }
 .evaluation-message {
@@ -88,7 +49,7 @@ h3 {
 .status {
   display: inline-block;
   border-radius: 20px;
-  background: #f0f3ed;
+  background: var(--cream);
   color: var(--ink);
   padding: 6px 12px;
   font-size: 12px;
@@ -120,6 +81,11 @@ dd {
 .availability {
   font-size: 12px;
   margin: 8px 0 0;
+}
+.process {
+  background: transparent;
+  border: 0;
+  padding-inline: 0;
 }
 .process,
 .privacy {
@@ -163,11 +129,7 @@ li p {
   max-width: 940px;
   margin: 0;
 }
-.dashboard-footer {
-  padding-bottom: 26px;
-  color: var(--muted);
-  font-size: 12px;
-}
+
 @media (max-width: 850px) {
   .dashboard-grid {
     grid-template-columns: 1fr;
@@ -175,37 +137,127 @@ li p {
   ol {
     grid-template-columns: repeat(2, 1fr);
   }
-  .session {
-    gap: 14px;
-  }
 }
 @media (max-width: 600px) {
-  .wrap {
-    width: calc(100% - 32px);
-  }
-  .dashboard-header {
-    align-items: start;
-    flex-direction: column;
-  }
-  .session {
-    width: 100%;
-    justify-content: space-between;
-  }
-  .identity {
-    text-align: left;
-    min-width: 0;
-  }
-  .session button {
-    flex-shrink: 0;
-  }
   .card {
-    padding: 22px;
+    padding: 1.1rem;
   }
-  .dashboard-main {
-    padding-block: 28px;
+  .welcome {
+    padding: 0;
   }
   ol {
     grid-template-columns: 1fr;
     gap: 18px;
   }
+}
+
+.arrival-intro {
+  padding: 0.4rem 0 clamp(1.25rem, 3vw, 2.5rem);
+}
+.arrival-intro h1 {
+  font: 500 clamp(2.35rem, 4.3vw, 4.2rem)/1.05 var(--font-display);
+  color: var(--forest);
+  letter-spacing: -0.045em;
+  margin: 0.45rem 0 0.7rem;
+  overflow-wrap: anywhere;
+}
+.arrival-intro > p:last-child {
+  margin: 0;
+}
+.arrival-photo {
+  display: block;
+  width: 100%;
+  height: clamp(8rem, 14vw, 13rem);
+  object-fit: cover;
+  object-position: 50% 43%;
+  border-radius: var(--radius-photo);
+  margin-bottom: 1.1rem;
+}
+.evaluation-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  color: var(--forest);
+  background: var(--cream);
+  border-radius: 0.8rem;
+  margin-bottom: 1rem;
+}
+.evaluation-icon i {
+  font-size: 1.4rem;
+}
+.evaluation .status {
+  margin-bottom: 0.3rem;
+}
+.privacy {
+  position: relative;
+  padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--orange);
+  background: var(--surface-warm);
+}
+@media (max-width: 850px) {
+  .welcome {
+    padding: 0;
+  }
+  .arrival-photo {
+    height: 10rem;
+  }
+}
+
+.arrival-progress {
+  align-self: start;
+}
+.arrival-steps {
+  display: block;
+  margin: 0 0 var(--space-4);
+  counter-reset: paso;
+  li {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0.25rem 0.75rem;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0.75rem 0;
+    counter-increment: paso;
+  }
+  li::before {
+    content: counter(paso);
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    align-self: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--forest);
+  }
+  li.current::before {
+    background: var(--cream);
+  }
+  small {
+    grid-column: 2;
+    color: var(--muted);
+  }
+}
+.onboarding-guide {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--line);
+}
+.onboarding-guide summary {
+  cursor: pointer;
+  color: var(--forest);
+  padding: var(--space-4) 0;
+  font-weight: 600;
+}
+
+.arrival-meter {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--forest);
+}
+.arrival-meter progress {
+  width: 100%;
+  height: 0.7rem;
 }

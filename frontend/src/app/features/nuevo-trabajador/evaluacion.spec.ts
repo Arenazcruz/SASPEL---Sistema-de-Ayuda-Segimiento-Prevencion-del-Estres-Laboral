@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter, Router } from '@angular/router';
-import { RouterTestingHarness } from '@angular/router/testing';
+import { WorkspaceHarness as RouterTestingHarness } from '../../../testing/workspace-harness';
 import { of } from 'rxjs';
 import { routes } from '../../app.routes';
 import { API_URL } from '../../core/auth/api-url';
@@ -162,7 +162,7 @@ describe('Formulario dinámico de evaluación', () => {
     await fixture.whenStable();
     expect(fixture.componentInstance.vm.respondidas()).toBe(1);
     expect(element.textContent).toContain('1 de 4 preguntas respondidas');
-    expect(element.querySelector('progress')?.value).toBe(25);
+    expect(element.querySelector('[role="progressbar"]')?.getAttribute('aria-valuenow')).toBe('25');
   });
 
   it('guarda respuestas parciales sin exigir todas las obligatorias', async () => {
@@ -606,6 +606,7 @@ describe('Navegación dashboard y evaluación', () => {
     resumed.vm.continuar();
     await harness.fixture.whenStable();
     expect(TestBed.inject(Router).url).toBe(worker.dashboard_path);
+    http.expectOne('/api/trabajador/instrumentos/').flush({asignaciones:[]});
     http.expectOne('/api/dashboard/').flush({rol:'TRABAJADOR',actualizado:'2026-10-16',indicadores:[]});
   });
 
@@ -634,6 +635,7 @@ describe('Navegación dashboard y evaluación', () => {
     http.expectNone(URL);
     http.expectNone('/api/nuevo-trabajador/dashboard/');
     expect(harness.routeNativeElement?.querySelector('app-evaluacion-pregunta')).toBeNull();
+    http.expectOne('/api/trabajador/instrumentos/').flush({asignaciones:[]});
     http.expectOne('/api/dashboard/').flush({rol:'TRABAJADOR',actualizado:'2026-10-16',indicadores:[]});
   });
 
@@ -654,6 +656,7 @@ describe('Navegación dashboard y evaluación', () => {
     await harness.navigateByUrl(PATH);
     expect(TestBed.inject(Router).url).toBe(worker.dashboard_path);
     http.expectNone('/api/nuevo-trabajador/dashboard/');
+    http.expectOne('/api/trabajador/instrumentos/').flush({asignaciones:[]});
     http.expectOne('/api/dashboard/').flush({rol:'TRABAJADOR',actualizado:'2026-10-16',indicadores:[]});
   });
 
