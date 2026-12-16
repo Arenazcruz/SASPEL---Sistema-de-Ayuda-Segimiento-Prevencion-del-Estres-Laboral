@@ -49,6 +49,40 @@ describe('Flujos de cierre funcional H4',()=>{
  it('auditoría pagina y limpia resultados al fallar',()=>{
   route.snapshot.data={modo:'auditoria'};const vm=TestBed.createComponent(GobiernoComponent).componentInstance.vm;http.expectOne('/api/administracion/auditoria/?page=1').flush({count:51,page:1,page_size:50,results:[]});vm.pagina(1);http.expectOne('/api/administracion/auditoria/?page=2').flush({detail:'No autorizado'},{status:403,statusText:'Forbidden'});expect(vm.eventos()).toBeNull();
  });
+ it('añade eventos sin duplicados con los filtros aplicados y permite reintentar la carga', () => {
+   route.snapshot.data = { modo: 'auditoria' };
+   const vm = TestBed.createComponent(GobiernoComponent).componentInstance.vm;
+   const url = '/api/administracion/auditoria/?page=';
+   http.expectOne(url + '1').flush({ count: 3, page: 1, page_size: 2, results: [{ id: 'a' }, { id: 'b' }] });
+   vm.entidad = 'usuario';
+   vm.cargarMas();
+   vm.cargarMas();
+   http.expectOne(url + '2').flush({}, { status: 503, statusText: 'Unavailable' });
+   expect(vm.eventos()?.results.map(e => e.id)).toEqual(['a', 'b']);
+   expect(vm.errorMas()).toBeTruthy();
+   vm.cargarMas();
+   http.expectOne(url + '2').flush({ count: 4, page: 2, page_size: 2, results: [{ id: 'b' }, { id: 'c' }] });
+   expect(vm.eventos()?.results.map(e => e.id)).toEqual(['a', 'b', 'c']);
+   expect(vm.errorMas()).toBe('');
+   expect(vm.hayMas()).toBe(false);
+ });
+ it('cancela la carga incremental al filtrar y respeta la pérdida de acceso', () => {
+   route.snapshot.data = { modo: 'auditoria' };
+   const vm = TestBed.createComponent(GobiernoComponent).componentInstance.vm;
+   const url = '/api/administracion/auditoria/?page=';
+   const first = { count: 51, page: 1, page_size: 50, results: [{ id: 'a' }] };
+   http.expectOne(url + '1').flush(first);
+   vm.cargarMas();
+   const pendiente = http.expectOne(url + '2');
+   vm.entidad = 'usuario';
+   vm.filtrar();
+   expect(pendiente.cancelled).toBe(true);
+   http.expectOne(url + '1&entidad=usuario').flush(first);
+   vm.cargarMas();
+   http.expectOne(url + '2&entidad=usuario').flush({}, { status: 403, statusText: 'Forbidden' });
+   expect(vm.eventos()).toBeNull();
+   expect(vm.error()).toBeTruthy();
+ });
  it('perfil solo envía campos personales permitidos',()=>{
   const vm=TestBed.createComponent(PerfilComponent).componentInstance.vm;
   http.expectOne('/api/perfil/').flush({first_name:'Ana',last_name:'Prueba',apellido_materno:'',telefono:'',fecha_nacimiento:null,sexo:'',email:'sintetico@saspel.com',codigo_empleado:'DEMO',area:'Área',cargo:'Cargo'});vm.form.telefono='71234567';vm.guardar();const r=http.expectOne('/api/perfil/');expect(r.request.method).toBe('PATCH');expect(r.request.body.codigo_empleado).toBeUndefined();expect(r.request.body.email).toBeUndefined();r.flush({detail:'Validación'},{status:400,statusText:'Bad Request'});expect(vm.form.telefono).toBe('71234567');

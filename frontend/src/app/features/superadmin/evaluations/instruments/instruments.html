@@ -64,6 +64,7 @@
               </td>
               <td>
                 <div class="sa-row-actions">
+                  <a [routerLink]="[catalogPath, item.id, 'configurar']">Configurar contenido</a>
                   <button type="button" (click)="vm.open('detail', item)">Ver</button>
                   <button type="button" (click)="vm.open('edit', item)">Editar</button>
                   <button
@@ -138,7 +139,7 @@
       </button>
     }
   } @else if (vm.mode() === 'create' || (vm.mode() === 'edit' && vm.selected())) {
-    <form [formGroup]="vm.form" (ngSubmit)="vm.save()" novalidate>
+    <form [formGroup]="vm.form" (ngSubmit)="save()" novalidate>
       <fieldset [disabled]="vm.saving()" class="sa-panel">
         <div class="sa-form-grid">
           <label
@@ -158,7 +159,7 @@
               formControlName="version"
               maxlength="50"
               [attr.aria-invalid]="!!vm.fieldError('version')"
-              aria-describedby="version-error"
+              [attr.aria-describedby]="vm.fieldError('version') ? 'version-ayuda version-error' : 'version-ayuda'"
             />
             @if (vm.fieldError('version')) {
               <small id="version-error" class="sa-field-error">{{
@@ -184,10 +185,11 @@
             >Instrucciones<textarea pTextarea formControlName="instrucciones" rows="5"></textarea>
           </label>
         </div>
+        <p id="version-ayuda" class="sa-help">La combinación de código y versión debe ser única.</p>
         <label class="sa-check"
-          ><input type="checkbox" formControlName="es_inicial" />Para evaluación inicial</label
+          ><input type="checkbox" formControlName="es_inicial" aria-describedby="uso-instrumento" />Para evaluación inicial</label
         >
-        <p class="sa-help">La combinación de código y versión debe ser única.</p>
+        <p id="uso-instrumento" class="sa-help">Deja esta casilla desmarcada para que el psicólogo pueda asignar el instrumento a un trabajador.</p>
       </fieldset>
       <div class="sa-actions">
         <button pButton class="button" type="submit" [disabled]="vm.saving()">
@@ -195,10 +197,13 @@
             vm.saving()
               ? 'Guardando…'
               : vm.mode() === 'create'
-                ? 'Crear instrumento'
+                ? 'Crear y configurar'
                 : 'Guardar cambios'
           }}
         </button>
+        @if (vm.mode() === 'create') {
+          <button pButton class="button button-outline" type="button" (click)="vm.save()" [disabled]="vm.saving()">Solo crear</button>
+        }
         <button pButton class="button button-outline" type="button" (click)="close()" [disabled]="vm.saving()">Cancelar</button>
       </div>
     </form>

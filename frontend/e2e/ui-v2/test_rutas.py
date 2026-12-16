@@ -21,10 +21,19 @@ class Recorridos(LiveServerTestCase):
             call_command('seed_demo')
 
         worker = m.Usuario.objects.get(email='demo.trab@saspel.com')
+        admin = m.Usuario.objects.get(email='demo.admin@saspel.com')
+        cargo = m.CargoInstitucional.objects.first()
+        m.EventoAuditoria.objects.bulk_create([
+            m.EventoAuditoria(actor=admin, entidad='cargoinstitucional', entidad_id=cargo.pk,
+                              accion='CREAR' if i < 5 else 'ACTUALIZAR', estado='CORRECTO')
+            for i in range(55)
+        ])
         ids = {
+            'admin': str(admin.pk),
             'worker': str(worker.pk),
             'seg': str(m.Seguimiento.objects.filter(trabajador=worker).first().pk),
             'area': str(m.AreaInstitucional.objects.first().pk),
+            'instrumento': str(m.InstrumentoPsicologico.objects.filter(activo=True).first().pk),
             'resultado': str(m.ResultadoInstrumento.objects.filter(aplicacion__asignacion__trabajador=worker).first().pk),
             'asignacion': str(m.AsignacionInstrumento.objects.filter(trabajador=worker).first().pk),
         }

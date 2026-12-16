@@ -1,5 +1,5 @@
 <div class="workspace-main professional" [attr.aria-busy]="vm.loading()">
-  <div class="practice-heading">
+  <div class="role-home-heading">
     <div>
       <p class="eyebrow">Atención profesional</p>
       <h1>Panel del psicólogo</h1>
@@ -9,6 +9,8 @@
       ><i class="pi pi-calendar" aria-hidden="true"></i>Mi agenda y citas</a
     >
   </div>
+  <app-indicadores titulo="Actividad asistencial" />
+  <app-proximas-citas />
   <section class="caseload" aria-labelledby="workers-title">
     <div class="caseload-intro">
       <i class="pi pi-users" aria-hidden="true"></i>
@@ -54,7 +56,7 @@
     </div>
   </section>
   <div class="professional-footer">
-    <app-indicadores /><a class="button button-outline" routerLink="/dashboard/reportes"
+    <a class="button button-outline" routerLink="/dashboard/reportes"
       ><i class="pi pi-chart-bar" aria-hidden="true"></i>Reportes operativos</a
     >
   </div>

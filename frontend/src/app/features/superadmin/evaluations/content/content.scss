@@ -15,6 +15,45 @@
 .sa-field-error {
   display: block;
 }
+.content-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.inline-editor {
+  margin-bottom: var(--space-5);
+}
+.inline-editor h2 {
+  margin-block: 0 var(--space-3);
+  color: var(--forest);
+}
+.inline-editor .sa-form-grid {
+  gap: var(--space-3) var(--space-4);
+}
+@media (min-width: 51rem) {
+  .inline-editor .question-fields {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    label {
+      grid-column: span 2;
+    }
+    .wide {
+      grid-column: 1 / -1;
+    }
+    .sa-check {
+      grid-column: span 3;
+    }
+  }
+}
+.filter-disclosure {
+  margin-bottom: var(--space-3);
+}
+.filter-disclosure summary {
+  width: fit-content;
+  padding-block: var(--space-2);
+  color: var(--green);
+  font-weight: 600;
+  cursor: pointer;
+}
 @media (max-width: 650px) {
   .content-filters {
     grid-template-columns: 1fr;

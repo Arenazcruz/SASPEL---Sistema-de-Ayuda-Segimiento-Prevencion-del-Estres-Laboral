@@ -1,7 +1,7 @@
-import {ADMINISTRATION_CONTEXT} from '../../administration-context';
+import { ADMINISTRATION_CONTEXT } from '../../administration-context';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { EMPTY, expand, reduce } from 'rxjs';
+import { EMPTY, expand, map, of, reduce, switchMap } from 'rxjs';
 import { API_URL } from '../../../../core/auth/api-url';
 import { Instrument } from '../instruments/instruments.models';
 import { ContentPage, ContentRow, ContentScope, ContentValue } from './content.models';
@@ -20,6 +20,16 @@ export class InstrumentContentService {
     for (const [key, value] of Object.entries(filters))
       if (value !== '') params = params.set(key, value);
     return this.http.get<ContentPage>(this.path(scope), { params });
+  }
+  nextOrder(scope: ContentScope, unfilteredPage: ContentPage | null) {
+    const current = unfilteredPage ? of(unfilteredPage) : this.list(scope, { page: 1 });
+    return current.pipe(
+      switchMap((page) => {
+        const last = Math.max(1, Math.ceil(page.count / page.page_size));
+        return page.page === last ? of(page) : this.list(scope, { page: last });
+      }),
+      map((page) => 1 + page.results.reduce((max, row) => Math.max(max, row.orden ?? 0), 0)),
+    );
   }
   get(scope: ContentScope, id: string) {
     return this.http.get<ContentRow>(`${this.path(scope)}${id}/`);

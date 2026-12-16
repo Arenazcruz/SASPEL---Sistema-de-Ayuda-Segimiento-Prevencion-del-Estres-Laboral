@@ -1,6 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter, Router } from '@angular/router';
 import { API_URL } from '../../../../core/auth/api-url';
 import { Instruments } from './instruments';
 import { Instrument } from './instruments.models';
@@ -35,6 +36,7 @@ describe('Instrumentos T25-A', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideRouter([]),
         { provide: API_URL, useValue: '/api' },
       ],
     });
@@ -103,6 +105,7 @@ describe('Instrumentos T25-A', () => {
     second.flush(page([item], 21, 2));
   });
   it('crea desde el modal, impide doble envío y recarga al guardar', async () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
     load([]);
     const trigger = button('Nuevo instrumento');
     trigger.focus();
@@ -122,11 +125,32 @@ describe('Instrumentos T25-A', () => {
     fixture.componentInstance.close();
     expect(fixture.componentInstance.vm.mode()).toBe('create');
     request.flush(item);
+    expect(navigate).toHaveBeenCalledExactlyOnceWith([
+      '/dashboard/superadmin/evaluaciones/instrumentos',
+      item.id,
+      'configurar',
+    ]);
     load();
     await fixture.whenStable();
     expect(dialog()).toBeNull();
     expect(document.activeElement).toBe(trigger);
     expect(fixture.nativeElement.textContent).toContain('Instrumento guardado.');
+  });
+  it('permite solo crear y retomar la configuración desde el catálogo', async () => {
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate');
+    load([]);
+    button('Nuevo instrumento').click();
+    await fixture.whenStable();
+    input('codigo', 'TEST-A');
+    input('nombre', item.nombre);
+    button('Solo crear').click();
+    http.expectOne(base).flush(item);
+    load();
+    await fixture.whenStable();
+    expect(navigate).not.toHaveBeenCalled();
+    expect(fixture.nativeElement.querySelector('a').getAttribute('href')).toBe(
+      '/dashboard/superadmin/evaluaciones/instrumentos/' + item.id + '/configurar',
+    );
   });
   it('bloquea campos vacíos, espacios y longitudes excesivas antes del HTTP', async () => {
     load();

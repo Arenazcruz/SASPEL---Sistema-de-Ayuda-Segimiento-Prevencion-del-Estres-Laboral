@@ -95,4 +95,41 @@ async function comprobarFiltros(page, base) {
   await page.getByRole('button', { name: 'Consultar', exact: true }).click();
   await page.getByRole('region', { name: 'Resultados del reporte' }).waitFor();
 }
-module.exports = { comprobarNavegacion, comprobarEstados, comprobarFiltros };
+async function comprobarAuditoria(page, base, actor) {
+  await page.goto(base + '/dashboard/administracion/auditoria');
+  await page.getByRole('heading', { name: 'Auditoria', exact: true }).waitFor();
+  await page.locator('.sidebar .nav-link[aria-current=page]').filter({ hasText: /^Auditoria$/ }).waitFor();
+  await page.getByLabel('Actor (UUID)', { exact: true }).fill(actor);
+  await page.getByLabel('Entidad', { exact: true }).fill('cargoinstitucional');
+  const filtrar = page.getByRole('button', { name: 'Filtrar', exact: true });
+  await filtrar.click();
+  await page.getByText('55 eventos · Página 1', { exact: true }).waitFor();
+  const lista = page.getByRole('region', { name: 'Eventos registrados' });
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    assert.ok(await lista.evaluate(el => {
+      const tarjetas = el.querySelectorAll('article');
+      const borde = el.getBoundingClientRect().bottom;
+      return tarjetas.length === 50 && el.scrollTop === 0
+        && Math.abs(tarjetas[4].getBoundingClientRect().bottom - borde) <= 1
+        && tarjetas[5].getBoundingClientRect().top >= borde;
+    }), 'El área visible termina con la quinta tarjeta a ' + width + ' px');
+  }
+  await lista.focus();
+  await page.keyboard.press('End');
+  await lista.locator('article').nth(54).waitFor({ state: 'attached' });
+  await page.keyboard.press('End');
+  await page.waitForFunction(() => {
+    const el = document.querySelector('.audit-list');
+    return el.scrollTop > 0 && el.scrollHeight - el.clientHeight - el.scrollTop <= 1;
+  });
+  await page.getByLabel('Operación', { exact: true }).fill('CREAR');
+  await filtrar.click();
+  await page.getByText('5 eventos · Página 1', { exact: true }).waitFor();
+  assert.ok(await lista.evaluate(el => el.scrollTop === 0 && el.scrollHeight === el.clientHeight));
+  await page.getByLabel('Operación', { exact: true }).fill('SIN_EVENTOS');
+  await filtrar.click();
+  await page.getByText('No hay eventos para estos filtros.', { exact: true }).waitFor();
+}
+
+module.exports = { comprobarNavegacion, comprobarEstados, comprobarFiltros, comprobarAuditoria };

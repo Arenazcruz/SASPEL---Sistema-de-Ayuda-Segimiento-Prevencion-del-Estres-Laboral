@@ -1,15 +1,21 @@
 <div class="page-body workspace-main wellbeing">
-  <app-cabecera-panel foto="jornada">
-    <p class="eyebrow">Bienestar personal</p>
-    <h1>{{ vm.panel()?.title }}</h1>
-    <p>Hola, {{ vm.displayName() }}. {{ vm.panel()?.description }}</p>
+  <header class="role-home-heading">
+    <div>
+      <p class="eyebrow">Bienestar personal</p>
+      <h1>{{ vm.panel()?.title }}</h1>
+      <p>Hola, {{ vm.displayName() }}. {{ vm.panel()?.description }}</p>
+    </div>
     @if (vm.user()?.role === 'TRABAJADOR') {
-      <a class="button" routerLink="/dashboard/trabajador/instrumentos"
-        ><i class="pi pi-clipboard" aria-hidden="true"></i>Mis instrumentos</a
+      <a class="button" routerLink="/dashboard/trabajador/animo"
+        ><i class="pi pi-heart" aria-hidden="true"></i>Registrar mi ánimo</a
       >
     }
-  </app-cabecera-panel>
-  <div class="wellbeing-grid">
+  </header>
+  @if (vm.user()?.role === 'TRABAJADOR') {
+    <app-evaluaciones-pendientes />
+  }
+  <app-indicadores titulo="Mi actividad" />
+  <div class="wellbeing-links">
     <div>
       @if (vm.user()?.role === 'TRABAJADOR') {
         @for (section of sections; track section.title) {
@@ -31,10 +37,9 @@
         <nav aria-label="Gestión institucional" class="task-list">
           <a routerLink="/dashboard/reportes">Reportes operativos</a
           ><a routerLink="/dashboard/admin/catalogo-factores">Configurar factores psicosociales</a
-          ><a routerLink="/dashboard/administracion/auditoria">Auditoría administrativa</a>
+          ><a routerLink="/dashboard/administracion/auditoria">Auditoria</a>
         </nav>
       }
     </div>
-    <app-indicadores class="metrics-aside" />
   </div>
 </div>

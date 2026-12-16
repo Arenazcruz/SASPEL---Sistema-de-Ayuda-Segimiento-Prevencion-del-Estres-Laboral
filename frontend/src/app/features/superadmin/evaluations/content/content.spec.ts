@@ -73,7 +73,7 @@ const optionsPath = `${base}scales/${scale.id}/options/`;
 describe('Contenido de instrumentos T25', () => {
   let http: HttpTestingController;
   let fixture: ComponentFixture<InstrumentContent>;
-  function setup(kind: ContentKind, query: Record<string, string> = {}) {
+  function setup(kind: ContentKind, query: Record<string, string> = {}, embedded = false) {
     TestBed.configureTestingModule({
       providers: [
         provideHttpClient(),
@@ -87,6 +87,11 @@ describe('Contenido de instrumentos T25', () => {
     });
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(InstrumentContent);
+    if (embedded) {
+      fixture.componentRef.setInput('section', kind);
+      fixture.componentRef.setInput('instrument', instrument);
+      fixture.componentRef.setInput('preferredScale', scale.id);
+    }
     fixture.detectChanges();
     return fixture.componentInstance.vm;
   }
@@ -108,6 +113,102 @@ describe('Contenido de instrumentos T25', () => {
   afterEach(() => {
     http?.verify();
     vi.restoreAllMocks();
+  });
+
+  it('pega un lote con la escala elegida, conserva las líneas pendientes y reintenta sin repetir registros', () => {
+    const vm = setup('questions', {}, true);
+    http.expectOne(base + 'scales/?page=1').flush(page([scale]));
+    load(questionsPath, [{ ...question, orden: 5 }]);
+    vm.open('create', undefined, true);
+    expect(vm.form.getRawValue()).toMatchObject({
+      tipo_respuesta: 'ESCALA',
+      escala_id: scale.id,
+      orden: 6,
+    });
+    vm.form.patchValue({ texto: ' Una \r\n\r\nDos\n Tres ' });
+    vm.save();
+    vm.save();
+    const first = http.expectOne(questionsPath);
+    expect(first.request.body).toMatchObject({ texto: 'Una', orden: 6, escala_id: scale.id });
+    first.flush({ ...question, orden: 6 });
+    const failed = http.expectOne(questionsPath);
+    expect(failed.request.body).toMatchObject({ texto: 'Dos', orden: 7 });
+    failed.flush({ texto: ['Revisa este enunciado.'] }, { status: 400, statusText: 'Inválida' });
+    load(questionsPath, [question]);
+    expect(vm.modalError()).toContain('1 de 3');
+    expect(vm.form.getRawValue()).toMatchObject({ texto: 'Dos\nTres', orden: 7 });
+    vm.form.patchValue({ texto: 'Dos corregida\nTres' });
+    vm.save();
+    const second = http.expectOne(questionsPath);
+    expect(second.request.body).toMatchObject({ texto: 'Dos corregida', orden: 7 });
+    second.flush({ ...question, orden: 7 });
+    const third = http.expectOne(questionsPath);
+    expect(third.request.body).toMatchObject({ texto: 'Tres', orden: 8 });
+    third.flush({ ...question, orden: 8 });
+    load(questionsPath, [question]);
+    expect(vm.mode()).toBeNull();
+    expect(vm.notice()).toBe('2 preguntas guardadas.');
+  });
+
+  it('toma el último orden sin filtros ni saltos por paginación y valida el límite antes del lote', () => {
+    const vm = setup('questions', {}, true);
+    http.expectOne(base + 'scales/?page=1').flush(page([scale]));
+    load(questionsPath, [question]);
+    vm.filters.controls.search.setValue('filtrada');
+    vm.search();
+    load(questionsPath, [question]);
+    vm.open('create', undefined, true);
+    const all = http.expectOne(questionsPath + '?page=1');
+    all.flush(page([question], 27));
+    http
+      .expectOne(questionsPath + '?page=2')
+      .flush(page([{ ...question, activo: false, orden: 31 }], 27, 2));
+    expect(vm.form.get('orden')!.value).toBe(32);
+    vm.form.patchValue({ texto: 'Una\nDos', orden: 32767 });
+    vm.save();
+    expect(vm.modalError()).toContain('32767');
+    http.expectNone(questionsPath);
+  });
+
+  it('conserva el tipo y el texto al volver de otra sección y sugiere una escala para seguimiento', () => {
+    const vm = setup('questions', {}, true);
+    http.expectOne(base + 'scales/?page=1').flush(page([]));
+    load(questionsPath, []);
+    vm.open('create');
+    expect(vm.form.get('tipo_respuesta')!.value).toBe('ESCALA');
+    expect(vm.form.hasError('scaleRequired')).toBe(true);
+    vm.form.patchValue({ texto: 'Una pregunta por terminar' });
+    vm.refreshScales();
+    http.expectOne(base + 'scales/?page=1').flush(page([scale]));
+    expect(vm.form.get('escala_id')!.value).toBe(scale.id);
+    vm.form.get('tipo_respuesta')!.setValue('BOOLEANO');
+    vm.form.get('tipo_respuesta')!.markAsDirty();
+    vm.refreshScales();
+    http.expectOne(base + 'scales/?page=1').flush(page([scale]));
+    expect(vm.form.getRawValue()).toMatchObject({
+      texto: 'Una pregunta por terminar',
+      tipo_respuesta: 'BOOLEANO',
+    });
+  });
+
+  it('abre las opciones de una escala recién creada y prepara la siguiente opción', () => {
+    const vm = setup('scales', {}, true);
+    load(base + 'scales/', []);
+    vm.open('create');
+    vm.form.patchValue({ nombre: scale.nombre! });
+    const chosen = vi.fn();
+    fixture.componentInstance.scaleChosen.subscribe(chosen);
+    vm.save();
+    http.expectOne(base + 'scales/').flush(scale);
+    load(optionsPath, []);
+    expect(chosen).toHaveBeenCalledWith(scale.id);
+    expect(vm.kind()).toBe('options');
+    expect(vm.mode()).toBe('create');
+    vm.form.patchValue({ etiqueta: 'Nunca', valor: 0 });
+    vm.save(true);
+    http.expectOne(optionsPath).flush(option);
+    load(optionsPath, [option]);
+    expect(vm.form.getRawValue()).toMatchObject({ etiqueta: '', orden: 2 });
   });
 
   it('publica preguntas, escalas y rangos sin duplicar Instrumentos ni crear una pantalla de opciones', () => {
@@ -162,7 +263,9 @@ describe('Contenido de instrumentos T25', () => {
     button('Crear pregunta').click();
     await fixture.whenStable();
     expect(fixture.nativeElement.querySelector('[role="dialog"]')).not.toBeNull();
-    const text: HTMLTextAreaElement = fixture.nativeElement.querySelector('[role="dialog"] textarea');
+    const text: HTMLTextAreaElement = fixture.nativeElement.querySelector(
+      '[role="dialog"] textarea',
+    );
     text.value = ' Nueva pregunta ';
     text.dispatchEvent(new Event('input'));
     vm.form.patchValue({
@@ -433,7 +536,8 @@ describe('Contenido de instrumentos T25', () => {
     await fixture.whenStable();
     fixture.nativeElement
       .querySelector('[role="dialog"]')
-      .querySelector('button[aria-label="Cerrar modal"]').click();
+      .querySelector('button[aria-label="Cerrar modal"]')
+      .click();
     expect(vm.mode()).toBeNull();
   });
 

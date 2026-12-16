@@ -53,7 +53,7 @@ export const routes: Routes = [
     runGuardsAndResolvers: 'always',
     children: [
       {path:'perfil',loadComponent:()=>import('./features/perfil/perfil').then(m=>m.PerfilComponent)},
-      {path:'administracion/auditoria',data:{roles:['ADMIN','SUPERADMIN'],modo:'auditoria'},canActivate:[roleGuard],loadComponent:()=>import('./features/gobierno/gobierno').then(m=>m.GobiernoComponent)},
+      {path:'administracion/auditoria',title:'Auditoria',data:{roles:['ADMIN','SUPERADMIN'],modo:'auditoria'},canActivate:[roleGuard],loadComponent:()=>import('./features/gobierno/gobierno').then(m=>m.GobiernoComponent)},
       {path:'administracion/politicas',data:{role:'SUPERADMIN',modo:'politicas'},canActivate:[roleGuard],loadComponent:()=>import('./features/gobierno/gobierno').then(m=>m.GobiernoComponent)},
       {path:'trabajador/evolucion',data:{role:'TRABAJADOR'},canActivate:[roleGuard],loadComponent:()=>import('./features/evolucion/evolucion').then(m=>m.EvolucionComponent)},
       {path:'psicologo/trabajadores/:trabajadorId/evolucion',data:{role:'PSICOLOGO'},canActivate:[roleGuard],loadComponent:()=>import('./features/evolucion/evolucion').then(m=>m.EvolucionComponent)},

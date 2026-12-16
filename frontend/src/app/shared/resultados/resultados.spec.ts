@@ -89,8 +89,18 @@ describe('Resultados e historial T29', () => {
   it('el dashboard del trabajador conserva identidad y ofrece Mis resultados', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(worker.dashboard_path, Dashboard);
+    http.expectOne('/api/trabajador/instrumentos/').flush({asignaciones:[
+      {id:'completa', activo:true, estado:'COMPLETADA', nombre:'Evaluación anterior'},
+      {id:'pendiente', activo:true, estado:'PENDIENTE', nombre:'Segunda evaluación'},
+      {id:'continuar', activo:true, estado:'EN_PROGRESO', nombre:'Evaluación en curso'},
+    ]});
     http.expectOne('/api/dashboard/').flush({rol:'TRABAJADOR',actualizado:'2026-10-16',indicadores:[]});
 
+    await harness.fixture.whenStable();
+    const tareas = harness.routeNativeElement!.querySelectorAll('app-evaluaciones-pendientes .activity-row a');
+    expect([...tareas].map(a => a.getAttribute('href'))).toEqual([
+      '/dashboard/trabajador/evaluacion/continuar','/dashboard/trabajador/evaluacion/pendiente'
+    ]);
     const link = [...harness.routeNativeElement!.querySelectorAll('a')].find((a) =>
       a.textContent?.includes('Mis resultados'),
     )!;
@@ -179,6 +189,11 @@ describe('Resultados e historial T29', () => {
     identity.set(psychologist);
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(psychologist.dashboard_path, PsicologoDashboard);
+    http.expectOne('/api/citas/').flush([
+      {id:'futura',estado:'CONFIRMADA',fecha_inicio:'2099-01-01T10:00:00Z',trabajador:'Persona con cita'},
+      {id:'pasada',estado:'CONFIRMADA',fecha_inicio:'2000-01-01T10:00:00Z',trabajador:'Persona anterior'},
+      {id:'cancelada',estado:'CANCELADA',fecha_inicio:'2099-01-01T11:00:00Z',trabajador:'Persona cancelada'},
+    ]);
     http.expectOne('/api/dashboard/').flush({rol:'PSICOLOGO',actualizado:'2026-10-16',indicadores:[]});
 
     expect(harness.routeNativeElement?.textContent).toContain('Consultando asignaciones');
@@ -188,6 +203,9 @@ describe('Resultados e historial T29', () => {
     expect(text).toContain('Luis Pérez');
     expect(text).toContain('luis@saspel.com');
     expect(text).toContain('1 asignación profesional activa');
+    expect(text).toContain('Persona con cita');
+    expect(text).not.toContain('Persona anterior');
+    expect(text).not.toContain('Persona cancelada');
     const link = harness.routeNativeElement?.querySelector('a[href="/dashboard/psicologo/trabajadores"]');
     expect(link?.getAttribute('href')).toBe(workersPath);
   });
@@ -226,6 +244,7 @@ describe('Resultados e historial T29', () => {
     identity.set(psychologist);
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl(psychologist.dashboard_path, PsicologoDashboard);
+    http.expectOne('/api/citas/').flush([]);
     http.expectOne('/api/dashboard/').flush({rol:'PSICOLOGO',actualizado:'2026-10-16',indicadores:[]});
     http.expectOne(WORKERS_API).flush({ cantidad: 0, trabajadores: [] });
     await harness.fixture.whenStable();
@@ -304,6 +323,7 @@ describe('Resultados e historial T29', () => {
       await harness.navigateByUrl(path);
       expect(TestBed.inject(Router).url).toBe(worker.dashboard_path);
     }
+    http.expectOne('/api/trabajador/instrumentos/').flush({asignaciones:[]});
     http.expectOne('/api/dashboard/').flush({rol:'TRABAJADOR',actualizado:'2026-10-16',indicadores:[]});
     http.expectNone((request) => request.url.startsWith('/api/psicologo/'));
   });
@@ -316,6 +336,7 @@ describe('Resultados e historial T29', () => {
       for (const request of http.match(WORKERS_API)) request.flush(workers);
       expect(TestBed.inject(Router).url).toBe(psychologist.dashboard_path);
     }
+    http.expectOne('/api/citas/').flush([]);
     http.expectOne('/api/dashboard/').flush({rol:'PSICOLOGO',actualizado:'2026-10-16',indicadores:[]});
     http.expectNone((request) => request.url.startsWith(OWN_API));
   });

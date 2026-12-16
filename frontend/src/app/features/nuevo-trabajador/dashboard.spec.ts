@@ -84,6 +84,7 @@ describe('Dashboard propio del nuevo trabajador', () => {
     expect(text).toContain('Ana María Prueba');
     expect(text).toContain(user.email);
     expect(text).toContain('Bienvenido/a, Ana');
+    expect(fixture.nativeElement.querySelector('progress').value).toBe(2);
     expect(text).toContain('monitoreo, seguimiento y prevención del estrés laboral');
     expect(text).toContain('conservar sus resultados');
     expect(text).toContain('no sustituye un diagnóstico clínico');
@@ -196,6 +197,7 @@ describe('Dashboard propio del nuevo trabajador', () => {
       if (role === 'ADMIN') await harness.navigateByUrl(user.dashboard_path, WorkspaceLayout);
       else await harness.navigateByUrl(user.dashboard_path, Dashboard);
       if(role==='ADMIN')http.expectOne('/api/institucional/dashboard/summary/').flush({recent_users:[],users_total:0});
+      if (role === 'TRABAJADOR') http.expectOne('/api/trabajador/instrumentos/').flush({asignaciones:[]});
     http.expectOne('/api/dashboard/').flush({rol:role,indicadores:[]});
       expect(TestBed.inject(Router).url).toBe(identity.dashboard_path);
       http.expectNone(URL);

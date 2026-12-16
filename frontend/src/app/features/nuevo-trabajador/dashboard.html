@@ -2,7 +2,7 @@
   <header class="arrival-intro">
     <p class="eyebrow">NUEVO TRABAJADOR</p>
     <h1>Bienvenido/a{{ vm.primerNombre() ? ', ' + vm.primerNombre() : '' }}</h1>
-    <p>Un primer paso para conocer y cuidar tu bienestar laboral.</p>
+    <p>Consulta el avance de tu ingreso y continúa con tu evaluación inicial.</p>
   </header>
   <div class="dashboard-grid">
     <section
@@ -61,7 +61,8 @@
             </dl>
           }
           @if (evaluacion.estado === 'PENDIENTE') {
-            <button pButton
+            <button
+              pButton
               class="button"
               type="button"
               [disabled]="!evaluacion.puede_iniciar || vm.starting()"
@@ -87,47 +88,86 @@
         }
       </div>
     </section>
-    <section class="card welcome" aria-labelledby="welcome-title">
-      <img class="arrival-photo" src="assets/bienestar/pausa.webp" alt="" />
-      <h2 id="welcome-title">Tu bienestar tiene un espacio</h2>
-      <p>
-        SASPEL apoya el monitoreo, seguimiento y prevención del estrés laboral. Permite realizar
-        evaluaciones y conservar sus resultados para observar tu evolución y facilitar el
-        seguimiento profesional.
-      </p>
-      <p>
-        El acompañamiento puede incluir citas, recomendaciones y herramientas de apoyo, según las
-        funciones habilitadas en el sistema.
-      </p>
-      <p class="clinical-note">
-        SASPEL no sustituye un diagnóstico clínico ni un tratamiento profesional.
-      </p>
-    </section>
-    <section class="card process" aria-labelledby="process-title">
-      <h2 id="process-title">Conoce el proceso</h2>
-      <ol>
+    <section class="card arrival-progress" aria-labelledby="progress-title">
+      <h2 id="progress-title">Mi incorporación</h2>
+      @if (vm.evaluacion() && vm.user()?.primer_acceso) {
+        <label class="arrival-meter"
+          >{{ vm.pasosCompletados() }} de 3 pasos completados
+          <progress [value]="vm.pasosCompletados()" max="3"></progress>
+        </label>
+      }
+      <ol class="arrival-steps">
+        <li><strong>Acceso a SASPEL</strong><small>Sesión iniciada</small></li>
         <li>
-          <span aria-hidden="true">01</span>
-          <h3>Evaluación inicial</h3>
-          <p>Un punto de partida para conocer tu situación.</p>
+          <strong>Primer acceso</strong
+          ><small>{{
+            vm.user()?.primer_acceso?.completo
+              ? 'Contraseña y políticas completadas'
+              : 'Consulta tu perfil y las políticas de ingreso'
+          }}</small>
         </li>
-        <li>
-          <span aria-hidden="true">02</span>
-          <h3>Seguimiento</h3>
-          <p>Observación de tu bienestar a lo largo del tiempo.</p>
-        </li>
-        <li>
-          <span aria-hidden="true">03</span>
-          <h3>Evolución</h3>
-          <p>Una mirada a los cambios entre evaluaciones.</p>
-        </li>
-        <li>
-          <span aria-hidden="true">04</span>
-          <h3>Acompañamiento profesional</h3>
-          <p>Orientación dentro del alcance institucional.</p>
+        <li [class.current]="vm.evaluacion()?.estado !== 'COMPLETADA'">
+          <strong>Evaluación inicial</strong>
+          <small>{{
+            vm.loading()
+              ? 'Consultando estado…'
+              : vm.error()
+                ? 'Estado por consultar'
+                : vm.evaluacion()?.estado === 'COMPLETADA'
+                  ? 'Completada'
+                  : vm.evaluacion()?.estado === 'EN_PROGRESO'
+                    ? 'En progreso'
+                    : vm.evaluacion()?.estado === 'PENDIENTE'
+                      ? 'Pendiente'
+                      : 'En espera de asignación'
+          }}</small>
         </li>
       </ol>
+      <a class="text-link" routerLink="/dashboard/perfil">Ver mi perfil →</a>
     </section>
+    <details class="onboarding-guide">
+      <summary>Conoce SASPEL y el seguimiento profesional</summary>
+      <section class="welcome" aria-labelledby="welcome-title">
+        <h2 id="welcome-title">Tu bienestar tiene un espacio</h2>
+        <p>
+          SASPEL apoya el monitoreo, seguimiento y prevención del estrés laboral. Permite realizar
+          evaluaciones y conservar sus resultados para observar tu evolución y facilitar el
+          seguimiento profesional.
+        </p>
+        <p>
+          El acompañamiento puede incluir citas, recomendaciones y herramientas de apoyo, según las
+          funciones habilitadas en el sistema.
+        </p>
+        <p class="clinical-note">
+          SASPEL no sustituye un diagnóstico clínico ni un tratamiento profesional.
+        </p>
+      </section>
+      <section class="card process" aria-labelledby="process-title">
+        <h2 id="process-title">Conoce el proceso</h2>
+        <ol>
+          <li>
+            <span aria-hidden="true">01</span>
+            <h3>Evaluación inicial</h3>
+            <p>Un punto de partida para conocer tu situación.</p>
+          </li>
+          <li>
+            <span aria-hidden="true">02</span>
+            <h3>Seguimiento</h3>
+            <p>Observación de tu bienestar a lo largo del tiempo.</p>
+          </li>
+          <li>
+            <span aria-hidden="true">03</span>
+            <h3>Evolución</h3>
+            <p>Una mirada a los cambios entre evaluaciones.</p>
+          </li>
+          <li>
+            <span aria-hidden="true">04</span>
+            <h3>Acompañamiento profesional</h3>
+            <p>Orientación dentro del alcance institucional.</p>
+          </li>
+        </ol>
+      </section>
+    </details>
     <section class="privacy" aria-labelledby="privacy-title">
       <h2 id="privacy-title">Tu privacidad</h2>
       <p>

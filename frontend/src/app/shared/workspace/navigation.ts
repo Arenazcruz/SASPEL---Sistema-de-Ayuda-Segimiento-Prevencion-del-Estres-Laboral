@@ -84,7 +84,7 @@ export function navigation(role: FunctionalRole): NavGroup[] {
       'governance',
       'Control',
       report,
-      item('Auditoría funcional', '/dashboard/administracion/auditoria', 'history'),
+      item('Auditoria', '/dashboard/administracion/auditoria', 'history'),
       ...(role === 'SUPERADMIN'
         ? [item('Políticas y versiones', '/dashboard/administracion/politicas', 'file-edit')]
         : []),
@@ -102,6 +102,7 @@ const DETAIL_TITLES: Record<string, string> = {
   recomendaciones: 'Recomendaciones',
   nuevo: 'Nuevo usuario',
   editar: 'Editar usuario',
+  configurar: 'Configurar instrumento',
   password: 'Restablecer contraseña',
   cargos: 'Cargos del área',
 };

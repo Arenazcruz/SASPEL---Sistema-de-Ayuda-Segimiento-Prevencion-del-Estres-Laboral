@@ -31,6 +31,11 @@ export const SUPERADMIN_ROUTES: Routes = [
     loadComponent: () => import('./evaluations/content/content').then((m) => m.InstrumentContent),
   })),
   {
+    path: 'evaluaciones/instrumentos/:id/configurar',
+    loadComponent: () => import('./evaluations/editor/instrument-editor').then((m) => m.InstrumentEditor),
+    canDeactivate: [(editor: { writing: () => boolean }) => !editor.writing()],
+  },
+  {
     path: 'evaluaciones/instrumentos',
     loadComponent: () => import('./evaluations/instruments/instruments').then((m) => m.Instruments),
   },

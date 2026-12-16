@@ -84,6 +84,7 @@ export class SuperadminDashboardViewModel {
         ><i class="pi pi-user-plus" aria-hidden="true"></i>Nuevo usuario</a
       >
     </section>
+    @if (!context.global) { <app-indicadores titulo="Resumen institucional" /> }
     <nav class="management-shortcuts" aria-label="Tareas de gestión">
       <a routerLink="personas/asignaciones-profesionales"
         ><i class="pi pi-users" aria-hidden="true"></i>Revisar asignaciones</a
@@ -101,7 +102,14 @@ export class SuperadminDashboardViewModel {
         >
       }
     </nav>
-    <app-indicadores />
+    @if (!context.global) {
+      <nav aria-label="Estructura y control institucional" class="management-shortcuts">
+        <a routerLink="institucion/areas"><i class="pi pi-building" aria-hidden="true"></i>Áreas de la institución</a>
+        <a routerLink="institucion/cargos"><i class="pi pi-briefcase" aria-hidden="true"></i>Cargos</a>
+        <a routerLink="/dashboard/administracion/auditoria"><i class="pi pi-history" aria-hidden="true"></i>Auditoria</a>
+      </nav>
+    }
+    @if (context.global) { <app-indicadores /> }
     @if (vm.error()) {
       <div class="sa-error" role="alert">
         {{ vm.error() }} <button (click)="vm.load()">Reintentar</button>

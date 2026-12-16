@@ -1,0 +1,45 @@
+@if (vm.instrument(); as item) {
+  <header class="sa-heading">
+    <div>
+      <h1>{{ item.nombre }}</h1>
+      <p class="instrument-meta">
+        {{ item.codigo }} · Versión {{ item.version }} · {{ item.activo ? 'Activo' : 'Inactivo' }}
+      </p>
+    </div>
+    <a class="text-link" [routerLink]="catalogPath">← Volver a instrumentos</a>
+  </header>
+  <div class="sections" role="group" aria-label="Contenido del instrumento">
+    @for (section of vm.sections; track section.kind) {
+      <button
+        type="button"
+        [attr.aria-pressed]="vm.active() === section.kind"
+        [disabled]="writing()"
+        (click)="select(section.kind)"
+      >
+        {{ section.label }}
+      </button>
+    }
+  </div>
+  @for (section of vm.sections; track section.kind) {
+    @if (vm.visited().has(section.kind)) {
+      <div [hidden]="vm.active() !== section.kind">
+        <app-instrument-content
+          [section]="section.kind"
+          [instrument]="item"
+          [preferredScale]="vm.preferredScale()"
+          (scaleChosen)="vm.preferredScale.set($event)"
+        />
+      </div>
+    }
+  }
+} @else {
+  <h1>Configurar instrumento</h1>
+  <a class="text-link" [routerLink]="catalogPath">← Volver a instrumentos</a>
+  @if (vm.error()) {
+    <div class="sa-error" role="alert">
+      {{ vm.error() }} <button type="button" (click)="vm.load()">Reintentar</button>
+    </div>
+  } @else {
+    <p role="status">Cargando instrumento…</p>
+  }
+}

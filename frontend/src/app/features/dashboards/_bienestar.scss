@@ -100,3 +100,69 @@
     object-position: 50% 38%;
   }
 }
+
+.role-home-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
+  h1 {
+    margin: 0;
+    color: var(--forest);
+    font: 650 var(--type-title)/1.1 var(--font-ui);
+    letter-spacing: -0.045em;
+  }
+  p:last-child {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+  }
+}
+.activity-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--green);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-radius: var(--radius-panel);
+  margin-bottom: var(--space-5);
+  header,
+  .activity-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  header {
+    margin-bottom: var(--space-3);
+  }
+  h2,
+  p {
+    margin: 0;
+  }
+  a:not(.button) {
+    color: var(--green);
+    text-decoration: underline;
+  }
+  .activity-row {
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+  small {
+    display: block;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+}
+.wellbeing-links > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: var(--space-4);
+}

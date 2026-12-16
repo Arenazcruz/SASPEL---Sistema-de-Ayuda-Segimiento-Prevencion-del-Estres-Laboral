@@ -1,0 +1,74 @@
+Clúster PostgreSQL temporal verificado; SCRAM; solo loopback; .env deshabilitado.
+Creating test database for alias 'default' ('test_saspel_sql_audit')...
+
+Found 24 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: corsheaders, messages, rest_framework, staticfiles
+  Apply all migrations: admin, api, auth, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying api.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying api.0002_crear_roles_iniciales... OK
+  Applying api.0003_eliminar_nombre_preferido... OK
+  Applying api.0004_primer_acceso_institucional... OK
+  Applying api.0005_area_cargo... OK
+  Applying api.0006_unico_instrumento_inicial_activo... OK
+  Applying api.0007_notas_cita... OK
+  Applying api.0008_seguimiento... OK
+  Applying api.0009_estado_animo... OK
+  Applying api.0010_factores_psicosociales... OK
+  Applying api.0011_alertas_reglas... OK
+  Applying api.0012_notificaciones_internas... OK
+test_all_api_routes_require_jwt_except_declared_public_routes (tests.test_sql_injection.SqlInjectionHttpTests.test_all_api_routes_require_jwt_except_declared_public_routes) ... ok
+test_availability_citas_and_notes_payloads_and_ownership (tests.test_sql_injection.SqlInjectionHttpTests.test_availability_citas_and_notes_payloads_and_ownership) ... ok
+test_catalog_and_instrument_text_round_trips_without_sql_execution (tests.test_sql_injection.SqlInjectionHttpTests.test_catalog_and_instrument_text_round_trips_without_sql_execution) ... ok
+test_django_admin_search_uses_session_csrf_and_literal_queries (tests.test_sql_injection.SqlInjectionHttpTests.test_django_admin_search_uses_session_csrf_and_literal_queries) ... ok
+test_evaluation_text_numeric_uuid_and_foreign_assignment (tests.test_sql_injection.SqlInjectionHttpTests.test_evaluation_text_numeric_uuid_and_foreign_assignment) ... ok
+test_json_numeric_and_uuid_fields_reject_sql_before_mutation (tests.test_sql_injection.SqlInjectionHttpTests.test_json_numeric_and_uuid_fields_reject_sql_before_mutation) ... ok
+test_login_payloads_do_not_authenticate_or_mutate (tests.test_sql_injection.SqlInjectionHttpTests.test_login_payloads_do_not_authenticate_or_mutate) ... ok
+test_mood_and_factors_store_text_and_preserve_worker_isolation (tests.test_sql_injection.SqlInjectionHttpTests.test_mood_and_factors_store_text_and_preserve_worker_isolation) ... ok
+test_numeric_uuid_boolean_and_role_filters_reject_payloads (tests.test_sql_injection.SqlInjectionHttpTests.test_numeric_uuid_boolean_and_role_filters_reject_payloads) ... ok
+test_ordering_identifiers_are_ignored_or_rejected (tests.test_sql_injection.SqlInjectionHttpTests.test_ordering_identifiers_are_ignored_or_rejected) ... ok
+test_public_health_and_root_do_not_query_database (tests.test_sql_injection.SqlInjectionHttpTests.test_public_health_and_root_do_not_query_database) ... ok
+test_read_attacks_leave_every_application_table_unchanged (tests.test_sql_injection.SqlInjectionHttpTests.test_read_attacks_leave_every_application_table_unchanged) ... ok
+test_refresh_payloads_rejected (tests.test_sql_injection.SqlInjectionHttpTests.test_refresh_payloads_rejected) ... ok
+test_report_admin_receives_only_aggregate_and_foreign_professional_none (tests.test_sql_injection.SqlInjectionHttpTests.test_report_admin_receives_only_aggregate_and_foreign_professional_none) ... ok
+test_results_and_clinical_history_stay_scoped_with_foreign_ids (tests.test_sql_injection.SqlInjectionHttpTests.test_results_and_clinical_history_stay_scoped_with_foreign_ids) ... ok
+test_role_claim_cannot_override_current_database_membership (tests.test_sql_injection.SqlInjectionHttpTests.test_role_claim_cannot_override_current_database_membership) ... ok
+test_search_payloads_are_bound_parameters_and_do_not_expand_results (tests.test_sql_injection.SqlInjectionHttpTests.test_search_payloads_are_bound_parameters_and_do_not_expand_results) ... ok
+test_second_order_followup_stored_and_filtered_literally (tests.test_sql_injection.SqlInjectionHttpTests.test_second_order_followup_stored_and_filtered_literally) ... ok
+test_signed_jwt_with_injected_user_id_is_rejected (tests.test_sql_injection.SqlInjectionHttpTests.test_signed_jwt_with_injected_user_id_is_rejected) ... ok
+test_true_false_pairs_have_identical_query_structure_and_scope (tests.test_sql_injection.SqlInjectionHttpTests.test_true_false_pairs_have_identical_query_structure_and_scope) ... ok
+test_url_encoding_uuid_and_report_type (tests.test_sql_injection.SqlInjectionHttpTests.test_url_encoding_uuid_and_report_type) ... ok
+test_valid_login_control_and_apostrophe_email_are_parameterized (tests.test_sql_injection.SqlInjectionHttpTests.test_valid_login_control_and_apostrophe_email_are_parameterized) ... ok
+test_worker_cannot_escalate_to_administration_or_professional (tests.test_sql_injection.SqlInjectionHttpTests.test_worker_cannot_escalate_to_administration_or_professional) ... ok
+test_no_manual_sql_execution_sinks_in_application (tests.test_sql_injection.SqlSurfaceStaticTests.test_no_manual_sql_execution_sinks_in_application) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 15.287s
+
+OK
+Destroying test database for alias 'default' ('test_saspel_sql_audit')...
+
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+Clúster temporal detenido; archivos temporales se eliminan al salir.

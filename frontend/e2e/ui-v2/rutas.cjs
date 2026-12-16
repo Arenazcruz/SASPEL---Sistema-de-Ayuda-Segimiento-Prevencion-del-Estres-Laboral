@@ -16,7 +16,8 @@ const homes = {
   trab: 'trabajador',
   nuevo: 'nuevo-trabajador',
 };
-const { comprobarNavegacion, comprobarEstados, comprobarFiltros } = require('./interacciones.cjs');
+const { comprobarNavegacion, comprobarEstados, comprobarFiltros, comprobarAuditoria } = require('./interacciones.cjs');
+const { crearInstrumento, asignarInstrumento, abrirInstrumentoAsignado } = require('./editor-instrumento.cjs');
 const interacciones = [];
 const common = ['perfil', 'notificaciones'];
 function pathsFor(alias, home) {
@@ -34,6 +35,7 @@ function pathsFor(alias, home) {
       'institucion/areas/' + f.area + '/cargos',
       'institucion/factores',
       'evaluaciones/instrumentos',
+      'evaluaciones/instrumentos/' + f.instrumento + '/configurar',
       'evaluaciones/preguntas',
       'evaluaciones/escalas',
       'evaluaciones/rangos',
@@ -197,6 +199,33 @@ const widths = [1920, 1440, 1280, 768, 390],
       await p.waitForURL(base + '/dashboard/' + home);
       if (!baseline) {
         const checks = [['navegación persistente', () => comprobarNavegacion(p, home, base)]];
+        if (alias !== 'sa') checks.push(['tarea principal del panel', async () => {
+          if (alias === 'nuevo') {
+            await p.getByRole('heading', {name:'Mi incorporación'}).waitFor();
+            assert.equal(await p.getByRole('progressbar').getAttribute('value'), '2');
+            await p.getByRole('button', {name:'Comenzar evaluación'}).waitFor();
+            return;
+          }
+          const destino = {
+            admin:['Asignar profesional', '/dashboard/admin/personas/asignaciones-profesionales'],
+            psi:['Revisar solicitudes', '/dashboard/psicologo/citas'],
+            trab:['Ver mis resultados', '/dashboard/trabajador/resultados'],
+          }[alias];
+          const resumen = p.locator('app-indicadores');
+          await resumen.locator('.more-metrics summary').click();
+          await resumen.locator('.metric-values').waitFor();
+          await resumen.getByRole('link', {name:new RegExp(destino[0])}).click();
+          await p.waitForURL(base + destino[1]);
+        }]);
+        if (alias === 'sa' || alias === 'admin')
+          checks.push(
+            ['desplazamiento de auditoría', () => comprobarAuditoria(p, base, f.admin)],
+            ['creación y edición de un instrumento', () => crearInstrumento(p, base, home, measure)],
+          );
+        if (alias === 'psi')
+          checks.push(['asignar el instrumento creado', () => asignarInstrumento(p, base, f.worker)]);
+        if (alias === 'trab')
+          checks.push(['abrir el instrumento asignado', () => abrirInstrumentoAsignado(p, base)]);
         if (alias === 'sa')
           checks.push(
             ['carga, error y reintento', () => comprobarEstados(p)],
@@ -240,6 +269,7 @@ const widths = [1920, 1440, 1280, 768, 390],
                 .replaceAll(f.resultado, 'resultado-id')
                 .replaceAll(f.seg, 'seguimiento-id')
                 .replaceAll(f.asignacion, 'asignacion-id')
+                .replaceAll(f.instrumento, 'instrumento-id')
                 .replaceAll('/', '-');
         await measure(
           label,
